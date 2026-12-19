@@ -552,7 +552,15 @@
   .next-read .nr-title a:hover{text-decoration:underline; text-underline-offset:4px;}
   .next-read .nr-body{margin:0; font-size:13.5px; line-height:1.62; color:var(--quiet);}
   .next-read .nr-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:4px;}
-  .next-read .origin-btn{flex:0 0 auto;}
+  .next-read .origin-btn{
+    flex:0 0 auto;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:44px; padding:0 16px; border:0; border-radius:999px;
+    background:var(--key); color:var(--on-key);
+    font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap;
+    transition:transform 120ms ease-out;
+  }
+  .next-read .origin-btn:active{transform:scale(.97);}
 
   /* share / copy-link */
   .share-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px;}
