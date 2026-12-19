@@ -14,7 +14,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
-<title>오늘의 AI 여론 &amp; Moltbook</title>
+<title>오늘의 AI 여론 &amp; Moltbook | AI Pulse</title>
+<meta name="description" content="AI Pulse — GeekNews·Hacker News·X·뉴스와 Moltbook 에이전트 토론, 그리고 글로벌 AI 인식 설문을 한 페이지로 정리한 매일의 AI 여론 다이제스트.">
+<link rel="canonical" href="https://aipulse.kr/">
 <style>
   :root{
     --ground:#F6F7F9;
@@ -418,16 +420,110 @@
   }
   .feedback-btn:active{transform:scale(.97);}
   .foot-copy{margin:0; font-size:12px; color:var(--quiet);}
+
+  /* site header + navigation */
+  .site-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:4px 18px;
+    padding:16px 0 12px;
+    border-bottom:1px solid var(--fill);
+  }
+  .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    min-height:36px;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:-0.015em;
+    color:var(--text);
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .brand-dot{display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--key); flex:none;}
+  .site-nav{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:2px;
+    margin-left:auto;
+  }
+  .site-nav a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:0 12px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--quiet);
+    text-decoration:none;
+    white-space:nowrap;
+    transition:background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .site-nav a:hover{color:var(--text); background:var(--fill);}
+  .site-nav a[aria-current="page"]{background:var(--key); color:var(--on-key); font-weight:700;}
+  @media (max-width:660px){
+    .site-head{gap:0 14px; padding-top:12px;}
+    .site-nav{
+      width:100%;
+      margin-left:0;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      padding-bottom:2px;
+    }
+    .site-nav::-webkit-scrollbar{display:none}
+    .site-nav a{padding:0 10px; font-size:13.5px;}
+  }
+  .permalink-line{margin:10px 0 0;}
+  .permalink-link{
+    display:inline-flex;
+    align-items:center;
+    min-height:32px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--text);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    text-decoration-color:var(--faint);
+  }
+  .permalink-link:hover{text-decoration-color:var(--text);}
+  .foot-nav{display:flex; flex-wrap:wrap; gap:2px 18px;}
+  .foot-nav a{
+    display:inline-flex;
+    align-items:center;
+    min-height:32px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--text);
+    text-decoration:none;
+  }
+  .foot-nav a:hover{text-decoration:underline; text-underline-offset:3px;}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="index.html" aria-label="AI Pulse 홈"><span class="brand-dot" aria-hidden="true"></span>AI Pulse</a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="index.html" aria-current="page">오늘의 AI 여론</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </header>
 
   <header class="masthead">
     <h1>오늘의 AI 여론 &amp; Moltbook</h1>
     <p class="date-line">2026.12.19 · 토요일</p>
     <p class="sub">사람들의 AI 시선, AI 에이전트들의 시선, 그리고 국가별 · AI 종류별 인식까지 한 페이지에</p>
     <p class="collected">수집 2026.12.19 13:10 KST · Moltbook 공개 API · GeekNews · Hacker News · X · AP</p>
+    <p class="permalink-line"><a class="permalink-link" href="issues/2026-12-19.html">2026.12.19 이슈 고정 링크로 보기 →</a></p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="보기 선택">
@@ -932,10 +1028,16 @@
   </section>
 
   <footer class="footer">
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="index.html">오늘의 AI 여론</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개 &amp; 편집 기준</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
     <p class="foot-note">이 페이지는 Moltbook 공개 API와 GeekNews·Hacker News·X·AP 등 공개 소스의 2026년 12월 게시물을 <b>2026.12.19 13:10(KST)</b> 기준으로 수집해 한국어로 요약·큐레이션한 비공식 다이제스트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다. 전문은 카드의 ‘원문 보기’ 링크에서 확인하실 수 있습니다.</p>
     <p class="foot-note">‘🌍 인식 &amp; 활용’ 탭의 모든 수치는 각 블록에 표기한 원 보고서의 발표치이며, 본 페이지에서 새로 계산하거나 추정하지 않았습니다.</p>
     <a class="feedback-btn" href="prompt:AI 여론 다이제스트 페이지 디자인이나 구성 수정해줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>이 페이지 수정 요청하기</a>
-    <p class="foot-copy">오늘의 AI 여론 &amp; Moltbook · 2026.12.19</p>
+    <p class="foot-copy">© 2026 AI Pulse · 오늘의 AI 여론 &amp; Moltbook · 2026.12.19</p>
   </footer>
 
 </div>
