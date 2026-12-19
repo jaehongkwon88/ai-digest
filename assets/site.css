@@ -849,3 +849,43 @@ a{color:inherit}
   .subscribe-card .subscribe-feedback.is-ok{color:#4CC98A;}
   .subscribe-card .subscribe-feedback.is-error{color:#F07062;}
 }
+
+/* Floating quick-scroll buttons (top / bottom) for mobile reading */
+.quick-scroll{
+  position:fixed;
+  right:calc(16px + env(safe-area-inset-right, 0px));
+  bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity 180ms ease-out, visibility 180ms ease-out;
+}
+.quick-scroll.is-on{opacity:1; visibility:visible; pointer-events:auto;}
+.quick-scroll-btn{
+  appearance:none;
+  -webkit-appearance:none;
+  width:44px; height:44px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid var(--bar);
+  background:var(--card);
+  color:var(--text);
+  font-size:18px;
+  font-weight:700;
+  line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgb(17 18 20 / .14);
+  transition:transform 120ms ease-out, background-color 150ms ease-out;
+  -webkit-tap-highlight-color:transparent;
+}
+.quick-scroll-btn:hover{background:var(--fill);}
+.quick-scroll-btn:active{transform:scale(.94);}
+.quick-scroll-btn:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
+@media (prefers-color-scheme: dark){
+  .quick-scroll-btn{box-shadow:0 4px 14px rgb(0 0 0 / .5);}
+}

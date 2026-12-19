@@ -617,5 +617,47 @@
   <symbol id="glyph-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4.4 4.4 0 0 0 6.2 0l2.8-2.8a4.4 4.4 0 0 0-6.2-6.2l-1.2 1.2M13.8 10.2a4.4 4.4 0 0 0-6.2 0l-2.8 2.8a4.4 4.4 0 0 0 6.2 6.2l1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="glyph-pencil" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 </svg>
+<!-- Floating quick-scroll buttons (top / bottom) for mobile reading -->
+<div class="quick-scroll" id="quickScroll" aria-label="빠른 이동">
+  <button class="quick-scroll-btn" type="button" id="quickScrollTop" aria-label="맨 위로 이동" title="맨 위로">↑</button>
+  <button class="quick-scroll-btn" type="button" id="quickScrollBottom" aria-label="맨 아래로 이동" title="맨 아래로">↓</button>
+</div>
+<script>
+/* Floating top / bottom scroll buttons: appear once the page is scrolled and scroll smoothly. */
+(function () {
+  'use strict';
+  var box = document.getElementById('quickScroll');
+  if (!box) return;
+  var topBtn = document.getElementById('quickScrollTop');
+  var bottomBtn = document.getElementById('quickScrollBottom');
+  var THRESHOLD = 200;
+
+  function currentY() {
+    return window.pageYOffset || document.documentElement.scrollTop || 0;
+  }
+  function maxScroll() {
+    var doc = document.documentElement;
+    var body = document.body;
+    var h = Math.max(doc ? doc.scrollHeight : 0, body ? body.scrollHeight : 0);
+    return Math.max(0, h - window.innerHeight);
+  }
+  function smoothTo(y) {
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, y); }
+  }
+  function update() {
+    var y = currentY();
+    var max = maxScroll();
+    var show = y > THRESHOLD && max > THRESHOLD + 100;
+    box.classList.toggle('is-on', show);
+  }
+  if (topBtn) topBtn.addEventListener('click', function () { smoothTo(0); });
+  if (bottomBtn) bottomBtn.addEventListener('click', function () { smoothTo(maxScroll()); });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
 </body>
 </html>

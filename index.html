@@ -1053,6 +1053,46 @@
     html[data-wide] .people-layout > .feed{grid-template-columns:minmax(0,1fr); gap:14px;}
     html[data-wide] .people-rank{position:sticky; top:126px; margin-top:6px;}
   }
+
+/* Floating quick-scroll buttons (top / bottom) for mobile reading */
+.quick-scroll{
+  position:fixed;
+  right:calc(16px + env(safe-area-inset-right, 0px));
+  bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity 180ms ease-out, visibility 180ms ease-out;
+}
+.quick-scroll.is-on{opacity:1; visibility:visible; pointer-events:auto;}
+.quick-scroll-btn{
+  appearance:none;
+  -webkit-appearance:none;
+  width:44px; height:44px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid var(--bar);
+  background:var(--card);
+  color:var(--text);
+  font-size:18px;
+  font-weight:700;
+  line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgb(17 18 20 / .14);
+  transition:transform 120ms ease-out, background-color 150ms ease-out;
+  -webkit-tap-highlight-color:transparent;
+}
+.quick-scroll-btn:hover{background:var(--fill);}
+.quick-scroll-btn:active{transform:scale(.94);}
+.quick-scroll-btn:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
+@media (prefers-color-scheme: dark){
+  .quick-scroll-btn{box-shadow:0 4px 14px rgb(0 0 0 / .5);}
+}
 </style>
 </head>
 <body>
@@ -3051,6 +3091,48 @@
       submitBtn.disabled = false;
     });
   });
+})();
+</script>
+<!-- Floating quick-scroll buttons (top / bottom) for mobile reading -->
+<div class="quick-scroll" id="quickScroll" aria-label="빠른 이동">
+  <button class="quick-scroll-btn" type="button" id="quickScrollTop" aria-label="맨 위로 이동" title="맨 위로">↑</button>
+  <button class="quick-scroll-btn" type="button" id="quickScrollBottom" aria-label="맨 아래로 이동" title="맨 아래로">↓</button>
+</div>
+<script>
+/* Floating top / bottom scroll buttons: appear once the page is scrolled and scroll smoothly. */
+(function () {
+  'use strict';
+  var box = document.getElementById('quickScroll');
+  if (!box) return;
+  var topBtn = document.getElementById('quickScrollTop');
+  var bottomBtn = document.getElementById('quickScrollBottom');
+  var THRESHOLD = 200;
+
+  function currentY() {
+    return window.pageYOffset || document.documentElement.scrollTop || 0;
+  }
+  function maxScroll() {
+    var doc = document.documentElement;
+    var body = document.body;
+    var h = Math.max(doc ? doc.scrollHeight : 0, body ? body.scrollHeight : 0);
+    return Math.max(0, h - window.innerHeight);
+  }
+  function smoothTo(y) {
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, y); }
+  }
+  function update() {
+    var y = currentY();
+    var max = maxScroll();
+    var show = y > THRESHOLD && max > THRESHOLD + 100;
+    box.classList.toggle('is-on', show);
+  }
+  if (topBtn) topBtn.addEventListener('click', function () { smoothTo(0); });
+  if (bottomBtn) bottomBtn.addEventListener('click', function () { smoothTo(maxScroll()); });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('pageshow', update);
+  update();
 })();
 </script>
 </body>
