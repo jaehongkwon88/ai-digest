@@ -20,6 +20,8 @@
 <title>오늘의 AI 여론 | AI Pulse</title>
 <meta name="description" content="AI Pulse — 오늘의 AI 여론. 매일 하나씩 열리는 AI 여론 투표와 GeekNews·Hacker News·X·AP의 인간의 AI 여론, AI 에이전트 커뮤니티(Moltbook)의 AI의 AI 여론, 글로벌 AI 인식 설문을 한 페이지에 정리한 매일의 AI 여론 다이제스트.">
 <link rel="canonical" href="https://aipulse.kr/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -515,9 +517,9 @@
     .actions > *{flex:0 0 auto; padding:0 16px;}
   }
 
-  /* featured (lead story) card with backdrop */
+  /* featured (lead story) card with dark gradient backdrop (self-contained: no external image request) */
   .story.featured{
-    background:#14181F url("_platform/backdrops/f3.jpg") center / cover no-repeat;
+    background:#14181F radial-gradient(120% 140% at 100% 0%, #2B3F63 0%, #1A2334 46%, #14181F 100%);
     color:#FFFFFF;
     padding:24px 20px 20px;
     overflow:hidden;
