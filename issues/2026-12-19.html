@@ -1523,6 +1523,16 @@
       chip.classList.toggle('is-on', on);
       chip.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    var scope = document.getElementById('insightCompare') || document.getElementById('view-insight');
+    if (scope) {
+      Array.prototype.slice.call(scope.querySelectorAll('.section-title')).forEach(function (h) {
+        var grid = h.nextElementSibling;
+        while (grid && !(grid.classList && grid.classList.contains('insight-grid'))) grid = grid.nextElementSibling;
+        if (!grid) return;
+        var any = Array.prototype.slice.call(grid.querySelectorAll('.chart-card')).some(function (c) { return !c.hidden; });
+        h.hidden = typeState.aitype !== 'all' && !any;
+      });
+    }
   }
   typeChips.forEach(function (chip) {
     chip.addEventListener('click', function () {

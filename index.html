@@ -864,7 +864,7 @@
   .type-filter{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0;}
 
   /* poll result rows: wider labels for the new option wording */
-  .poll-row{display:grid; grid-template-columns:minmax(0,172px) minmax(0,1fr) 88px; align-items:center; gap:10px; font-size:13.5px; line-height:1.3;}
+  .poll-row{display:grid; grid-template-columns:minmax(0,196px) minmax(0,1fr) 88px; align-items:center; gap:10px; font-size:13.5px; line-height:1.3;}
   .poll-row-label{font-weight:600; white-space:normal;}
   @media (max-width:520px){
     .poll-row{grid-template-columns:minmax(0,1fr) auto; gap:4px 10px;}
@@ -2186,6 +2186,16 @@
       chip.classList.toggle('is-on', on);
       chip.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    var scope = document.getElementById('insightCompare') || document.getElementById('view-insight');
+    if (scope) {
+      Array.prototype.slice.call(scope.querySelectorAll('.section-title')).forEach(function (h) {
+        var grid = h.nextElementSibling;
+        while (grid && !(grid.classList && grid.classList.contains('insight-grid'))) grid = grid.nextElementSibling;
+        if (!grid) return;
+        var any = Array.prototype.slice.call(grid.querySelectorAll('.chart-card')).some(function (c) { return !c.hidden; });
+        h.hidden = typeState.aitype !== 'all' && !any;
+      });
+    }
   }
   typeChips.forEach(function (chip) {
     chip.addEventListener('click', function () {
