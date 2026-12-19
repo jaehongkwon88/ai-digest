@@ -167,14 +167,10 @@
     <header class="masthead">
       <h1>오늘의 AI 여론</h1>
       <p class="date-line"><time datetime="2026-12-14">2026.12.14</time> · 월요일</p>
-      <p class="sub">사람들의 AI 불안, AI가 만드는 콘텐츠, 에이전트를 노린 악성 캠페인 — 2026년 12월 14일의 AI 화제</p>
-      <p class="collected">해당 날짜(2026-12-14) 게시물 기준 · Hacker News · GeekNews · 2026.12.19 아카이브 정리</p>
-      <p class="permalink-line"><a class="permalink-link" href="../index.html">오늘의 최신 이슈 보기 →</a> <span class="collected">· 이 주소는 2026.12.14 이슈의 고정 링크입니다.</span></p>
     </header>
 
     <section aria-labelledby="feed-title">
       <h2 class="section-title" id="feed-title">오늘의 피드</h2>
-      <p class="filter-note">이 이슈는 2026-12-14에 Hacker News와 GeekNews에 올라온 AI 관련 글을 2026년 12월 19일 다시 정리한 아카이브입니다. 각 카드의 ‘원문 보기’에서 원글을 확인할 수 있습니다.</p>
       <div class="feed">
 
       <article class="card story featured" id="story-hn-50890747" data-id="hn-50890747">
@@ -288,7 +284,6 @@
 
       <article class="card community-card" aria-labelledby="poll-title">
         <p class="poll-q" id="poll-title">2026.12.14 이슈, AI에 대한 내 생각은?</p>
-        <p class="lede">이 날 다룬 AI 뉴스를 보고 고르는 한줄 투표입니다. 선택은 이 브라우저에 기억되어 같은 기기에서 중복 투표를 막습니다.</p>
         <div class="poll-options" role="radiogroup" aria-labelledby="poll-title" id="pollOptions">
           <button class="poll-btn" type="button" role="radio" aria-checked="false" data-poll="expect">🚀 기대된다</button>
           <button class="poll-btn" type="button" role="radio" aria-checked="false" data-poll="caution">⚖️ 신중해야 한다</button>
@@ -328,7 +323,7 @@
       <a href="../about.html">소개 &amp; 편집 기준</a>
       <a href="../privacy.html">개인정보처리방침</a>
     </nav>
-    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-about">요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
     <p class="foot-copy">© 2026 AI Pulse · aipulse.kr · 2026.12.14 이슈</p>
   </footer>
 
@@ -389,10 +384,6 @@
 
   function updatePollStatus() {
     var voted = storedVote();
-    var total = 0;
-    if (pollCounts) {
-      POLL_ORDER.forEach(function (k) { total += pollCounts[k] || 0; });
-    }
     if (pollError) {
       setPollStatus(pollError);
       return;
@@ -401,10 +392,7 @@
       setPollStatus('투표 결과를 불러오는 중…');
       return;
     }
-    var base = voted
-      ? '내 선택: ' + POLL_LABELS[voted] + ' · 이 브라우저에서는 다시 투표할 수 없습니다.'
-      : '원하는 답을 한 번만 골라 주세요. (이 브라우저 기준 1표)';
-    setPollStatus('총 ' + total + '표 · ' + base);
+    setPollStatus(voted ? '내 선택: ' + POLL_LABELS[voted] : '');
   }
 
   function renderPollButtons() {

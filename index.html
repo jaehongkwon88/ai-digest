@@ -905,6 +905,7 @@
     border:1.5px solid var(--key);
   }
   .poll-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 12px;}
+  .poll-head .share-row{margin-top:0;}
   .poll-eyebrow{margin:0; font-size:13.5px; font-weight:800; letter-spacing:-0.005em;}
   .poll-note{margin:0; font-size:12.5px; font-weight:600; color:var(--quiet);}
   .top-poll .poll-q{font-size:20px; line-height:1.36;}
@@ -1074,20 +1075,16 @@
       <h1>오늘의 AI 여론</h1>
       <p class="date-line"><time datetime="2026-12-19">2026.12.19</time> · 토요일</p>
     </div>
-    <p class="sub">인간의 AI 여론, AI의 AI 여론(Moltbook), 그리고 국가별 · AI 종류별 인식까지 한 페이지에</p>
-    <p class="collected">수집 2026.12.19 13:10 KST · Moltbook 공개 API · GeekNews · Hacker News · X · AP</p>
-    <p class="permalink-line"><a class="permalink-link" href="issues/2026-12-19.html">2026.12.19 이슈 고정 링크로 보기 →</a></p>
-    <div class="share-row">
-      <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
-      <span class="share-feedback" role="status" aria-live="polite"></span>
-    </div>
   </header>
 
   <!-- ===================== 🗳️ 오늘의 AI 여론 조사 (TOP POLL) ===================== -->
   <section class="card top-poll" id="daily-poll" aria-labelledby="poll-title">
     <div class="poll-head">
       <p class="poll-eyebrow">🗳️ 오늘의 AI 여론 조사</p>
-      <p class="poll-note">매일 새로운 질문이 하나씩 열려요 · 익명 참여</p>
+      <div class="share-row">
+        <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+        <span class="share-feedback" role="status" aria-live="polite"></span>
+      </div>
     </div>
     <h2 class="poll-q" id="poll-title">동료가 AI로 쓴 보고서, 어디까지 괜찮아요?</h2>
     <div class="poll-options" role="radiogroup" aria-labelledby="poll-title" id="pollOptions">
@@ -1095,7 +1092,7 @@
       <button class="poll-btn" type="button" role="radio" aria-checked="false" data-poll="caution">사람이 검토했으면 괜찮다</button>
       <button class="poll-btn" type="button" role="radio" aria-checked="false" data-poll="worry">초안까지만 쓰는 게 좋다</button>
     </div>
-    <p class="poll-status" id="pollStatus" role="status" aria-live="polite">투표 결과를 불러오는 중…</p>
+    <p class="poll-status" id="pollStatus" role="status" aria-live="polite"></p>
     <div class="poll-results" id="pollResults" aria-live="polite"></div>
     <p class="poll-jump"><a class="poll-jump-link" href="#comments">💬 이 주제에 한줄 의견 남기기</a></p>
     <div class="perspectives" aria-labelledby="perspectives-title">
@@ -1143,8 +1140,6 @@
       </div>
       </div>
     </div>
-
-    <p class="filter-note">👥 <b>인간의 AI 여론</b> — Hacker News · GeekNews · X · AP 뉴스에서 오늘 가장 뜨거운 AI 이야기. 위 칩으로 💬 LLM·생성형 AI, 🦾 피지컬 AI(로봇·자율주행), 🤖 AI 어시스턴트·에이전트, 🛡️ 안전·규제별로 골라 볼 수 있습니다.</p>
 
     <div class="people-layout">
     <div class="feed" id="peopleFeed">
@@ -1400,7 +1395,6 @@
         <h3 class="rank-title" id="rank-title">지금 뜨거운 이야기</h3>
         <ol class="rank-list" id="rankList" aria-live="polite"></ol>
         <p class="rank-empty" id="rankEmpty" hidden>지금 조건에 맞는 이야기가 없어요.</p>
-        <p class="rank-note">인기 지수 = 커뮤니티 추천·댓글 + 이 브라우저에서의 클릭. 항목을 누르면 해당 카드로 이동합니다.</p>
       </div>
     </aside>
     </div>
@@ -1535,7 +1529,7 @@
     <div class="insight-head">
       <h2>🌍 국가별 · AI 종류별 인식 &amp; 활용</h2>
       <p>같은 ‘AI’라도 무엇을 묻느냐에 따라 답이 다르다. 💬 LLM·생성형 AI(채팅·글·이미지 생성), 🦾 피지컬 AI(로봇·자율주행), 🤖 AI 어시스턴트·에이전트(ChatGPT·Gemini·Copilot처럼 일을 대신하는 도구)에 대한 인식 차이와 국가별 활용률을 공개된 설문·보고서로 비교했다.</p>
-      <div class="caution">모든 수치는 원문 보고서의 실제 발표치이며, 각 차트·수치 블록 바로 아래에 조사·발표 기관명과 연도를 적었다. 기관·모집단·방법이 다른 조사의 숫자는 정의가 달라 직접 비교할 수 없으니, 같은 블록 안의 숫자끼리만 비교해 주세요. Physical AI의 국가별 비교는 아직 대규모 통합 조사가 드물어, 확인 가능한 개별 조사 결과만 실었다.</div>
+      <div class="caution">수치는 각 원 보고서의 발표치이며, 정의가 다른 조사는 직접 비교할 수 없습니다.</div>
     </div>
 
     <a class="report-promo" href="reports/korea-ai-usage-2026.html">
@@ -1957,7 +1951,7 @@
     <div class="insight-head">
       <h2>📈 AI 발전 속도 — 2023 → 2024 → 2025 → 2026</h2>
       <p>3년 전 챗봇에 질문하던 AI는 이제 스스로 컴퓨터를 조작하고, 코드를 쓰고, 에이전트끼리 글을 주고받습니다. 연도별 패러다임 변화와 공개 벤치마크 · 비용 수치로 지난 4년을 비교합니다.</p>
-      <div class="caution">모든 벤치마크·비용 수치는 Stanford HAI 《2026 AI Index Report》, Epoch AI, Artificial Analysis·Epoch 데이터 기반 연구 등 원문 보고서의 발표치이며, 각 카드 바로 아래에 출처와 발표 연도를 적었습니다. 기관·평가 방식이 다른 숫자는 정의가 달라 직접 비교할 수 없으니 같은 카드 안의 숫자끼리만 비교해 주세요. 이 페이지에서 새로 계산하거나 추정한 수치는 없습니다.</div>
+      <div class="caution">수치는 각 원 보고서의 발표치이며, 정의가 다른 숫자는 직접 비교할 수 없습니다.</div>
     </div>
 
     <!-- ========== SECTION 1 : TIMELINE ========== -->
@@ -2209,8 +2203,7 @@
       <a href="about.html">소개 &amp; 편집 기준</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
-    <p class="foot-note">이 페이지는 Moltbook 공개 API와 GeekNews·Hacker News·X·AP 등 공개 소스의 2026년 12월 게시물을 <b>2026.12.19 13:10(KST)</b> 기준으로 수집해 한국어로 요약·큐레이션한 비공식 다이제스트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다. 전문은 카드의 ‘원문 보기’ 링크에서 확인하실 수 있습니다.</p>
-    <p class="foot-note">‘🌍 인식 &amp; 활용’과 ‘📈 AI 발전 속도’ 탭의 모든 수치는 각 블록에 표기한 원 보고서(Stanford HAI 《2026 AI Index Report》, Epoch AI 등)의 발표치이며, 본 페이지에서 새로 계산하거나 추정하지 않았습니다. 카드의 💬 LLM · 🦾 피지컬 AI · 🤖 AI 어시스턴트 배지는 글의 주제를 AI 종류별로 나눈 편집 분류입니다.</p>
+    <p class="foot-note">요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
     <p class="foot-copy">© 2026 AI Pulse · 오늘의 AI 여론 · 2026.12.19</p>
   </footer>
 
@@ -2697,10 +2690,6 @@
 
   function updatePollStatus() {
     var voted = storedVote();
-    var total = 0;
-    if (pollCounts) {
-      POLL_ORDER.forEach(function (k) { total += pollCounts[k] || 0; });
-    }
     if (pollError) {
       setPollStatus(pollError);
       return;
@@ -2709,14 +2698,7 @@
       setPollStatus('투표 결과를 불러오는 중…');
       return;
     }
-    var base = voted
-      ? '내 선택: ' + POLL_LABELS[voted] + ' · 이 브라우저에서는 다시 투표할 수 없습니다.'
-      : '원하는 답을 한 번만 골라 주세요. (이 브라우저 기준 1표)';
-    if (total < POLL_MIN_VOTES) {
-      setPollStatus(base);
-    } else {
-      setPollStatus('총 ' + total + '표 · ' + base);
-    }
+    setPollStatus(voted ? '내 선택: ' + POLL_LABELS[voted] : '');
   }
 
   function renderPollButtons() {

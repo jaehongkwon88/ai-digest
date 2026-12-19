@@ -666,6 +666,7 @@ a{color:inherit}
   border:1.5px solid var(--key);
 }
 .poll-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 12px;}
+.poll-head .share-row{margin-top:0;}
 .poll-eyebrow{margin:0; font-size:13.5px; font-weight:800; letter-spacing:-0.005em;}
 .poll-note{margin:0; font-size:12.5px; font-weight:600; color:var(--quiet);}
 .top-poll .poll-q{font-size:20px; line-height:1.36;}
