@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
 <script>
@@ -475,6 +476,21 @@
           </div>
         </section>
 
+        <!-- ========== 9. 주간 요약 구독 ========== -->
+        <section class="card-block subscribe-card" id="subscribe" aria-labelledby="subscribe-title">
+          <h2 class="subscribe-title" id="subscribe-title">✉️ 주 1회 요약 구독 · 이번 주 놓치면 아까운 AI 이슈 3개</h2>
+          <p class="subscribe-desc">매주 한 번, 꼭 봐야 할 AI 이슈 3개만 골라 메일로 보내드려요. 이메일 주소만 남겨 주세요.</p>
+          <form class="subscribe-form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="subscribeEmail">이메일 주소</label>
+            <div class="subscribe-row">
+              <input class="field-input subscribe-input" id="subscribeEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: you@example.com)" required>
+              <button class="subscribe-submit" id="subscribeSubmit" type="submit">구독하기</button>
+            </div>
+            <p class="subscribe-feedback" id="subscribeFeedback" role="status" aria-live="polite"></p>
+            <p class="subscribe-note">주간 요약 발송 목적으로만 이메일을 사용하며, 언제든 해지·삭제를 요청할 수 있습니다. <a href="../privacy.html">개인정보처리방침</a></p>
+          </form>
+        </section>
+
       </div>
     </div>
   </main>
@@ -538,6 +554,74 @@
       }).catch(function () {
         if (fb) { fb.textContent = '복사에 실패했어요. 주소창의 링크를 복사해 주세요.'; fb.className = 'share-feedback is-error'; }
       });
+    });
+  });
+})();
+</script>
+<script>
+/* Weekly email subscription via Supabase REST (publishable apikey only; no Authorization header). */
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://fifakdyoevwbduheaxbt.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_YDXFQx15wJQGPHb1zbkpIQ_Tzj13ze_';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var form = document.getElementById('subscribeForm');
+  if (!form) return;
+  var input = document.getElementById('subscribeEmail');
+  var submitBtn = document.getElementById('subscribeSubmit');
+  var feedback = document.getElementById('subscribeFeedback');
+  var busy = false;
+
+  function setFeedback(text, kind) {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.className = 'subscribe-feedback' + (kind ? ' is-' + kind : '');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var email = (input.value || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) {
+      setFeedback('이메일 주소를 정확히 입력해 주세요. 예: you@example.com', 'error');
+      input.focus();
+      return;
+    }
+    busy = true;
+    submitBtn.disabled = true;
+    setFeedback('구독 신청 중…', '');
+
+    fetch(SUPABASE_URL + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: email })
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 204) {
+        form.reset();
+        setFeedback('구독 신청이 완료됐어요! 매주 엄선한 핵심 이슈만 보내드릴게요.', 'ok');
+        return;
+      }
+      return res.text().then(function (t) {
+        var code = '';
+        try { code = (JSON.parse(t) || {}).code || ''; } catch (e) {}
+        if (res.status === 409 || code === '23505') {
+          setFeedback('이미 구독 신청된 이메일이에요!', 'note');
+        } else if (code === '23514') {
+          setFeedback('이메일 주소 형식을 확인한 뒤 다시 시도해 주세요.', 'error');
+        } else {
+          setFeedback('구독 신청을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+        }
+      });
+    }).catch(function () {
+      setFeedback('네트워크 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+    }).then(function () {
+      busy = false;
+      submitBtn.disabled = false;
     });
   });
 })();

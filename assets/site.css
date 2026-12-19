@@ -789,3 +789,35 @@ a{color:inherit}
 .related-link .rl-title{font-size:14.5px; font-weight:700; line-height:1.5;}
 .chart .bar-sub{font-size:11px; font-weight:600; color:var(--faint); margin-left:4px;}
 .report-cta{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px;}
+
+/* ===== weekly email subscribe card (added 2026-12-19) ===== */
+.subscribe-section{margin-top:18px;}
+.subscribe-card{display:flex; flex-direction:column; gap:10px;}
+.subscribe-card .subscribe-title{margin:0; font-size:18px; line-height:1.4; font-weight:800; letter-spacing:-0.01em; text-wrap:balance;}
+.subscribe-card .subscribe-desc{margin:0; font-size:13.5px; line-height:1.62; color:var(--quiet);}
+.subscribe-form{display:flex; flex-direction:column; gap:8px;}
+.subscribe-row{display:flex; flex-direction:column; gap:8px;}
+@media (min-width:560px){
+  .subscribe-row{flex-direction:row; align-items:stretch;}
+  .subscribe-row .subscribe-input{flex:1 1 auto; min-width:0;}
+  .subscribe-row .subscribe-submit{flex:0 0 auto; white-space:nowrap;}
+}
+.subscribe-row .subscribe-input{min-height:44px;}
+.subscribe-submit{
+  appearance:none; border:0; border-radius:12px; background:var(--key); color:var(--on-key);
+  min-height:44px; padding:0 18px; font-size:14px; font-weight:700; cursor:pointer;
+  transition:transform 120ms ease-out, opacity 120ms ease-out;
+}
+.subscribe-submit:active{transform:scale(.97);}
+.subscribe-submit:disabled{opacity:.55; cursor:default;}
+.subscribe-submit:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
+.subscribe-card .subscribe-feedback{margin:0; font-size:12.5px; line-height:1.55; color:var(--quiet); min-height:1.25em;}
+.subscribe-card .subscribe-feedback.is-ok{color:#1E9E62; font-weight:600;}
+.subscribe-card .subscribe-feedback.is-error{color:#C0392B; font-weight:600;}
+.subscribe-card .subscribe-feedback.is-note{color:var(--text); font-weight:600;}
+.subscribe-card .subscribe-note{margin:0; font-size:12px; line-height:1.6; color:var(--quiet);}
+.subscribe-card .subscribe-note a{color:var(--text); font-weight:600; text-underline-offset:2px;}
+@media (prefers-color-scheme: dark){
+  .subscribe-card .subscribe-feedback.is-ok{color:#4CC98A;}
+  .subscribe-card .subscribe-feedback.is-error{color:#F07062;}
+}
