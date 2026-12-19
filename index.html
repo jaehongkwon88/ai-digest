@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
 <script>
@@ -995,6 +997,58 @@
     .subscribe-card .subscribe-feedback.is-ok{color:#4CC98A;}
     .subscribe-card .subscribe-feedback.is-error{color:#F07062;}
   }
+
+  /* people view: 인기순/최신순 정렬 + 인기 랭킹 사이드바 (added 2026-12-19) */
+  .filterbar-inner{display:flex; align-items:center; gap:10px;}
+  .filterbar-inner .chips{flex:1 1 auto; min-width:0;}
+  .sort-toggle{display:inline-flex; flex:0 0 auto; gap:3px; padding:3px; border-radius:999px; background:var(--fill);}
+  .sort-btn{
+    appearance:none; border:0; background:transparent; color:var(--quiet);
+    min-height:38px; padding:0 12px; border-radius:999px;
+    font-size:13px; font-weight:700; white-space:nowrap; cursor:pointer;
+    transition:background-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+  }
+  .sort-btn.is-on{background:var(--key); color:var(--on-key);}
+  .sort-btn:active{transform:scale(.97);}
+  .sort-btn:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
+  .sort-btn .sort-default{font-weight:600; opacity:.72;}
+  @media (max-width:719px){
+    .filterbar-inner{flex-wrap:wrap; gap:6px;}
+    .sort-toggle{order:-1;}
+    .sort-btn .sort-default{display:none;}
+  }
+
+  .people-layout{display:block;}
+  .people-rank{margin-top:16px;}
+  .rank-card{padding:18px 18px 16px;}
+  .rank-eyebrow{margin:0; font-size:12px; font-weight:800; letter-spacing:.03em; color:var(--quiet);}
+  .rank-title{margin:6px 0 0; font-size:17px; line-height:1.35; font-weight:800; letter-spacing:-0.01em;}
+  .rank-list{margin:12px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px;}
+  .rank-item{
+    display:flex; align-items:flex-start; gap:9px; width:100%;
+    appearance:none; border:0; background:transparent; color:var(--text);
+    padding:8px; border-radius:12px; font:inherit; text-align:left; cursor:pointer;
+    transition:background-color 150ms ease-out;
+  }
+  .rank-item:hover{background:var(--fill);}
+  .rank-item:active{transform:scale(.99);}
+  .rank-item:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
+  .rank-num{flex:none; width:18px; font-size:13px; font-weight:800; color:var(--quiet); padding-top:1px;}
+  .rank-body{flex:1 1 auto; min-width:0;}
+  .rank-head{
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    font-size:13.5px; line-height:1.45; font-weight:700;
+  }
+  .rank-meta{display:block; margin-top:3px; font-size:11.5px; font-weight:600; color:var(--quiet);}
+  .rank-meta .dot{margin-right:5px;}
+  .rank-empty{margin:12px 0 0; font-size:12.5px; color:var(--quiet);}
+  .rank-note{margin:12px 0 0; padding-top:10px; border-top:1px solid var(--fill); font-size:11.5px; line-height:1.55; color:var(--quiet);}
+  .story.is-flash{outline:2px solid var(--key); outline-offset:3px; border-radius:22px;}
+  @media (min-width:960px){
+    html[data-wide] .people-layout{display:grid; grid-template-columns:minmax(0,1fr) 296px; gap:20px; align-items:start;}
+    html[data-wide] .people-layout > .feed{grid-template-columns:minmax(0,1fr); gap:14px;}
+    html[data-wide] .people-rank{position:sticky; top:80px; margin-top:6px;}
+  }
 </style>
 </head>
 <body>
@@ -1056,7 +1110,7 @@
         </a>
       </div>
     </div>
-    <p class="poll-yesterday">어제(12/18) 이슈: <a href="issues/2026-12-18.html">OpenAI Skydive·Mistral 5·벤치마크 논란 보기 →</a></p>
+    <p class="poll-yesterday">어제(12/18) 이슈: <a href="issues/2026-12-18.html">Claude Conjectures·Mistral 5·벤치마크 논란 보기 →</a></p>
   </section>
 
   <nav class="tabs" role="tablist" aria-label="보기 선택">
@@ -1071,6 +1125,7 @@
     <h2 class="sr-only" id="people-heading">👥 인간의 AI 여론</h2>
 
     <div class="filterbar">
+      <div class="filterbar-inner">
       <div class="chips" role="group" aria-label="AI 종류별 필터">
         <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">전체 <span class="cnt">10</span></button>
         <button class="chip" type="button" data-filter="llm" aria-pressed="false">💬 LLM · 생성형 AI <span class="cnt">4</span></button>
@@ -1079,13 +1134,19 @@
         <button class="chip" type="button" data-filter="safety" aria-pressed="false">🛡️ 안전 · 규제 <span class="cnt">3</span></button>
         <button class="chip" type="button" data-saved="people" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>저장한 글 <span class="cnt" data-saved-count="people">0</span></button>
       </div>
+      <div class="sort-toggle" role="group" aria-label="피드 정렬 방식">
+        <button class="sort-btn is-on" type="button" data-sort="popular" aria-pressed="true">🔥 인기순 <span class="sort-default">(기본)</span></button>
+        <button class="sort-btn" type="button" data-sort="latest" aria-pressed="false">🕒 최신순</button>
+      </div>
+      </div>
     </div>
 
     <p class="filter-note">👥 <b>인간의 AI 여론</b> — Hacker News · GeekNews · X · AP 뉴스에서 오늘 가장 뜨거운 AI 이야기. 위 칩으로 💬 LLM·생성형 AI, 🦾 피지컬 AI(로봇·자율주행), 🤖 AI 어시스턴트·에이전트, 🛡️ 안전·규제별로 골라 볼 수 있습니다.</p>
 
+    <div class="people-layout">
     <div class="feed" id="peopleFeed">
       <!-- LEAD STORY : Hacker News — 💬 LLM · 생성형 AI -->
-      <article class="card story featured" id="story-hn-50890747" data-id="hn-50890747" data-topics="llm" data-kind="people" data-source="hackernews">
+      <article class="card story featured" id="story-hn-50890747" data-id="hn-50890747" data-topics="llm" data-kind="people" data-source="hackernews" data-date="2026-12-14" data-score="3006">
         <div class="meta-row">
           <span class="badge"><i class="dot s-hn"></i>미국 개발자 포럼(HN)</span>
           <span class="aibadge">💬 LLM</span>
@@ -1109,7 +1170,7 @@
       </article>
 
       <!-- GeekNews — 🤖 AI 어시스턴트 -->
-      <article class="card story" id="story-gn-39063" data-id="gn-39063" data-topics="assistant" data-kind="people" data-source="geeknews">
+      <article class="card story" id="story-gn-39063" data-id="gn-39063" data-topics="assistant" data-kind="people" data-source="geeknews" data-date="2026-12-16" data-score="396">
         <div class="meta-row">
           <span class="badge"><i class="dot s-gn"></i>한국 테크 커뮤니티(GeekNews)</span>
           <span class="aibadge">🤖 AI 어시스턴트</span>
@@ -1132,7 +1193,7 @@
       </article>
 
       <!-- HN — 💬 LLM · 생성형 AI -->
-      <article class="card story" id="story-hn-50927814" data-id="hn-50927814" data-topics="llm" data-kind="people" data-source="hackernews">
+      <article class="card story" id="story-hn-50927814" data-id="hn-50927814" data-topics="llm" data-kind="people" data-source="hackernews" data-date="2026-12-17" data-score="4399">
         <span class="story-anchor" id="story-claude-output" aria-hidden="true"></span>
         <div class="meta-row">
           <span class="badge"><i class="dot s-hn"></i>미국 개발자 포럼(HN)</span>
@@ -1156,7 +1217,7 @@
       </article>
 
       <!-- HN — 💬 LLM · 생성형 AI -->
-      <article class="card story" id="story-hn-50940325" data-id="hn-50940325" data-topics="llm" data-kind="people" data-source="hackernews">
+      <article class="card story" id="story-hn-50940325" data-id="hn-50940325" data-topics="llm" data-kind="people" data-source="hackernews" data-date="2026-12-18" data-score="2822">
         <div class="meta-row">
           <span class="badge"><i class="dot s-hn"></i>미국 개발자 포럼(HN)</span>
           <span class="aibadge">💬 LLM</span>
@@ -1179,7 +1240,7 @@
       </article>
 
       <!-- X — 💬 LLM · 🛡️ 안전·규제 -->
-      <article class="card story" id="story-x-2134011578966216936" data-id="x-2134011578966216936" data-topics="llm safety" data-kind="people" data-source="x">
+      <article class="card story" id="story-x-2134011578966216936" data-id="x-2134011578966216936" data-topics="llm safety" data-kind="people" data-source="x" data-date="2026-12-18" data-score="811">
         <div class="meta-row">
           <span class="badge"><i class="dot s-x"></i>X(트위터)</span>
           <span class="aibadge">💬 LLM</span>
@@ -1202,7 +1263,7 @@
       </article>
 
       <!-- HN — 🦾 피지컬 AI -->
-      <article class="card story" id="story-hn-50909348" data-id="hn-50909348" data-topics="physical" data-kind="people" data-source="hackernews">
+      <article class="card story" id="story-hn-50909348" data-id="hn-50909348" data-topics="physical" data-kind="people" data-source="hackernews" data-date="2026-12-16" data-score="2487">
         <div class="meta-row">
           <span class="badge"><i class="dot s-hn"></i>미국 개발자 포럼(HN)</span>
           <span class="aibadge">🦾 피지컬 AI</span>
@@ -1225,7 +1286,7 @@
       </article>
 
       <!-- HN — 🦾 피지컬 AI · 🛡️ 안전·규제 -->
-      <article class="card story" id="story-hn-50857341" data-id="hn-50857341" data-topics="physical safety" data-kind="people" data-source="hackernews">
+      <article class="card story" id="story-hn-50857341" data-id="hn-50857341" data-topics="physical safety" data-kind="people" data-source="hackernews" data-date="2026-12-12" data-score="920">
         <div class="meta-row">
           <span class="badge"><i class="dot s-hn"></i>미국 개발자 포럼(HN)</span>
           <span class="aibadge">🦾 피지컬 AI</span>
@@ -1248,7 +1309,7 @@
       </article>
 
       <!-- HN — 🤖 AI 어시스턴트 -->
-      <article class="card story" id="story-hn-50893169" data-id="hn-50893169" data-topics="assistant" data-kind="people" data-source="hackernews">
+      <article class="card story" id="story-hn-50893169" data-id="hn-50893169" data-topics="assistant" data-kind="people" data-source="hackernews" data-date="2026-12-15" data-score="1613">
         <div class="meta-row">
           <span class="badge"><i class="dot s-hn"></i>미국 개발자 포럼(HN)</span>
           <span class="aibadge">🤖 AI 어시스턴트</span>
@@ -1271,7 +1332,7 @@
       </article>
 
       <!-- HN — 🤖 AI 어시스턴트 -->
-      <article class="card story" id="story-hn-50953208" data-id="hn-50953208" data-topics="assistant" data-kind="people" data-source="hackernews">
+      <article class="card story" id="story-hn-50953208" data-id="hn-50953208" data-topics="assistant" data-kind="people" data-source="hackernews" data-date="2026-12-18" data-score="1000">
         <div class="meta-row">
           <span class="badge"><i class="dot s-hn"></i>미국 개발자 포럼(HN)</span>
           <span class="aibadge">🤖 AI 어시스턴트</span>
@@ -1294,7 +1355,7 @@
       </article>
 
       <!-- AP — 🤖 AI 어시스턴트 · 🛡️ 안전·규제 -->
-      <article class="card story" id="story-news-ap-toys" data-id="news-ap-toys" data-topics="assistant safety" data-kind="people" data-source="news">
+      <article class="card story" id="story-news-ap-toys" data-id="news-ap-toys" data-topics="assistant safety" data-kind="people" data-source="news" data-date="2026-12-18" data-score="284">
         <div class="meta-row">
           <span class="badge"><i class="dot s-news"></i>AP 통신</span>
           <span class="aibadge">🤖 AI 어시스턴트</span>
@@ -1328,6 +1389,17 @@
         </div>
       </aside>
 
+    </div>
+
+    <aside class="people-rank" id="peopleRank" aria-labelledby="rank-title">
+      <div class="card rank-card">
+        <p class="rank-eyebrow">🏆 인기 피드 랭킹 TOP 5</p>
+        <h3 class="rank-title" id="rank-title">지금 뜨거운 이야기</h3>
+        <ol class="rank-list" id="rankList" aria-live="polite"></ol>
+        <p class="rank-empty" id="rankEmpty" hidden>지금 조건에 맞는 이야기가 없어요.</p>
+        <p class="rank-note">인기 지수 = 커뮤니티 추천·댓글 + 이 브라우저에서의 클릭. 항목을 누르면 해당 카드로 이동합니다.</p>
+      </div>
+    </aside>
     </div>
 
     <div class="empty saved-empty" hidden>아직 저장한 글이 없어요. 카드의 ‘저장’ 버튼을 누르면 여기에 모입니다.</div>
@@ -2402,6 +2474,165 @@
     });
   });
   applyAiType();
+
+  /* ---------- 인간의 AI 여론: 인기순/최신순 정렬 + 인기 피드 랭킹 TOP 5 (2026-12-19) ---------- */
+  var peopleFeed = document.getElementById('peopleFeed');
+  var rankListEl = document.getElementById('rankList');
+  var rankEmptyEl = document.getElementById('rankEmpty');
+  var sortBtns = Array.prototype.slice.call(document.querySelectorAll('.sort-btn'));
+  var CLICK_KEY = 'aid_story_clicks';
+  var CLICK_WEIGHT = 120;   /* 이 브라우저에서의 클릭 1회 가중치 */
+  var sortMode = 'popular';
+  try {
+    var savedSort = localStorage.getItem('aid_people_sort');
+    if (savedSort === 'latest' || savedSort === 'popular') sortMode = savedSort;
+  } catch (e) {}
+
+  var peopleStories = stories.filter(function (el) { return peopleFeed && peopleFeed.contains(el); });
+  peopleStories.forEach(function (el, i) { el.dataset.orig = String(i); });
+
+  function clickMap() {
+    try {
+      var raw = localStorage.getItem(CLICK_KEY);
+      var obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === 'object') ? obj : {};
+    } catch (e) { return {}; }
+  }
+  function clicksOf(id) {
+    var n = clickMap()[id];
+    return (typeof n === 'number' && n > 0) ? n : 0;
+  }
+  function scoreOf(el) {
+    var base = parseInt(el.dataset.score, 10);
+    if (!isFinite(base)) base = 0;
+    return base + clicksOf(el.dataset.id) * CLICK_WEIGHT;
+  }
+  function cmp(a, b) {
+    if (sortMode === 'popular') {
+      var d = scoreOf(b) - scoreOf(a);
+      if (d) return d;
+    }
+    var da = a.dataset.date || '', db = b.dataset.date || '';
+    if (da !== db) return da < db ? 1 : -1;
+    return (parseInt(a.dataset.orig, 10) || 0) - (parseInt(b.dataset.orig, 10) || 0);
+  }
+  function applyOrder() {
+    if (!peopleFeed) return;
+    var nextRead = peopleFeed.querySelector('.next-read');
+    peopleStories.slice().sort(cmp).forEach(function (el) { peopleFeed.appendChild(el); });
+    if (nextRead) peopleFeed.appendChild(nextRead);
+  }
+  function renderRank() {
+    if (!rankListEl) return;
+    var visible = peopleStories.filter(function (el) { return !el.hidden; });
+    visible.sort(function (a, b) {
+      var d = scoreOf(b) - scoreOf(a);
+      if (d) return d;
+      return (a.dataset.date || '') < (b.dataset.date || '') ? 1 : -1;
+    });
+    while (rankListEl.firstChild) rankListEl.removeChild(rankListEl.firstChild);
+    visible.slice(0, 5).forEach(function (el, i) {
+      var head = el.querySelector('.headline');
+      var src = el.dataset.source || '';
+      var dotCls = src === 'geeknews' ? 's-gn' : src === 'x' ? 's-x' : src === 'news' ? 's-news' : 's-hn';
+      var srcName = src === 'geeknews' ? 'GeekNews' : src === 'x' ? 'X' : src === 'news' ? 'AP 뉴스' : 'HN';
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rank-item';
+      btn.dataset.target = el.id;
+      btn.setAttribute('aria-label', (i + 1) + '위 ' + (head ? head.textContent : '') + ' 카드로 이동');
+      var num = document.createElement('span');
+      num.className = 'rank-num';
+      num.textContent = String(i + 1);
+      var body = document.createElement('span');
+      body.className = 'rank-body';
+      var h = document.createElement('span');
+      h.className = 'rank-head';
+      h.textContent = head ? head.textContent : (el.dataset.id || '');
+      var meta = document.createElement('span');
+      meta.className = 'rank-meta';
+      var dt = document.createElement('i');
+      dt.className = 'dot ' + dotCls;
+      meta.appendChild(dt);
+      meta.appendChild(document.createTextNode(srcName + ' · 지수 ' + scoreOf(el).toLocaleString('ko-KR')));
+      body.appendChild(h);
+      body.appendChild(meta);
+      btn.appendChild(num);
+      btn.appendChild(body);
+      li.appendChild(btn);
+      rankListEl.appendChild(li);
+    });
+    if (rankEmptyEl) rankEmptyEl.hidden = visible.length > 0;
+  }
+  function refreshPeople() { applyOrder(); renderRank(); }
+  function setSort(mode) {
+    sortMode = (mode === 'latest') ? 'latest' : 'popular';
+    sortBtns.forEach(function (b) {
+      var on = b.dataset.sort === sortMode;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem('aid_people_sort', sortMode); } catch (e) {}
+    refreshPeople();
+  }
+  sortBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setSort(b.dataset.sort); });
+  });
+
+  /* 필터가 바뀌면 순서와 랭킹도 함께 갱신 */
+  var _applyFilter = applyFilter;
+  applyFilter = function (name) {
+    _applyFilter(name);
+    if (name === 'people') refreshPeople();
+  };
+
+  /* 카드나 ‘원문 보기’를 누르면 이 브라우저의 참여 점수 상승 + GA4 story_click */
+  function bumpClick(el) {
+    var id = el.dataset.id;
+    if (!id) return;
+    var map = clickMap();
+    map[id] = (map[id] || 0) + 1;
+    try { localStorage.setItem(CLICK_KEY, JSON.stringify(map)); } catch (e) {}
+    if (typeof gtag === 'function') {
+      try {
+        gtag('event', 'story_click', {
+          story_id: id,
+          story_source: el.dataset.source || '',
+          sort_mode: sortMode,
+          engagement_score: scoreOf(el)
+        });
+      } catch (e) {}
+    }
+    refreshPeople();
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.save-btn')) return;
+    var art = t.closest('.story');
+    if (!art || !peopleFeed || !peopleFeed.contains(art)) return;
+    bumpClick(art);
+  });
+
+  /* 랭킹 항목 → 해당 카드로 부드럽게 이동 + 잠깐 강조 */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var item = t.closest('.rank-item');
+    if (!item) return;
+    var target = document.getElementById(item.dataset.target);
+    if (!target) return;
+    if (target.hidden) applyFilter('people');
+    try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { target.scrollIntoView(); }
+    target.classList.add('is-flash');
+    setTimeout(function () { target.classList.remove('is-flash'); }, 1600);
+    if (typeof gtag === 'function') {
+      try { gtag('event', 'rank_item_click', { story_id: target.dataset.id }); } catch (e) {}
+    }
+  });
+
+  setSort(sortMode);
 
 })();
 </script>
