@@ -123,7 +123,9 @@ a{color:inherit}
 }
 
 /* masthead */
-.masthead{padding:26px 0 0;}
+.masthead{padding:18px 0 0;}
+.masthead-top{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px;}
+.masthead-top .date-line{margin:0;}
 .masthead h1{
   margin:0;
   font-size:28px;
@@ -282,6 +284,9 @@ a{color:inherit}
 .featured .why-label{color:rgb(255 255 255 / .72);}
 .featured .stats{color:rgb(255 255 255 / .76);}
 .featured .origin-btn{background:#FFFFFF; color:#111214;}
+.featured .aibadge{background:rgb(255 255 255 / .16); color:#FFFFFF; border-color:transparent;}
+.featured .save-btn{background:rgb(255 255 255 / .14); color:#FFFFFF;}
+.featured .save-btn[aria-pressed="true"]{background:#FFFFFF; color:#111214;}
 
 /* insight view */
 .insight-head{margin:16px 0 0;}
@@ -503,12 +508,17 @@ a{color:inherit}
 .poll-status b{color:var(--text); font-weight:700;}
 .poll-results{display:flex; flex-direction:column; gap:8px;}
 .poll-results:empty{display:none;}
-.poll-row{display:grid; grid-template-columns:118px minmax(0,1fr) 96px; align-items:center; gap:10px; font-size:13.5px; line-height:1.25;}
-.poll-row-label{white-space:nowrap; font-weight:600;}
+.poll-row{display:grid; grid-template-columns:minmax(0,172px) minmax(0,1fr) 88px; align-items:center; gap:10px; font-size:13.5px; line-height:1.3;}
+.poll-row-label{font-weight:600; white-space:normal;}
 .poll-track{height:10px; border-radius:999px; background:var(--fill); overflow:hidden;}
 .poll-fill{display:block; height:100%; border-radius:999px; background:var(--key); width:0;}
 .poll-row-val{text-align:right; font-size:12.5px; font-weight:600; color:var(--quiet); white-space:nowrap;}
-@media (max-width:420px){ .poll-row{grid-template-columns:104px minmax(0,1fr) 88px; gap:8px;} }
+@media (max-width:520px){
+  .poll-row{grid-template-columns:minmax(0,1fr) auto; gap:4px 10px;}
+  .poll-row-label{grid-column:1 / -1;}
+  .poll-track{grid-column:1;}
+  .poll-row-val{grid-column:2; text-align:right;}
+}
 .community-note{margin:0; font-size:13px; line-height:1.72; color:var(--quiet);}
 .comment-form{display:flex; flex-direction:column; gap:6px; margin-top:2px;}
 .field-label{font-size:12.5px; font-weight:700; color:var(--quiet);}
@@ -558,3 +568,126 @@ a{color:inherit}
   .year-points li{position:relative; padding-left:14px;}
   .year-points li::before{content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--bar);}
   .year-card .source{margin-top:auto; padding-top:12px;}
+
+/* ===== restructure 2026-12-19: top poll, tabs, AI type chips, badges ===== */
+.tabs{
+  display:flex;
+  gap:4px;
+  margin:18px 0 0;
+  padding:4px;
+  background:var(--fill);
+  border-radius:999px;
+  width:max-content;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:var(--quiet);
+  min-height:44px;
+  padding:0 16px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+}
+.tab.is-on{background:var(--key); color:var(--on-key);}
+.tab:active{transform:scale(.97);}
+@media (max-width:420px){ .tab{padding:0 12px; font-size:13.5px;} }
+.tab:focus-visible, .chip:focus-visible, .save-btn:focus-visible, .origin-btn:focus-visible{
+  outline:2px solid var(--key); outline-offset:2px;
+}
+.filterbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  margin:14px -18px 0;
+  padding:8px 18px 10px;
+  background:var(--ground);
+}
+.chips{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  padding:2px 0;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;
+  appearance:none;
+  border:0;
+  background:var(--fill);
+  color:var(--text);
+  min-height:44px;
+  padding:0 14px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+}
+.chip .cnt{font-size:12.5px; font-weight:700; opacity:.62;}
+.chip.is-on{background:var(--key); color:var(--on-key);}
+.chip:active{transform:scale(.97);}
+.chip .glyph{width:16px; height:16px;}
+.aibadge{
+  display:inline-flex; align-items:center; gap:4px;
+  padding:4px 9px; border-radius:999px;
+  background:var(--card); color:var(--text);
+  border:1px solid var(--bar);
+  font-size:12px; font-weight:700; white-space:nowrap;
+}
+.empty{
+  margin:8px 0 0;
+  padding:28px 18px;
+  background:var(--card);
+  border-radius:20px;
+  text-align:center;
+  font-size:14px;
+  line-height:1.6;
+  color:var(--quiet);
+}
+.top-poll{
+  margin:14px 0 0;
+  display:flex; flex-direction:column; gap:10px;
+  border:1.5px solid var(--key);
+}
+.poll-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 12px;}
+.poll-eyebrow{margin:0; font-size:13.5px; font-weight:800; letter-spacing:-0.005em;}
+.poll-note{margin:0; font-size:12.5px; font-weight:600; color:var(--quiet);}
+.top-poll .poll-q{font-size:20px; line-height:1.36;}
+@media (min-width:720px){ .top-poll .poll-q{font-size:24px;} }
+.poll-jump{margin:0;}
+.poll-jump-link{
+  display:inline-flex; align-items:center; min-height:32px;
+  font-size:13px; font-weight:700; color:var(--text);
+  text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--faint);
+}
+.poll-jump-link:hover{text-decoration-color:var(--text);}
+.community-grid.is-single{grid-template-columns:minmax(0,1fr); max-width:760px;}
+.type-filter{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0;}
+.region-hint{margin:12px 0 0; font-size:13px; line-height:1.65; color:var(--quiet);}
+.region-hint b{color:var(--text); font-weight:700;}
+.actions > *{
+  flex:1 1 0; min-height:44px; padding:0 14px; border:0; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap; cursor:pointer;
+  transition:transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+}
+.actions > *:active{transform:scale(.97);}
+.save-btn{background:var(--fill); color:var(--text);}
+.save-btn[aria-pressed="true"]{background:var(--key); color:var(--on-key);}
+@media (min-width:560px){ .actions > *{flex:0 0 auto; padding:0 16px;} }
