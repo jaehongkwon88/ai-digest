@@ -677,6 +677,29 @@ a{color:inherit}
   text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--faint);
 }
 .poll-jump-link:hover{text-decoration-color:var(--text);}
+/* 관련 시각 cards, low-vote collecting state, yesterday link (added 2026-12-19) */
+.perspectives{display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px solid var(--fill);}
+.perspectives-title{margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:13px; font-weight:800; letter-spacing:-0.005em;}
+.persp-badge{display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:11.5px; font-weight:800; letter-spacing:.01em;}
+.persp-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:8px;}
+@media (min-width:720px){ .persp-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.persp-card{display:flex; flex-direction:column; gap:3px; padding:12px 14px; border-radius:14px; background:var(--fill); color:var(--text); text-decoration:none; border:1.5px solid transparent; transition:background-color 150ms ease-out, border-color 150ms ease-out, transform 120ms ease-out;}
+.persp-card:hover{background:var(--bar-muted); border-color:var(--key);}
+.persp-card:active{transform:scale(.99);}
+.persp-card:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
+.persp-head{font-size:12px; font-weight:800; color:var(--quiet);}
+.persp-q{font-size:14.5px; font-weight:800; line-height:1.42; letter-spacing:-0.01em;}
+.persp-teaser{font-size:12.5px; line-height:1.55; color:var(--quiet);}
+.poll-collecting{margin:0; font-size:13.5px; font-weight:800; color:var(--text); letter-spacing:-0.005em;}
+.poll-results.is-collecting{gap:6px;}
+.poll-results.is-collecting .poll-track{height:4px;}
+.poll-results.is-collecting .poll-fill{background:var(--bar);}
+.poll-results.is-collecting .poll-row-label{color:var(--quiet);}
+.poll-results.is-collecting .poll-row-val{font-weight:600;}
+.poll-yesterday{margin:0; padding-top:10px; border-top:1px solid var(--fill); font-size:12.5px; line-height:1.6; color:var(--quiet);}
+.poll-yesterday a{color:var(--text); font-weight:700; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--faint);}
+.poll-yesterday a:hover{text-decoration-color:var(--text);}
+.story-anchor{display:block; height:0; scroll-margin-top:84px;}
 .community-grid.is-single{grid-template-columns:minmax(0,1fr); max-width:760px;}
 .type-filter{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0;}
 .region-hint{margin:12px 0 0; font-size:13px; line-height:1.65; color:var(--quiet);}
@@ -789,6 +812,10 @@ a{color:inherit}
 .related-link .rl-title{font-size:14.5px; font-weight:700; line-height:1.5;}
 .chart .bar-sub{font-size:11px; font-weight:600; color:var(--faint); margin-left:4px;}
 .report-cta{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px;}
+.report-poll-cta{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:14px; font-weight:800; text-decoration:none; transition:transform 120ms ease-out, opacity 120ms ease-out;}
+.report-poll-cta:hover{opacity:.9;}
+.report-poll-cta:active{transform:scale(.97);}
+.report-poll-cta:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
 
 /* ===== weekly email subscribe card (added 2026-12-19) ===== */
 .subscribe-section{margin-top:18px;}
