@@ -999,9 +999,9 @@
   }
 
   /* people view: 인기순/최신순 정렬 + 인기 랭킹 사이드바 (added 2026-12-19) */
-  .filterbar-inner{display:flex; align-items:center; gap:10px;}
+  .filterbar-inner{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px;}
   .filterbar-inner .chips{
-    flex:1 1 auto; min-width:0;
+    flex:1 1 100%; min-width:0;
     -webkit-mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%);
     mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%);
   }
@@ -1017,7 +1017,6 @@
   .sort-btn:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
   .sort-btn .sort-default{font-weight:600; opacity:.72;}
   @media (max-width:719px){
-    .filterbar-inner{flex-wrap:wrap; gap:6px;}
     .sort-toggle{order:-1;}
     .sort-btn .sort-default{display:none;}
   }
@@ -1051,7 +1050,7 @@
   @media (min-width:960px){
     html[data-wide] .people-layout{display:grid; grid-template-columns:minmax(0,1fr) 296px; gap:20px; align-items:start;}
     html[data-wide] .people-layout > .feed{grid-template-columns:minmax(0,1fr); gap:14px;}
-    html[data-wide] .people-rank{position:sticky; top:80px; margin-top:6px;}
+    html[data-wide] .people-rank{position:sticky; top:126px; margin-top:6px;}
   }
 </style>
 </head>
