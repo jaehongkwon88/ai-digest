@@ -2346,8 +2346,8 @@
 
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
+      /* Switch views in place: keep the current scroll position instead of jumping to the top */
       setView(t.dataset.view);
-      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
     });
   });
 
