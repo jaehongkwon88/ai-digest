@@ -1000,11 +1000,15 @@
 
   /* people view: 인기순/최신순 정렬 + 인기 랭킹 사이드바 (added 2026-12-19) */
   .filterbar-inner{display:flex; align-items:center; gap:10px;}
-  .filterbar-inner .chips{flex:1 1 auto; min-width:0;}
+  .filterbar-inner .chips{
+    flex:1 1 auto; min-width:0;
+    -webkit-mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%);
+    mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%);
+  }
   .sort-toggle{display:inline-flex; flex:0 0 auto; gap:3px; padding:3px; border-radius:999px; background:var(--fill);}
   .sort-btn{
     appearance:none; border:0; background:transparent; color:var(--quiet);
-    min-height:38px; padding:0 12px; border-radius:999px;
+    min-height:40px; padding:0 12px; border-radius:999px;
     font-size:13px; font-weight:700; white-space:nowrap; cursor:pointer;
     transition:background-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
   }
