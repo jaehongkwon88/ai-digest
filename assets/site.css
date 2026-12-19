@@ -548,3 +548,13 @@ a{color:inherit}
   .form-feedback.is-ok{color:#4CC98A;}
   .form-feedback.is-error{color:#F07062;}
 }
+
+
+  /* AI progress timeline (added 2026-12-19) */
+  .year-card{display:flex; flex-direction:column;}
+  .year-badge{display:inline-block; align-self:flex-start; font-size:12px; font-weight:800; letter-spacing:.02em; padding:4px 10px; border-radius:999px; background:var(--key); color:var(--on-key);}
+  .year-card .chart-title{margin-top:10px;}
+  .year-points{margin:10px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; font-size:13.5px; line-height:1.6; color:var(--text);}
+  .year-points li{position:relative; padding-left:14px;}
+  .year-points li::before{content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--bar);}
+  .year-card .source{margin-top:auto; padding-top:12px;}
