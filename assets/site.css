@@ -524,7 +524,7 @@ a{color:inherit}
 .field-label{font-size:12.5px; font-weight:700; color:var(--quiet);}
 .field-hint{font-weight:500; color:var(--faint);}
 .field-input, .field-textarea{
-  width:100%; font:inherit; font-size:14.5px; color:var(--text);
+  width:100%; font:inherit; font-size:16px; color:var(--text);
   background:var(--fill); border:1.5px solid transparent; border-radius:12px;
   padding:10px 12px; min-height:44px;
 }
@@ -678,6 +678,21 @@ a{color:inherit}
   text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--faint);
 }
 .poll-jump-link:hover{text-decoration-color:var(--text);}
+
+/* inline one-line opinion inside the poll card (2026-12-19) */
+.poll-opinion{display:flex; flex-direction:column; gap:8px;}
+.poll-opinion-toggle{appearance:none; -webkit-appearance:none; border:0; background:transparent; padding:0; font-family:inherit; cursor:pointer; text-align:left;}
+.poll-opinion-toggle.is-open{text-decoration-color:var(--text);}
+.poll-opinion-form{display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:14px; background:var(--fill);}
+.poll-opinion-row{display:flex; align-items:stretch; gap:8px;}
+.poll-opinion-input{flex:1 1 auto; min-width:0; font-size:16px; background:var(--card);}
+.poll-opinion-nick{font-size:16px; background:var(--card);}
+.poll-opinion-submit{flex:0 0 auto; white-space:nowrap; border-radius:12px;}
+.poll-opinion-list{display:flex; flex-direction:column; gap:8px;}
+.poll-opinion-list:empty{display:none;}
+.poll-opinion-title{margin:0; font-size:12.5px; font-weight:800; color:var(--quiet);}
+.poll-opinion-list .comment-item{padding:10px 12px; border-radius:12px; background:var(--fill);}
+.poll-opinion-list .comment-body{font-size:14px; line-height:1.55;}
 /* 관련 시각 cards, low-vote collecting state, yesterday link (added 2026-12-19) */
 .perspectives{display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px solid var(--fill);}
 .perspectives-title{margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:13px; font-weight:800; letter-spacing:-0.005em;}

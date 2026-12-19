@@ -859,7 +859,7 @@
   .field-label{font-size:12.5px; font-weight:700; color:var(--quiet);}
   .field-hint{font-weight:500; color:var(--faint);}
   .field-input, .field-textarea{
-    width:100%; font:inherit; font-size:14.5px; color:var(--text);
+    width:100%; font:inherit; font-size:16px; color:var(--text);
     background:var(--fill); border:1.5px solid transparent; border-radius:12px;
     padding:10px 12px; min-height:44px;
   }
@@ -917,6 +917,20 @@
     text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--faint);
   }
   .poll-jump-link:hover{text-decoration-color:var(--text);}
+  /* inline one-line opinion inside the poll card (2026-12-19) */
+  .poll-opinion{display:flex; flex-direction:column; gap:8px;}
+  .poll-opinion-toggle{appearance:none; -webkit-appearance:none; border:0; background:transparent; padding:0; font-family:inherit; cursor:pointer; text-align:left;}
+  .poll-opinion-toggle.is-open{text-decoration-color:var(--text);}
+  .poll-opinion-form{display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:14px; background:var(--fill);}
+  .poll-opinion-row{display:flex; align-items:stretch; gap:8px;}
+  .poll-opinion-input{flex:1 1 auto; min-width:0; font-size:16px; background:var(--card);}
+  .poll-opinion-nick{font-size:16px; background:var(--card);}
+  .poll-opinion-submit{flex:0 0 auto; white-space:nowrap; border-radius:12px;}
+  .poll-opinion-list{display:flex; flex-direction:column; gap:8px;}
+  .poll-opinion-list:empty{display:none;}
+  .poll-opinion-title{margin:0; font-size:12.5px; font-weight:800; color:var(--quiet);}
+  .poll-opinion-list .comment-item{padding:10px 12px; border-radius:12px; background:var(--fill);}
+  .poll-opinion-list .comment-body{font-size:14px; line-height:1.55;}
   /* 관련 시각 cards, low-vote collecting state, yesterday link (added 2026-12-19) */
   .perspectives{display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px solid var(--fill);}
   .perspectives-title{margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:13px; font-weight:800; letter-spacing:-0.005em;}
@@ -1134,7 +1148,20 @@
     </div>
     <p class="poll-status" id="pollStatus" role="status" aria-live="polite"></p>
     <div class="poll-results" id="pollResults" aria-live="polite"></div>
-    <p class="poll-jump"><a class="poll-jump-link" href="#comments">💬 이 주제에 한줄 의견 남기기</a></p>
+    <div class="poll-opinion" id="pollOpinion">
+      <button class="poll-jump-link poll-opinion-toggle" type="button" id="pollOpinionToggle" aria-expanded="false" aria-controls="pollOpinionForm">💬 이 주제에 한줄 의견 남기기</button>
+      <form class="poll-opinion-form" id="pollOpinionForm" novalidate hidden>
+        <label class="sr-only" for="pollOpinionBody">한줄 의견</label>
+        <div class="poll-opinion-row">
+          <input class="field-input poll-opinion-input" id="pollOpinionBody" name="body" type="text" maxlength="500" placeholder="한줄 의견을 남겨 주세요" autocomplete="off" enterkeyhint="send">
+          <button class="comment-submit poll-opinion-submit" id="pollOpinionSubmit" type="submit">등록</button>
+        </div>
+        <label class="sr-only" for="pollOpinionNick">닉네임 (선택)</label>
+        <input class="field-input poll-opinion-nick" id="pollOpinionNick" name="nickname" type="text" maxlength="24" placeholder="닉네임 (선택 · 비우면 익명)" autocomplete="off">
+        <p class="form-feedback" id="pollOpinionFeedback" role="status" aria-live="polite"></p>
+      </form>
+      <div class="poll-opinion-list" id="pollOpinionList" aria-live="polite"></div>
+    </div>
     <div class="perspectives" aria-labelledby="perspectives-title">
       <p class="perspectives-title" id="perspectives-title"><span class="persp-badge">관련 시각</span> 같은 주제의 다른 시각</p>
       <div class="persp-grid">
@@ -2385,9 +2412,13 @@
   }
 
   tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
+    t.addEventListener('click', function (ev) {
       /* Switch views in place: keep the current scroll position instead of jumping to the top */
+      ev.preventDefault();
+      var beforeY = window.pageYOffset || document.documentElement.scrollTop || 0;
       setView(t.dataset.view);
+      var afterY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (afterY !== beforeY) window.scrollTo(0, beforeY);
     });
   });
 
@@ -2843,7 +2874,7 @@
   updatePollStatus();
   loadPoll();
 
-  /* ---------------- anonymous comments (live) ---------------- */
+  /* ---------------- anonymous comments (live) + inline poll-card opinion ---------------- */
   var commentForm = document.getElementById('commentForm');
   var commentNick = document.getElementById('commentNickname');
   var commentBody = document.getElementById('commentBody');
@@ -2852,10 +2883,24 @@
   var commentFeedback = document.getElementById('commentFeedback');
   var commentList = document.getElementById('commentList');
 
+  /* Inline one-line opinion inside the poll card (same comments table / page_slug as #comments) */
+  var pollOpinionToggle = document.getElementById('pollOpinionToggle');
+  var pollOpinionForm = document.getElementById('pollOpinionForm');
+  var pollOpinionBody = document.getElementById('pollOpinionBody');
+  var pollOpinionNick = document.getElementById('pollOpinionNick');
+  var pollOpinionSubmit = document.getElementById('pollOpinionSubmit');
+  var pollOpinionFeedback = document.getElementById('pollOpinionFeedback');
+  var pollOpinionList = document.getElementById('pollOpinionList');
+  var POLL_OPINION_LIMIT = 3;
+
+  function setFormFeedback(el, text, kind) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'form-feedback' + (kind ? ' is-' + kind : '');
+  }
+
   function setCommentFeedback(text, kind) {
-    if (!commentFeedback) return;
-    commentFeedback.textContent = text || '';
-    commentFeedback.className = 'form-feedback' + (kind ? ' is-' + kind : '');
+    setFormFeedback(commentFeedback, text, kind);
   }
 
   function updateCommentCount() {
@@ -2908,10 +2953,28 @@
     rows.forEach(function (row) { commentList.appendChild(renderCommentItem(row)); });
   }
 
+  /* Latest 3 opinions shown right inside the poll card */
+  function renderPollOpinions(rows) {
+    if (!pollOpinionList) return;
+    while (pollOpinionList.firstChild) pollOpinionList.removeChild(pollOpinionList.firstChild);
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    var title = document.createElement('p');
+    title.className = 'poll-opinion-title';
+    title.textContent = '💬 최신 의견';
+    pollOpinionList.appendChild(title);
+    rows.slice(0, POLL_OPINION_LIMIT).forEach(function (row) {
+      pollOpinionList.appendChild(renderCommentItem(row));
+    });
+  }
+
   function loadComments() {
     return fetchJson(SUPABASE_URL + '/rest/v1/comments?page_slug=eq.' + encodeURIComponent(PAGE_SLUG) + '&order=created_at.desc&limit=50', { headers: sbHeaders() })
-      .then(function (rows) { renderComments(rows); })
+      .then(function (rows) {
+        renderComments(rows);
+        renderPollOpinions(rows);
+      })
       .catch(function () {
+        renderPollOpinions([]);
         if (!commentList) return;
         while (commentList.firstChild) commentList.removeChild(commentList.firstChild);
         var p = document.createElement('p');
@@ -2919,6 +2982,25 @@
         p.textContent = '의견을 불러오지 못했어요. 새로고침해 다시 시도해 주세요.';
         commentList.appendChild(p);
       });
+  }
+
+  function submitComment(nickname, body, submitBtn, feedbackEl, onDone) {
+    if (submitBtn && submitBtn.disabled) return;
+    if (submitBtn) submitBtn.disabled = true;
+    setFormFeedback(feedbackEl, '의견을 올리는 중…', 'loading');
+    fetchJson(SUPABASE_URL + '/rest/v1/comments', {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+      body: JSON.stringify({ page_slug: PAGE_SLUG, nickname: nickname, body: body })
+    }).then(function () {
+      if (submitBtn) submitBtn.disabled = false;
+      if (onDone) onDone();
+      setFormFeedback(feedbackEl, '의견을 남겼습니다. 감사합니다!', 'ok');
+      loadComments();
+    }).catch(function () {
+      if (submitBtn) submitBtn.disabled = false;
+      setFormFeedback(feedbackEl, '의견을 올리지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+    });
   }
 
   if (commentForm) {
@@ -2944,21 +3026,51 @@
         if (commentBody) commentBody.focus();
         return;
       }
-      if (commentSubmit && commentSubmit.disabled) return;
-      if (commentSubmit) commentSubmit.disabled = true;
-      setCommentFeedback('의견을 올리는 중…', 'loading');
-      fetchJson(SUPABASE_URL + '/rest/v1/comments', {
-        method: 'POST',
-        headers: sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
-        body: JSON.stringify({ page_slug: PAGE_SLUG, nickname: nickname, body: body })
-      }).then(function () {
-        if (commentSubmit) commentSubmit.disabled = false;
+      submitComment(nickname, body, commentSubmit, commentFeedback, function () {
         if (commentBody) { commentBody.value = ''; updateCommentCount(); }
-        setCommentFeedback('의견을 남겼습니다. 감사합니다!', 'ok');
-        loadComments();
-      }).catch(function () {
-        if (commentSubmit) commentSubmit.disabled = false;
-        setCommentFeedback('의견을 올리지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+      });
+    });
+  }
+
+  /* Inline one-line opinion toggle + submit inside the poll card */
+  function setPollOpinionOpen(open, shouldFocus) {
+    if (!pollOpinionForm || !pollOpinionToggle) return;
+    pollOpinionForm.hidden = !open;
+    pollOpinionToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    pollOpinionToggle.classList.toggle('is-open', open);
+    if (open && shouldFocus && pollOpinionBody) {
+      try { pollOpinionBody.focus({ preventScroll: true }); } catch (e) { pollOpinionBody.focus(); }
+    }
+  }
+  if (pollOpinionToggle && pollOpinionForm) {
+    pollOpinionToggle.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      setPollOpinionOpen(pollOpinionForm.hidden, true);
+    });
+  }
+  if (pollOpinionForm) {
+    pollOpinionForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var nickname = pollOpinionNick ? pollOpinionNick.value.trim() : '';
+      var body = pollOpinionBody ? pollOpinionBody.value.trim() : '';
+      if (nickname.length > 24) {
+        setFormFeedback(pollOpinionFeedback, '닉네임은 24자까지 쓸 수 있어요.', 'error');
+        if (pollOpinionNick) pollOpinionNick.focus();
+        return;
+      }
+      if (nickname.length === 0) nickname = '익명';
+      if (body.length < 1) {
+        setFormFeedback(pollOpinionFeedback, '한줄 의견을 1자 이상 입력해 주세요.', 'error');
+        if (pollOpinionBody) pollOpinionBody.focus();
+        return;
+      }
+      if (body.length > 500) {
+        setFormFeedback(pollOpinionFeedback, '의견은 500자까지 쓸 수 있어요. (' + body.length + '자)', 'error');
+        if (pollOpinionBody) pollOpinionBody.focus();
+        return;
+      }
+      submitComment(nickname, body, pollOpinionSubmit, pollOpinionFeedback, function () {
+        if (pollOpinionBody) pollOpinionBody.value = '';
       });
     });
   }
@@ -3121,10 +3233,18 @@
     try { window.scrollTo({ top: y, behavior: 'smooth' }); }
     catch (e) { window.scrollTo(0, y); }
   }
+  function tabsClearance() {
+    /* Never float over the tab bar: show these buttons only after it has scrolled away above the viewport. */
+    var tabs = document.querySelector('.tabs');
+    if (!tabs) return THRESHOLD;
+    var r = tabs.getBoundingClientRect();
+    if (!r.width && !r.height) return THRESHOLD;
+    return Math.max(THRESHOLD, r.bottom + currentY() + 16);
+  }
   function update() {
     var y = currentY();
     var max = maxScroll();
-    var show = y > THRESHOLD && max > THRESHOLD + 100;
+    var show = y > tabsClearance() && max > THRESHOLD + 100;
     box.classList.toggle('is-on', show);
   }
   if (topBtn) topBtn.addEventListener('click', function () { smoothTo(0); });
