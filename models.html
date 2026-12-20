@@ -17,11 +17,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
 <title>AI 모델 · 비서 · 피지컬 AI 비교 — 오늘의 AI 여론</title>
 <meta name="description" content="2026년 12월 기준 LLM 엔진(GPT-6.3 Astra · Claude Fable 5.2 · Gemini 4 Neon · Claude Opus 5.5), 한국에서 쓰는 AI 비서 앱(피클 · 메타 뮤즈 · 클로드 듀엣 · 챗GPT 닷츠), 피지컬 AI(테슬라 옵티머스 · 피규어 03 · 보스턴 다이내믹스 아틀라스 · 엔비디아 GR00T 2 · 피지컬 인텔리전스 π1)를 한눈에 비교합니다. 성능·요금·현장 배치 단계와 출처를 함께 표시합니다.">
 <link rel="canonical" href="https://aipulse.kr/models.html">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -1476,6 +1479,14 @@
   window.addEventListener('pageshow', update);
   update();
 })();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

@@ -17,11 +17,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
 <title>개인정보처리방침 | AI Pulse</title>
 <meta name="description" content="AI Pulse(aipulse.kr) 개인정보처리방침 — Google Analytics 4(G-JDTTR4Z5E4) 쿠키 수집, Google AdSense 광고 쿠키와 거부 방법(Google 광고 설정·aboutads.info), 주간 요약 구독 이메일 수집·보관, 외부 링크 안내. 시행일 2026-12-19.">
 <link rel="canonical" href="https://aipulse.kr/privacy.html">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -260,5 +263,13 @@
   </footer>
 
 </div>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

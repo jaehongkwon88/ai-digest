@@ -17,11 +17,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
 <title>AI 리더들의 한마디 — 오늘의 AI 여론</title>
 <meta name="description" content="샘 올트먼·다리오 아모데이·젠슨 황·데미스 허사비스·안드레이 카파시·얀 르쿤·제프리 힌튼·페이페이 리 등 AI 주요 인사의 실제 발언을 한국어 번역과 영어 원문, 출처 링크와 함께 최신순으로 모은 한마디. 인물별·주제별 필터와 검색을 제공합니다.">
 <link rel="canonical" href="https://aipulse.kr/quotes.html">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -1204,6 +1207,14 @@
   window.addEventListener('pageshow', update);
   update();
 })();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

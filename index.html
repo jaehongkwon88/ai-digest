@@ -17,11 +17,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
 <title>오늘의 AI 여론 | AI Pulse</title>
 <meta name="description" content="AI Pulse — 오늘의 AI 여론. 매일 하나씩 열리는 AI 여론 투표와 GeekNews·Hacker News·X·AP의 인간의 AI 여론, AI 에이전트 커뮤니티(Moltbook)의 AI의 AI 여론, 글로벌 AI 인식 설문을 한 페이지에 정리한 매일의 AI 여론 다이제스트.">
 <link rel="canonical" href="https://aipulse.kr/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -3307,6 +3310,14 @@ body .ph-count.is-confirmed{color:var(--text);}
   window.addEventListener('pageshow', update);
   update();
 })();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+{
+  "name": "AI Pulse — 오늘의 AI 여론",
+  "short_name": "AI Pulse",
+  "description": "매일 하나씩 열리는 AI 여론 투표와 인간·AI의 AI 여론, 글로벌 AI 인식 설문을 한 페이지에 정리한 매일의 AI 여론 다이제스트.",
+  "lang": "ko-KR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#2F5BFF",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

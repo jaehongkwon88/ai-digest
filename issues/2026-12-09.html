@@ -17,11 +17,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
 <title>오늘의 AI 여론 — 2026.12.09 | AI Pulse</title>
 <meta name="description" content="2026년 12월 9일 AI Pulse 이슈 — 구글의 이미지 모델 Nano Banana 3(HN 1,318점), ‘AI 경영진을 왜 진지하게 듣는가’(854점), OpenRouter의 《State of AI 2026》(640점), 존 카맥의 ‘반AI 동기는 무엇인가’(529점), GeekNews가 정리한 ‘디자이너를 대체하는 것은 AI를 쓰는 동료들’.">
 <link rel="canonical" href="https://aipulse.kr/issues/2026-12-09.html">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -697,6 +700,14 @@
   window.addEventListener('pageshow', update);
   update();
 })();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

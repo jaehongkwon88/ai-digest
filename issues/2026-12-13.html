@@ -17,11 +17,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
 <title>오늘의 AI 여론 — 2026.12.13 | AI Pulse</title>
 <meta name="description" content="2026년 12월 13일 AI Pulse 이슈 — AI 에이전트가 모니터 펌웨어에서 키를 뽑아 HDCP 2.x를 깬 사건(705점), OpenAI가 공개한 abc 추측 증명 논문(634점), OpenAI 매출 성장 둔화 보도(216점), Claude Ultra 요금제 개편 논란(70점), GeekNews의 Qwen4 한국어 특화 33MB LoRA 어댑터.">
 <link rel="canonical" href="https://aipulse.kr/issues/2026-12-13.html">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -697,6 +700,14 @@
   window.addEventListener('pageshow', update);
   update();
 })();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

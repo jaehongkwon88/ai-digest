@@ -17,11 +17,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
 <title>날짜별 아카이브 | AI Pulse</title>
 <meta name="description" content="AI Pulse가 날짜별로 정리한 오늘의 AI 여론 아카이브. 오늘의 AI 여론 조사(투표), 인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 날짜별 고정 링크로 다시 볼 수 있습니다.">
 <link rel="canonical" href="https://aipulse.kr/archive.html">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -497,6 +500,14 @@
     });
   }).catch(function () {});
 })();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

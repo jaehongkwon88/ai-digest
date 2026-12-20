@@ -17,11 +17,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
 <title>오늘의 AI 여론 — 2026.12.10 | AI Pulse</title>
 <meta name="description" content="2026년 12월 10일 AI Pulse 이슈 — 영국 AISI의 ‘Kimi K3.1 Pro가 Claude Mythos 5와 대등’ 평가(463점), 미국 연방 프런티어 AI 감독 법안 SAFE AI Act(450점), OpenAI의 ‘AI 질문 한 번에 물·전기 얼마나 쓰나’ 보고서(270점), Anthropic의 암호 분석 차단 조치(235점), GeekNews가 전한 메타 개인 AI 에이전트 ‘뮤즈’ 한국 출시.">
 <link rel="canonical" href="https://aipulse.kr/issues/2026-12-10.html">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -697,6 +700,14 @@
   window.addEventListener('pageshow', update);
   update();
 })();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

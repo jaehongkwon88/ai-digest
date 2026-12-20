@@ -17,11 +17,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
 <title>오늘의 AI 여론 — 2026.12.16 | AI Pulse</title>
 <meta name="description" content="2026년 12월 16일 AI Pulse 이슈 — 오픈소스·오픈웨이트 AI 보호 청원(1,238점), comma.ai openpilot 1.0, Gemini Decision 2, AI 8개 모델의 방사선과 CT 리포트 실패율, GeekNews ‘AI로 코딩하며 멍청해지지 않는 법’.">
 <link rel="canonical" href="https://aipulse.kr/issues/2026-12-16.html">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Pulse">
 <meta property="og:locale" content="ko_KR">
@@ -684,6 +687,14 @@
   window.addEventListener('pageshow', update);
   update();
 })();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
