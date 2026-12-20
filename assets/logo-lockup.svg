@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 64" role="img" aria-label="AI Pulse">
+  <title>AI Pulse</title>
+  <defs>
+    <linearGradient id="apGradL" x1="8" y1="6" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4A76FF"/>
+      <stop offset="1" stop-color="#2140D8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(1 5) scale(1.125)">
+    <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradL)"/>
+    <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+    <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="68" y="43" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif" font-size="35" font-weight="800" letter-spacing="-1.1" fill="#111214">AI <tspan fill="#2749E8">Pulse</tspan></text>
+</svg>

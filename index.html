@@ -1122,13 +1122,258 @@
 @media (prefers-color-scheme: dark){
   .quick-scroll-btn{box-shadow:0 4px 14px rgb(0 0 0 / .5);}
 }
+
+/* ===== AI Pulse brand identity & visual polish (2026-12-20) ===== */
+:root{
+  --accent:#2F5BFF;
+  --accent-strong:#2447E0;
+  --accent-ink:#FFFFFF;
+  --accent-soft:rgb(47 91 255 / .08);
+  --accent-soft-2:rgb(47 91 255 / .16);
+  --accent-line:rgb(47 91 255 / .32);
+  --accent-glow:rgb(47 91 255 / .22);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --accent:#8FB0FF;
+    --accent-strong:#A9C3FF;
+    --accent-ink:#0C1230;
+    --accent-soft:rgb(143 176 255 / .13);
+    --accent-soft-2:rgb(143 176 255 / .22);
+    --accent-line:rgb(143 176 255 / .38);
+    --accent-glow:rgb(86 124 255 / .34);
+  }
+}
+
+/* --- official brand lockup (header + footer) --- */
+.brand{gap:10px; font-size:18px; letter-spacing:-0.028em;}
+.brand-mark{
+  display:block; width:28px; height:28px; flex:none;
+  border-radius:7px;
+  box-shadow:0 0 0 1px rgb(255 255 255 / .14), 0 3px 10px var(--accent-glow);
+}
+.brand-word{white-space:nowrap;}
+.brand-accent{color:var(--accent);}
+.brand:hover .brand-accent{color:var(--accent-strong);}
+.brand:focus-visible{outline:2px solid var(--accent); outline-offset:4px; border-radius:10px;}
+@media (max-width:660px){
+  .brand{font-size:17px; gap:9px;}
+  .brand-mark{width:26px; height:26px; border-radius:6.5px;}
+}
+.foot-brand{
+  display:inline-flex; align-items:center; gap:9px; align-self:flex-start;
+  min-height:40px; text-decoration:none; color:var(--text);
+  font-size:15px; font-weight:800; letter-spacing:-0.025em; white-space:nowrap;
+}
+.foot-brand .brand-mark{width:24px; height:24px; border-radius:6px;}
+.foot-brand .foot-brand-url{
+  margin-left:2px; font-size:12px; font-weight:600; letter-spacing:0; color:var(--quiet);
+}
+.foot-brand:hover .foot-brand-url{color:var(--accent);}
+.foot-brand:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:10px;}
+
+/* --- navigation, tabs, chips: active state in brand accent --- */
+.site-nav a[aria-current="page"]{background:var(--accent); color:var(--accent-ink);}
+.site-nav a[aria-current="page"]:hover{background:var(--accent-strong); color:var(--accent-ink);}
+.tab.is-on{background:var(--accent); color:var(--accent-ink); box-shadow:0 2px 10px var(--accent-glow);}
+.chip.is-on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.sort-btn.is-on{background:var(--accent); color:var(--accent-ink);}
+.year-badge{background:var(--accent); color:var(--accent-ink);}
+.persp-badge{background:var(--accent); color:var(--accent-ink);}
+.ms-toc a:hover, body .ms-toc a:hover{border-color:var(--accent-line); background:var(--accent-soft);}
+
+/* --- sharper section headers --- */
+body .masthead h1::after,
+body .page-head .page-title::after{
+  content:""; display:block; width:46px; height:4px; border-radius:999px;
+  margin-top:12px; background:linear-gradient(90deg, var(--accent), var(--accent-soft-2));
+}
+body .page-head .eyebrow,
+body .eyebrow,
+body .sec-eyebrow,
+body .issue-label,
+body .poll-eyebrow,
+.rank-eyebrow{color:var(--accent);}
+body .sec-eyebrow::before,
+body .page-head .eyebrow::before{
+  content:""; display:inline-block; width:14px; height:3px; border-radius:2px;
+  background:var(--accent); margin-right:7px; vertical-align:middle;
+}
+body .section-title{position:relative; padding-left:13px;}
+body .section-title::before{
+  content:""; position:absolute; left:0; top:.2em; bottom:.2em; width:3.5px;
+  border-radius:2px; background:var(--accent);
+}
+body .qf-label{color:var(--accent);}
+body .archive-date{color:var(--accent);}
+
+/* --- source & category badges: subtle tints --- */
+.badge:has(.s-gn){background:color-mix(in srgb, var(--dot-gn) 13%, var(--fill));}
+.badge:has(.s-hn){background:color-mix(in srgb, var(--dot-hn) 12%, var(--fill));}
+.badge:has(.s-x){background:color-mix(in srgb, var(--dot-x) 12%, var(--fill));}
+.badge:has(.s-news){background:color-mix(in srgb, var(--dot-news) 11%, var(--fill));}
+.badge:has(.s-mb){background:color-mix(in srgb, var(--dot-mb) 13%, var(--fill));}
+.tag:has(.s-gn){background:color-mix(in srgb, var(--dot-gn) 11%, var(--fill)); border-color:color-mix(in srgb, var(--dot-gn) 26%, var(--line));}
+.tag:has(.s-hn){background:color-mix(in srgb, var(--dot-hn) 11%, var(--fill)); border-color:color-mix(in srgb, var(--dot-hn) 26%, var(--line));}
+.tag:has(.s-x){background:color-mix(in srgb, var(--dot-x) 11%, var(--fill)); border-color:color-mix(in srgb, var(--dot-x) 26%, var(--line));}
+.tag:has(.s-news){background:color-mix(in srgb, var(--dot-news) 10%, var(--fill)); border-color:color-mix(in srgb, var(--dot-news) 26%, var(--line));}
+.tag:has(.s-mb){background:color-mix(in srgb, var(--dot-mb) 12%, var(--fill)); border-color:color-mix(in srgb, var(--dot-mb) 28%, var(--line));}
+.aibadge{background:var(--accent-soft); border-color:var(--accent-line);}
+body .model-tag{background:var(--accent); color:var(--accent-ink);}
+
+/* --- 🗳️ live poll card + primary vote CTA --- */
+body .top-poll{
+  border-color:var(--accent-line);
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--accent-soft) 0%, transparent 48%),
+    var(--card);
+}
+body .poll-eyebrow{display:inline-flex; align-items:center; gap:7px; letter-spacing:.05em;}
+body .poll-eyebrow::before{
+  content:""; width:8px; height:8px; border-radius:50%; flex:none;
+  background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft-2);
+  animation:ap-live 2.2s ease-in-out infinite;
+}
+@keyframes ap-live{
+  0%, 100%{box-shadow:0 0 0 3px var(--accent-soft-2);}
+  50%{box-shadow:0 0 0 7px transparent;}
+}
+body .poll-btn:not([disabled]):hover{border-color:var(--accent);}
+body .poll-btn[aria-checked="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+body .poll-fill{background:var(--accent);}
+body .poll-results.is-collecting .poll-fill{background:var(--bar);}
+body .poll-opinion-toggle:hover{border-color:var(--accent);}
+body .poll-btn:focus-visible,
+body .poll-opinion-toggle:focus-visible,
+body .tab:focus-visible,
+body .chip:focus-visible,
+body .sort-btn:focus-visible,
+body .origin-btn:focus-visible,
+body .archive-more:focus-visible,
+body .subscribe-submit:focus-visible,
+body .comment-submit:focus-visible{outline-color:var(--accent);}
+
+/* --- featured lead story --- */
+body .story.featured{
+  background:
+    radial-gradient(110% 130% at 100% 0%, rgb(79 124 255 / .42) 0%, transparent 55%),
+    linear-gradient(135deg, #10141E 0%, #1A2238 100%);
+  border-color:transparent;
+}
+body .story.featured .lead-tag{
+  color:#BFD2FF; padding:4px 10px; border-radius:999px;
+  background:rgb(47 91 255 / .30); border:1px solid rgb(126 160 255 / .35);
+}
+body .story.featured .why{background:rgb(255 255 255 / .10); border:1px solid rgb(255 255 255 / .08);}
+body .story.featured .badge{background:rgb(255 255 255 / .16); color:#FFFFFF;}
+body .story.featured .aibadge{background:rgb(255 255 255 / .16); color:#FFFFFF; border-color:transparent;}
+
+/* --- 🏆 TOP 5 ranking signature --- */
+body .rank-card{
+  position:relative; overflow:hidden;
+  border-color:var(--accent-line);
+  background:
+    radial-gradient(130% 80% at 100% 0%, var(--accent-soft-2) 0%, transparent 60%),
+    var(--card);
+}
+body .rank-card::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:4px;
+  background:linear-gradient(90deg, var(--accent), #6C8CFF 55%, transparent 100%);
+}
+body .rank-eyebrow{letter-spacing:.02em;}
+body .rank-num{
+  display:inline-flex; align-items:center; justify-content:center;
+  flex:none; width:22px; height:22px; padding:0; margin-top:-1px;
+  border-radius:7px; background:var(--accent-soft); color:var(--accent);
+  font-size:12px; font-weight:800; line-height:1;
+}
+body .rank-list li:first-child .rank-num{background:var(--accent); color:var(--accent-ink);}
+body .rank-item:hover{background:var(--accent-soft);}
+
+/* --- weekly newsletter signature card --- */
+body .subscribe-section{margin-top:20px;}
+body .subscribe-card{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgb(108 140 255 / .55) 0%, transparent 55%),
+    linear-gradient(135deg, #0E1430 0%, #172766 55%, #2139A8 100%);
+  border-color:transparent;
+  color:#FFFFFF;
+  box-shadow:0 16px 40px rgb(25 46 140 / .30);
+}
+body .subscribe-card::before{
+  content:""; position:absolute; right:-46px; top:-52px; width:190px; height:190px;
+  border-radius:50%; border:1px solid rgb(255 255 255 / .16);
+  box-shadow:0 0 0 26px rgb(255 255 255 / .05), 0 0 0 54px rgb(255 255 255 / .035);
+  pointer-events:none;
+}
+body .subscribe-card .subscribe-title{color:#FFFFFF; position:relative;}
+body .subscribe-card .subscribe-desc{color:rgb(222 230 255 / .86); position:relative;}
+body .subscribe-card .subscribe-form{position:relative;}
+body .subscribe-card .subscribe-input{
+  background:#FFFFFF; color:#111214; border-color:transparent;
+  box-shadow:0 4px 14px rgb(6 12 40 / .22);
+}
+body .subscribe-card .subscribe-input::placeholder{color:#6B7078;}
+body .subscribe-card .subscribe-input:focus{border-color:#9DB8FF; background:#FFFFFF;}
+body .subscribe-card .subscribe-submit{
+  background:#FFFFFF; color:#1A2F8F; font-weight:800;
+  box-shadow:0 4px 14px rgb(6 12 40 / .22);
+}
+body .subscribe-card .subscribe-submit:hover{background:#E9EEFF;}
+body .subscribe-card .subscribe-note{color:rgb(214 224 255 / .78); position:relative;}
+body .subscribe-card .subscribe-note a{color:#FFFFFF; text-decoration:underline; text-underline-offset:2px;}
+body .subscribe-card .subscribe-feedback{color:rgb(222 230 255 / .9);}
+body .subscribe-card .subscribe-feedback.is-ok{color:#8FF0BA;}
+body .subscribe-card .subscribe-feedback.is-error{color:#FFB3AB;}
+body .subscribe-card .subscribe-feedback.is-note{color:#FFFFFF;}
+
+/* --- secondary primary CTAs --- */
+.subscribe-submit, .comment-submit{background:var(--accent); color:var(--accent-ink);}
+.subscribe-submit:hover, .comment-submit:hover{background:var(--accent-strong);}
+.archive-more{background:var(--accent); color:var(--accent-ink);}
+.report-poll-cta{background:var(--accent); color:var(--accent-ink);}
+body .archive-title a:hover{color:var(--accent-strong);}
+body .foot-nav a:hover{color:var(--accent);}
+
+/* --- highlighted chart bars --- */
+body .bar-row.is-hl .bar-fill{background:var(--accent);}
+
+/* --- quotes / milestones / archive / report polish --- */
+body .quote-card{border-top:2px solid var(--accent-line);}
+body .ms-index{
+  border-color:var(--accent-line);
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--accent-soft) 0%, transparent 48%),
+    var(--card);
+}
+body .ms-stage-badge{background:var(--accent); color:var(--accent-ink);}
+body .ms-zone-pin{background:var(--accent); color:var(--accent-ink);}
+body .ms-zone-line{background:var(--accent);}
+body .ms-pillar-fill{background:var(--accent);}
+body .poll-history{border-color:var(--accent-line);}
+body .poll-history a:hover{border-color:var(--accent-line); background:var(--accent-soft);}
+body .ph-date{color:var(--accent);}
+body .ph-count.is-confirmed{color:var(--text);}
+.key-card.is-hl{border-color:var(--accent); box-shadow:0 10px 26px var(--accent-glow);}
+.report-faq summary::after{color:var(--accent);}
+.related-link:hover{border-color:var(--accent-line); background:var(--accent-soft);}
+.crumbs a:hover{color:var(--accent);}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="site-head">
-    <a class="brand" href="index.html" aria-label="AI Pulse 홈"><span class="brand-dot" aria-hidden="true"></span>AI Pulse</a>
+    <a class="brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="index.html" aria-current="page">오늘의 여론</a>
       <a href="milestones.html">AI 이정표</a>
@@ -2025,6 +2270,16 @@
   </main>
 
   <footer class="footer">
+    <a class="foot-brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
     <nav class="foot-nav" aria-label="사이트 메뉴">
       <a href="index.html">오늘의 여론</a>
       <a href="milestones.html">AI 이정표</a>
