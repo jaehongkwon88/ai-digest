@@ -307,6 +307,9 @@
         </div>
         <p class="poll-status" id="pollStatus" role="status" aria-live="polite">투표 결과를 불러오는 중…</p>
         <div class="poll-results" id="pollResults" aria-live="polite"></div>
+        <div class="poll-share-row">
+          <button class="share-card-btn" type="button" data-share-card>🖼️ 결과 카드 공유</button>
+        </div>
       </article>
 
       <article class="card community-card" aria-labelledby="comments-title">
@@ -512,7 +515,11 @@
       pollBusy = false;
       renderPollButtons();
       updatePollStatus();
-      return loadPoll();
+      return loadPoll().then(function () {
+        if (window.AIPulseShareCard) {
+          try { window.AIPulseShareCard.open({ fromVote: true }); } catch (e) {}
+        }
+      });
     }).catch(function () {
       pollBusy = false;
       renderPollButtons();
@@ -701,6 +708,7 @@
   update();
 })();
 </script>
+<script src="../assets/share-card.js"></script>
 <script>
 /* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
 if ('serviceWorker' in navigator) {

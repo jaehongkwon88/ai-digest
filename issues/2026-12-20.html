@@ -282,6 +282,9 @@
     </div>
     <p class="poll-status" id="pollStatus" role="status" aria-live="polite"></p>
     <div class="poll-results" id="pollResults" aria-live="polite"></div>
+    <div class="poll-share-row">
+      <button class="share-card-btn" type="button" data-share-card>🖼️ 결과 카드 공유</button>
+    </div>
     <div class="poll-opinion" id="pollOpinion">
       <button class="poll-jump-link poll-opinion-toggle" type="button" id="pollOpinionToggle" aria-expanded="false" aria-controls="pollOpinionForm">💬 이 주제에 한줄 의견 남기기</button>
       <form class="poll-opinion-form" id="pollOpinionForm" novalidate hidden>
@@ -1584,7 +1587,11 @@
       pollBusy = false;
       renderPollButtons();
       updatePollStatus();
-      return loadPoll();
+      return loadPoll().then(function () {
+        if (window.AIPulseShareCard) {
+          try { window.AIPulseShareCard.open({ fromVote: true }); } catch (e) {}
+        }
+      });
     }).catch(function () {
       pollBusy = false;
       renderPollButtons();
@@ -1993,6 +2000,7 @@
   update();
 })();
 </script>
+<script src="../assets/share-card.js"></script>
 <script>
 /* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
 if ('serviceWorker' in navigator) {
