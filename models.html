@@ -255,6 +255,21 @@
 .phys-group-title{margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:14.5px; font-weight:800; letter-spacing:-0.01em;}
 .phys-group-title .aibadge{flex:none;}
 .phys-group-sub{margin:4px 0 0; font-size:12.5px; line-height:1.6; color:var(--quiet);}
+.model-card .takeaway{margin-top:0; font-size:14px; line-height:1.55;}
+.model-card .more{margin-top:0; border-top:0; padding-top:0;}
+.model-card .more > summary{margin-top:0;}
+.model-card .more-body{display:flex; flex-direction:column; gap:10px;}
+.model-card .more-body .model-stats{margin:0;}
+.model-card .more-body .model-desc{margin:0;}
+.model-card .more-body .model-src{margin:0;}
+.sec > .more > .more-body > .table-hint{margin-top:0;}
+.sec > .more .models-table-wrap{margin-top:8px;}
+#mail-triage-experiment .more-body{display:flex; flex-direction:column; gap:10px;}
+#mail-triage-experiment .more-body .exp-sample,
+#mail-triage-experiment .more-body .table-hint,
+#mail-triage-experiment .more-body .table-foot{margin:0;}
+.stage-wrap .more-body{display:flex; flex-direction:column; gap:8px;}
+.stage-wrap .more-body .stage-note{margin:0;}
 
 @media (max-width:480px){
   .model-stats{grid-template-columns:repeat(3,minmax(0,1fr));}
@@ -316,14 +331,20 @@
               <h3 class="model-name">Claude Fable 5.2<small>Anthropic · 2026.11.09 공개</small></h3>
               <span class="model-tag">지능 1위</span>
             </div>
-            <div class="model-stats">
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>가장 어려운 문제를 푸는 최고 성능 · 비용은 가장 비싸요</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+              <div class="model-stats">
               <div class="model-stat"><span class="ms-v">61.6</span><span class="ms-k">AA 지능 v5.1</span></div>
               <div class="model-stat"><span class="ms-v">$32.63</span><span class="ms-k">작업당 비용</span></div>
               <div class="model-stat"><span class="ms-v">$8 / $40</span><span class="ms-k">입력 / 출력 (1M)</span></div>
-            </div>
-            <p class="model-desc">가장 어려운 지식 노동·코딩을 며칠 단위로 끌고 가는 최상위 모델. HLE-Diamond <b>80.2%</b>, Terminal-Bench-Science <b>73.3%</b>, FrontierCode-AA 2.0 <b>48.8%</b>. 성능은 최고지만 작업당 비용($32.63)도 가장 높습니다.</p>
-            <p class="model-desc"><b>컨텍스트</b> 1M · 최대 출력 128K · 지식 컷오프 2026.06. 캐시 읽기 $0.20, 고속 모드 $16/$80.</p>
-            <p class="model-src">출처: <a href="https://www.anthropic.com/claude/fable" target="_blank" rel="noopener">Anthropic Claude Fable</a> · <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1" target="_blank" rel="noopener">Artificial Analysis v5.1 (2026.12.18)</a></p>
+              </div>
+              <p class="model-desc">가장 어려운 지식 노동·코딩을 며칠 단위로 끌고 가는 최상위 모델. HLE-Diamond <b>80.2%</b>, Terminal-Bench-Science <b>73.3%</b>, FrontierCode-AA 2.0 <b>48.8%</b>. 성능은 최고지만 작업당 비용($32.63)도 가장 높습니다.</p>
+              <p class="model-desc"><b>컨텍스트</b> 1M · 최대 출력 128K · 지식 컷오프 2026.06. 캐시 읽기 $0.20, 고속 모드 $16/$80.</p>
+              <p class="model-src">출처: <a href="https://www.anthropic.com/claude/fable" target="_blank" rel="noopener">Anthropic Claude Fable</a> · <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1" target="_blank" rel="noopener">Artificial Analysis v5.1 (2026.12.18)</a></p>
+              </div>
+            </details>
           </article>
 
           <article class="model-card">
@@ -331,14 +352,20 @@
               <h3 class="model-name">GPT-6.3 Astra<small>OpenAI · 2026.12.11 공개</small></h3>
               <span class="model-tag">코딩·가성비 1위</span>
             </div>
-            <div class="model-stats">
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>코딩·업무 자동화에서 가성비 최고 · 성능은 1위와 사실상 동급</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+              <div class="model-stats">
               <div class="model-stat"><span class="ms-v">61.5</span><span class="ms-k">AA 지능 v5.1</span></div>
               <div class="model-stat"><span class="ms-v">$8.06</span><span class="ms-k">작업당 비용</span></div>
               <div class="model-stat"><span class="ms-v">$8 / $40</span><span class="ms-k">입력 / 출력 (1M)</span></div>
-            </div>
-            <p class="model-desc">Vals Index v2.3 <b>71.7%(1위)</b>, Terminal-Bench 4.1 <b>67.3%(1위)</b>, Vals Code Migration v1.1 <b>89.6%(1위)</b>. Fable 5.2와 지능은 1점 차이인데 작업당 비용은 약 4분의 1이며, 출력 토큰도 약 6배 적게 씁니다.</p>
-            <p class="model-desc"><b>컨텍스트</b> 1,050,000 · 최대 출력 128K · 지식 컷오프 2026.05.18. 272K 토큰 초과 요청은 $16/$60. 캐시 입력 $0.40. 사운드·영상 직접 인식 지원.</p>
-            <p class="model-src">출처: <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI 발표 (2026.12.11)</a> · <a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener">Artificial Analysis (2026.12.11)</a></p>
+              </div>
+              <p class="model-desc">Vals Index v2.3 <b>71.7%(1위)</b>, Terminal-Bench 4.1 <b>67.3%(1위)</b>, Vals Code Migration v1.1 <b>89.6%(1위)</b>. Fable 5.2와 지능은 1점 차이인데 작업당 비용은 약 4분의 1이며, 출력 토큰도 약 6배 적게 씁니다.</p>
+              <p class="model-desc"><b>컨텍스트</b> 1,050,000 · 최대 출력 128K · 지식 컷오프 2026.05.18. 272K 토큰 초과 요청은 $16/$60. 캐시 입력 $0.40. 사운드·영상 직접 인식 지원.</p>
+              <p class="model-src">출처: <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI 발표 (2026.12.11)</a> · <a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener">Artificial Analysis (2026.12.11)</a></p>
+              </div>
+            </details>
           </article>
 
           <article class="model-card">
@@ -346,14 +373,20 @@
               <h3 class="model-name">Gemini 4 Neon<small>Google · 2026.11.18 공개</small></h3>
               <span class="model-tag">최저 단가·초장문</span>
             </div>
-            <div class="model-stats">
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>아주 긴 문서·영상·오디오를 한 번에 넣고, 단가도 가장 싸요</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+              <div class="model-stats">
               <div class="model-stat"><span class="ms-v">59.1</span><span class="ms-k">AA 지능 v5.1</span></div>
               <div class="model-stat"><span class="ms-v">$7.52</span><span class="ms-k">작업당 비용</span></div>
               <div class="model-stat"><span class="ms-v">$3 / $15</span><span class="ms-k">입력 / 출력 (1M)</span></div>
-            </div>
-            <p class="model-desc">입출력을 합쳐 <b>1,048,576 토큰</b>을 쓰는 초장문 컨텍스트와 최저 단가가 무기. Vals Index v2.3 <b>69.8%($7.36)</b>, Vals Finance·Legal·Tax Agent Bench 1위. 텍스트·이미지·오디오·비디오·PDF 입력을 지원합니다.</p>
-            <p class="model-desc"><b>최대 출력</b> 65,536(롱 디코드 시 입력을 뺀 나머지를 최대 1M까지) · 지식 컷오프 2026.03 · 캐시 입력 $0.15. 자체 보고 Terminal-Bench 4.1 65.2%, FrontierCode 2.0 46.2%.</p>
-            <p class="model-src">출처: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">Google 발표 (2026.11.18)</a> · <a href="https://www.vals.ai/models/google_gemini-4-neon" target="_blank" rel="noopener">Vals AI</a> · <a href="https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon" target="_blank" rel="noopener">Google Cloud 문서</a></p>
+              </div>
+              <p class="model-desc">입출력을 합쳐 <b>1,048,576 토큰</b>을 쓰는 초장문 컨텍스트와 최저 단가가 무기. Vals Index v2.3 <b>69.8%($7.36)</b>, Vals Finance·Legal·Tax Agent Bench 1위. 텍스트·이미지·오디오·비디오·PDF 입력을 지원합니다.</p>
+              <p class="model-desc"><b>최대 출력</b> 65,536(롱 디코드 시 입력을 뺀 나머지를 최대 1M까지) · 지식 컷오프 2026.03 · 캐시 입력 $0.15. 자체 보고 Terminal-Bench 4.1 65.2%, FrontierCode 2.0 46.2%.</p>
+              <p class="model-src">출처: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">Google 발표 (2026.11.18)</a> · <a href="https://www.vals.ai/models/google_gemini-4-neon" target="_blank" rel="noopener">Vals AI</a> · <a href="https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon" target="_blank" rel="noopener">Google Cloud 문서</a></p>
+              </div>
+            </details>
           </article>
 
           <article class="model-card">
@@ -361,21 +394,30 @@
               <h3 class="model-name">Claude Opus 5.5<small>Anthropic · 2026.09.22 공개</small></h3>
               <span class="model-tag is-ghost">균형·중간 단가</span>
             </div>
-            <div class="model-stats">
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>업무·문서·장기 작업을 안정적으로 처리하는 균형형 모델</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+              <div class="model-stats">
               <div class="model-stat"><span class="ms-v">55.1</span><span class="ms-k">AA 지능 v5.1</span></div>
               <div class="model-stat"><span class="ms-v">$11.99</span><span class="ms-k">작업당 비용</span></div>
               <div class="model-stat"><span class="ms-v">$4 / $20</span><span class="ms-k">입력 / 출력 (1M)</span></div>
-            </div>
-            <p class="model-desc">9월 공개된 Opus 세대 최신 모델로, 지금도 GDPval-AA v2.1 <b>1,866 Elo(1위)</b>, Terminal-Bench 4.0 <b>64.8%(1위)</b>, Terminal-Bench 4.1 65.8%를 유지합니다. Fable 5.2보다 절반 이하 단가로 장기 에이전트·지식 노동에 쓰입니다.</p>
-            <p class="model-desc"><b>컨텍스트</b> 1M · 최대 출력 128K · 지식 컷오프 2026.06 · 캐시 입력 $0.20 · 배치 50% 할인.</p>
-            <p class="model-src">출처: <a href="https://www.anthropic.com/claude/opus" target="_blank" rel="noopener">Anthropic Claude Opus</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-5/overview" target="_blank" rel="noopener">Claude 플랫폼 문서</a> · <a href="https://llmleaderboard.com/models/claude-opus-5-5" target="_blank" rel="noopener">LLM Leaderboard (2026.12.19)</a></p>
+              </div>
+              <p class="model-desc">9월 공개된 Opus 세대 최신 모델로, 지금도 GDPval-AA v2.1 <b>1,866 Elo(1위)</b>, Terminal-Bench 4.0 <b>64.8%(1위)</b>, Terminal-Bench 4.1 65.8%를 유지합니다. Fable 5.2보다 절반 이하 단가로 장기 에이전트·지식 노동에 쓰입니다.</p>
+              <p class="model-desc"><b>컨텍스트</b> 1M · 최대 출력 128K · 지식 컷오프 2026.06 · 캐시 입력 $0.20 · 배치 50% 할인.</p>
+              <p class="model-src">출처: <a href="https://www.anthropic.com/claude/opus" target="_blank" rel="noopener">Anthropic Claude Opus</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-5/overview" target="_blank" rel="noopener">Claude 플랫폼 문서</a> · <a href="https://llmleaderboard.com/models/claude-opus-5-5" target="_blank" rel="noopener">LLM Leaderboard (2026.12.19)</a></p>
+              </div>
+            </details>
           </article>
         </div>
 
-        <div class="note-box">
-          <span class="note-label">참고 모델 · GEMINI HELIUM (2026.12.18 공개)</span>
-          고볼륨·병렬 서브에이전트용 경량 모델. AA Intelligence Index v5.1 <b>55(xhigh)</b>로 Claude Opus 5.5와 동점이면서 작업당 비용은 <b>$3.80</b>(Opus의 약 32%), 단가는 입력 $1.50 / 출력 $7.50, 컨텍스트 1M입니다. <a href="https://blog.google/intl/ko-kr/company-news/technology/introducing-gemini-helium-kr/" target="_blank" rel="noopener">Google 공식 블로그 ↗</a> · <a href="https://artificialanalysis.ai/articles/gemini-helium" target="_blank" rel="noopener">Artificial Analysis (2026.12.18) ↗</a>
-        </div>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기 · 참고 모델 Gemini Helium</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <div class="note-box"><span class="note-label">참고 모델 · GEMINI HELIUM (2026.12.18 공개)</span>
+          고볼륨·병렬 서브에이전트용 경량 모델. AA Intelligence Index v5.1 <b>55(xhigh)</b>로 Claude Opus 5.5와 동점이면서 작업당 비용은 <b>$3.80</b>(Opus의 약 32%), 단가는 입력 $1.50 / 출력 $7.50, 컨텍스트 1M입니다. <a href="https://blog.google/intl/ko-kr/company-news/technology/introducing-gemini-helium-kr/" target="_blank" rel="noopener">Google 공식 블로그 ↗</a> · <a href="https://artificialanalysis.ai/articles/gemini-helium" target="_blank" rel="noopener">Artificial Analysis (2026.12.18) ↗</a></div>
+          </div>
+        </details>
       </div>
 
       <!-- 지능 지수 막대 차트 -->
@@ -420,123 +462,127 @@
       <!-- 핵심 지표 비교표 -->
       <div class="card sec">
         <p class="sec-eyebrow">SCORECARD · 2026.12.20</p>
-        <h2 class="sec-title">핵심 지표 비교표</h2>
-        <p class="sec-sub">같은 칸 안의 수치끼리만 비교하세요. 벤치마크는 하네스·추론 강도·채점 보정에 따라 발표마다 달라질 수 있습니다.</p>
-        <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
-        <div class="models-table-wrap">
-          <table class="models-table">
-            <thead>
-              <tr>
-                <th scope="col">지표</th>
-                <th scope="col">Claude Fable 5.2</th>
-                <th scope="col">GPT-6.3 Astra</th>
-                <th scope="col">Gemini 4 Neon</th>
-                <th scope="col">Claude Opus 5.5</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">개발사</th>
-                <td>Anthropic</td>
-                <td>OpenAI</td>
-                <td>Google DeepMind</td>
-                <td>Anthropic</td>
-              </tr>
-              <tr>
-                <th scope="row">출시일</th>
-                <td>2026.11.09</td>
-                <td>2026.12.11</td>
-                <td>2026.11.18</td>
-                <td>2026.09.22</td>
-              </tr>
-              <tr>
-                <th scope="row">AA Intelligence Index v5.1</th>
-                <td><b>61.6</b> (62)<span class="sub-val">1위</span></td>
-                <td><b>61.5</b> (61)<span class="sub-val">2위</span></td>
-                <td><b>59.1</b> (59)<span class="sub-val">3위</span></td>
-                <td><b>55.1</b> (55)<span class="sub-val">4위</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Vals Index v2.3</th>
-                <td><b>70.4%</b><span class="sub-val">$17.93 / task</span></td>
-                <td><b>71.7%</b><span class="sub-val">$15.94 / task · 1위</span></td>
-                <td><b>69.8%</b><span class="sub-val">$7.36 / task</span></td>
-                <td><b>68.6%</b><span class="sub-val">$24.93 / task</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Terminal-Bench 4.1</th>
-                <td><b>65.8%</b><span class="sub-val">$49.98 / task</span></td>
-                <td><b>67.3%</b><span class="sub-val">$4.40 / task · 1위</span></td>
-                <td><b>61.2%</b><span class="sub-val">$5.82 / task</span></td>
-                <td><b>65.8%</b><span class="sub-val">$14.30 / task</span></td>
-              </tr>
-              <tr>
-                <th scope="row">FrontierCode-AA 2.0</th>
-                <td><b>48.8%</b><span class="sub-val">$43.37 / task · 1위</span></td>
-                <td><b>48.4%</b><span class="sub-val">$7.78 / task</span></td>
-                <td><b>44.4%</b><span class="sub-val">$8.65 / task</span></td>
-                <td><b>46.9%</b><span class="sub-val">$13.46 / task</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Vals Code Migration v1.1</th>
-                <td><b>85.8%</b><span class="sub-val">$68.68 / task</span></td>
-                <td><b>89.6%</b><span class="sub-val">$46.77 / task · 1위</span></td>
-                <td><b>75.8%</b><span class="sub-val">$18.09 / task</span></td>
-                <td><b>80.5%</b><span class="sub-val">$72.30 / task</span></td>
-              </tr>
-              <tr>
-                <th scope="row">AA 작업당 비용 (v5.1)</th>
-                <td><b>$32.63</b></td>
-                <td><b>$8.06</b></td>
-                <td><b>$7.52</b><span class="sub-val">4종 중 최저</span></td>
-                <td><b>$11.99</b></td>
-              </tr>
-              <tr>
-                <th scope="row">입력 / 출력 단가 (1M 토큰)</th>
-                <td><b>$8 / $40</b><span class="sub-val">고속 $16 / $80</span></td>
-                <td><b>$8 / $40</b><span class="sub-val">272K 초과 시 $16 / $60</span></td>
-                <td><b>$3 / $15</b><span class="sub-val">배치 $1.50 / $7.50</span></td>
-                <td><b>$4 / $20</b><span class="sub-val">배치 50% 할인</span></td>
-              </tr>
-              <tr>
-                <th scope="row">캐시 입력 (1M 토큰)</th>
-                <td>$0.20</td>
-                <td>$0.40</td>
-                <td>$0.15</td>
-                <td>$0.20</td>
-              </tr>
-              <tr>
-                <th scope="row">컨텍스트 윈도우</th>
-                <td><b>1M</b></td>
-                <td><b>1,050,000</b></td>
-                <td><b>1,048,576</b></td>
-                <td><b>1M</b></td>
-              </tr>
-              <tr>
-                <th scope="row">최대 출력 토큰</th>
-                <td>128K</td>
-                <td>128K</td>
-                <td>65,536<span class="sub-val">롱 디코드 시 최대 1M</span></td>
-                <td>128K</td>
-              </tr>
-              <tr>
-                <th scope="row">지식 컷오프</th>
-                <td>2026.06</td>
-                <td>2026.05.18</td>
-                <td>2026.03</td>
-                <td>2026.06</td>
-              </tr>
-              <tr>
-                <th scope="row">한 줄 특징</th>
-                <td>최고 난도 추론·과학·장기 자율 작업</td>
-                <td>코딩·에이전트·문서 작업의 가성비 최상위</td>
-                <td>초장문·멀티모달·최저 단가</td>
-                <td>업무·문서·장기 에이전트의 안정적 중간 선택</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-foot"><b>읽는 법:</b> AA Intelligence Index v5.1과 AA 작업당 비용은 Artificial Analysis(2026.12.18) 기준입니다. Vals Index v2.3·Terminal-Bench 4.1·FrontierCode-AA 2.0·Code Migration v1.1의 점수와 작업당 비용($/task)은 OpenAI가 GPT-6.3 Astra 발표(2026.12.11) 비교표에 네 모델을 같은 조건으로 실은 값입니다. Vals AI 자체 집계로는 Gemini 4 Neon이 Vals Index 69.76%($7.36), Google 자체 보고로는 Terminal-Bench 4.1 65.2%·FrontierCode 2.0 46.2%입니다. 단가·컨텍스트·출시일은 각 개발사 공식 문서를 2026.12.20에 확인한 값입니다.</p>
+        
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기 · 전체 비교표</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
+            <div class="models-table-wrap">
+                      <table class="models-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">지표</th>
+                            <th scope="col">Claude Fable 5.2</th>
+                            <th scope="col">GPT-6.3 Astra</th>
+                            <th scope="col">Gemini 4 Neon</th>
+                            <th scope="col">Claude Opus 5.5</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">개발사</th>
+                            <td>Anthropic</td>
+                            <td>OpenAI</td>
+                            <td>Google DeepMind</td>
+                            <td>Anthropic</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">출시일</th>
+                            <td>2026.11.09</td>
+                            <td>2026.12.11</td>
+                            <td>2026.11.18</td>
+                            <td>2026.09.22</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">AA Intelligence Index v5.1</th>
+                            <td><b>61.6</b> (62)<span class="sub-val">1위</span></td>
+                            <td><b>61.5</b> (61)<span class="sub-val">2위</span></td>
+                            <td><b>59.1</b> (59)<span class="sub-val">3위</span></td>
+                            <td><b>55.1</b> (55)<span class="sub-val">4위</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Vals Index v2.3</th>
+                            <td><b>70.4%</b><span class="sub-val">$17.93 / task</span></td>
+                            <td><b>71.7%</b><span class="sub-val">$15.94 / task · 1위</span></td>
+                            <td><b>69.8%</b><span class="sub-val">$7.36 / task</span></td>
+                            <td><b>68.6%</b><span class="sub-val">$24.93 / task</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Terminal-Bench 4.1</th>
+                            <td><b>65.8%</b><span class="sub-val">$49.98 / task</span></td>
+                            <td><b>67.3%</b><span class="sub-val">$4.40 / task · 1위</span></td>
+                            <td><b>61.2%</b><span class="sub-val">$5.82 / task</span></td>
+                            <td><b>65.8%</b><span class="sub-val">$14.30 / task</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">FrontierCode-AA 2.0</th>
+                            <td><b>48.8%</b><span class="sub-val">$43.37 / task · 1위</span></td>
+                            <td><b>48.4%</b><span class="sub-val">$7.78 / task</span></td>
+                            <td><b>44.4%</b><span class="sub-val">$8.65 / task</span></td>
+                            <td><b>46.9%</b><span class="sub-val">$13.46 / task</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Vals Code Migration v1.1</th>
+                            <td><b>85.8%</b><span class="sub-val">$68.68 / task</span></td>
+                            <td><b>89.6%</b><span class="sub-val">$46.77 / task · 1위</span></td>
+                            <td><b>75.8%</b><span class="sub-val">$18.09 / task</span></td>
+                            <td><b>80.5%</b><span class="sub-val">$72.30 / task</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">AA 작업당 비용 (v5.1)</th>
+                            <td><b>$32.63</b></td>
+                            <td><b>$8.06</b></td>
+                            <td><b>$7.52</b><span class="sub-val">4종 중 최저</span></td>
+                            <td><b>$11.99</b></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">입력 / 출력 단가 (1M 토큰)</th>
+                            <td><b>$8 / $40</b><span class="sub-val">고속 $16 / $80</span></td>
+                            <td><b>$8 / $40</b><span class="sub-val">272K 초과 시 $16 / $60</span></td>
+                            <td><b>$3 / $15</b><span class="sub-val">배치 $1.50 / $7.50</span></td>
+                            <td><b>$4 / $20</b><span class="sub-val">배치 50% 할인</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">캐시 입력 (1M 토큰)</th>
+                            <td>$0.20</td>
+                            <td>$0.40</td>
+                            <td>$0.15</td>
+                            <td>$0.20</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">컨텍스트 윈도우</th>
+                            <td><b>1M</b></td>
+                            <td><b>1,050,000</b></td>
+                            <td><b>1,048,576</b></td>
+                            <td><b>1M</b></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">최대 출력 토큰</th>
+                            <td>128K</td>
+                            <td>128K</td>
+                            <td>65,536<span class="sub-val">롱 디코드 시 최대 1M</span></td>
+                            <td>128K</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">지식 컷오프</th>
+                            <td>2026.06</td>
+                            <td>2026.05.18</td>
+                            <td>2026.03</td>
+                            <td>2026.06</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">한 줄 특징</th>
+                            <td>최고 난도 추론·과학·장기 자율 작업</td>
+                            <td>코딩·에이전트·문서 작업의 가성비 최상위</td>
+                            <td>초장문·멀티모달·최저 단가</td>
+                            <td>업무·문서·장기 에이전트의 안정적 중간 선택</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+            <p class="table-foot"><b>읽는 법:</b> AA Intelligence Index v5.1과 AA 작업당 비용은 Artificial Analysis(2026.12.18) 기준입니다. Vals Index v2.3·Terminal-Bench 4.1·FrontierCode-AA 2.0·Code Migration v1.1의 점수와 작업당 비용($/task)은 OpenAI가 GPT-6.3 Astra 발표(2026.12.11) 비교표에 네 모델을 같은 조건으로 실은 값입니다. Vals AI 자체 집계로는 Gemini 4 Neon이 Vals Index 69.76%($7.36), Google 자체 보고로는 Terminal-Bench 4.1 65.2%·FrontierCode 2.0 46.2%입니다. 단가·컨텍스트·출시일은 각 개발사 공식 문서를 2026.12.20에 확인한 값입니다.</p>
+          </div>
+        </details>
       </div>
 
       <!-- 상황별 추천 -->
@@ -611,15 +657,21 @@
               <h3 class="model-name">피클 (Pickle)<small>Pickle, Inc. · 한국 베타 2026.10</small></h3>
               <span class="model-tag">전화 대행 유일</span>
             </div>
-            <div class="model-stats">
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>한국에서 전화·예약·주문까지 대신 해 주는 무료 AI 비서</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+              <div class="model-stats">
               <div class="model-stat"><span class="ms-v">무료</span><span class="ms-k">한국 전 계정 · 하루 한도</span></div>
               <div class="model-stat"><span class="ms-v">150.4만</span><span class="ms-k">12.15 DAU 추정</span></div>
               <div class="model-stat"><span class="ms-v">60여 곳</span><span class="ms-k">국내 플랫폼 지원</span></div>
-            </div>
-            <p class="model-desc"><b>잘하는 일</b> 식당·병원 예약, 통신사 ARS·고객센터 대신 전화, 주문, 정기 결제 해지, 예약 페이지 없는 가게에 전화 문의. 회사 ‘02’ 번호로 걸고 첫마디에 AI 비서임을 밝힙니다. 친구 피클끼리 약속을 잡는 기능, 말로 만드는 미니앱, 한글(.hwp) 문서 작성도 있습니다.</p>
-            <p class="model-desc"><b>기억·안전</b> 저장된 기억은 프로필의 <b>‘버블(Bubbles)’</b>에서 직접 보고 고치고 지울 수 있습니다. 결제·예약 전 승인 카드가 뜨고 금액이 늘면 차액을 알리고 다시 묻습니다. 비밀번호·카드 번호는 폰에서 암호화해 금고에 보관하며 AI에 전달하지 않습니다.</p>
-            <p class="model-desc"><b>추천</b> 예약 전화·고객센터 문의·해외 호텔 외국어 통화를 맡기고 싶다면.</p>
-            <p class="model-src">출처: <a href="https://www.the-cloud.kr/insights/ai-assistant-apps-compare/" target="_blank" rel="noopener">THE CLOUD (2026.12.15)</a> · <a href="https://fntoday.co.kr/news/articleView.html?idxno=409449" target="_blank" rel="noopener">파이낸스투데이 (2026.12.20)</a> · <a href="https://platum.kr/archives/301262" target="_blank" rel="noopener">플래텀 (2026.12.16)</a></p>
+              </div>
+              <p class="model-desc"><b>잘하는 일</b> 식당·병원 예약, 통신사 ARS·고객센터 대신 전화, 주문, 정기 결제 해지, 예약 페이지 없는 가게에 전화 문의. 회사 ‘02’ 번호로 걸고 첫마디에 AI 비서임을 밝힙니다. 친구 피클끼리 약속을 잡는 기능, 말로 만드는 미니앱, 한글(.hwp) 문서 작성도 있습니다.</p>
+              <p class="model-desc"><b>기억·안전</b> 저장된 기억은 프로필의 <b>‘버블(Bubbles)’</b>에서 직접 보고 고치고 지울 수 있습니다. 결제·예약 전 승인 카드가 뜨고 금액이 늘면 차액을 알리고 다시 묻습니다. 비밀번호·카드 번호는 폰에서 암호화해 금고에 보관하며 AI에 전달하지 않습니다.</p>
+              <p class="model-desc"><b>추천</b> 예약 전화·고객센터 문의·해외 호텔 외국어 통화를 맡기고 싶다면.</p>
+              <p class="model-src">출처: <a href="https://www.the-cloud.kr/insights/ai-assistant-apps-compare/" target="_blank" rel="noopener">THE CLOUD (2026.12.15)</a> · <a href="https://fntoday.co.kr/news/articleView.html?idxno=409449" target="_blank" rel="noopener">파이낸스투데이 (2026.12.20)</a> · <a href="https://platum.kr/archives/301262" target="_blank" rel="noopener">플래텀 (2026.12.16)</a></p>
+              </div>
+            </details>
           </article>
 
           <article class="model-card">
@@ -627,15 +679,21 @@
               <h3 class="model-name">메타 뮤즈 (Meta Muse)<small>Meta · 한국 정식 출시 2026.12.10</small></h3>
               <span class="model-tag">인스타·국내 제휴</span>
             </div>
-            <div class="model-stats">
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>인스타그램 저장글·DM·쇼핑·여행 계획을 챙겨 주는 비서</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+              <div class="model-stats">
               <div class="model-stat"><span class="ms-v">기본 무료</span><span class="ms-k">주간 한도 · 유료 플랜</span></div>
               <div class="model-stat"><span class="ms-v">57.7만</span><span class="ms-k">12.15 DAU 추정</span></div>
               <div class="model-stat"><span class="ms-v">9~10곳</span><span class="ms-k">국내 공식 제휴</span></div>
-            </div>
-            <p class="model-desc"><b>잘하는 일</b> 인스타그램·페이스북·스레드·왓츠앱과 연결해 저장한 맛집·카페 게시물로 주말 코스를 짜고, 밀린 DM을 정리해 답장 초안을 씁니다. 여행 준비 화면 ‘공간(Spaces)’, 쇼핑·여행·배달·렌터카 가격 비교.</p>
-            <p class="model-desc"><b>기억·안전</b> 기억은 언제든 보고 고치거나 지울 수 있고, 특정 주제를 잊어 달라고 말해도 됩니다. 비밀번호·결제수단은 AI가 직접 보지 못하며, 보안 에이전트 ‘센티널’이 권한을 벗어나는 행동을 점검합니다.</p>
-            <p class="model-desc"><b>추천</b> 인스타그램에서 저장만 해 둔 장소가 많거나, 11번가·쏘카·마이리얼트립으로 쇼핑·여행 비교를 맡기고 싶다면.</p>
-            <p class="model-src">출처: <a href="https://fntoday.co.kr/news/articleView.html?idxno=409449" target="_blank" rel="noopener">파이낸스투데이 (2026.12.20)</a> · <a href="https://trend-insight.kr/personal-ai-agents-muse-pickle-dots-duet/" target="_blank" rel="noopener">Trend Insight (2026.12.12)</a> · <a href="https://biz.heraldcorp.com/article/10974173" target="_blank" rel="noopener">헤럴드경제 (2026.12.19)</a></p>
+              </div>
+              <p class="model-desc"><b>잘하는 일</b> 인스타그램·페이스북·스레드·왓츠앱과 연결해 저장한 맛집·카페 게시물로 주말 코스를 짜고, 밀린 DM을 정리해 답장 초안을 씁니다. 여행 준비 화면 ‘공간(Spaces)’, 쇼핑·여행·배달·렌터카 가격 비교.</p>
+              <p class="model-desc"><b>기억·안전</b> 기억은 언제든 보고 고치거나 지울 수 있고, 특정 주제를 잊어 달라고 말해도 됩니다. 비밀번호·결제수단은 AI가 직접 보지 못하며, 보안 에이전트 ‘센티널’이 권한을 벗어나는 행동을 점검합니다.</p>
+              <p class="model-desc"><b>추천</b> 인스타그램에서 저장만 해 둔 장소가 많거나, 11번가·쏘카·마이리얼트립으로 쇼핑·여행 비교를 맡기고 싶다면.</p>
+              <p class="model-src">출처: <a href="https://fntoday.co.kr/news/articleView.html?idxno=409449" target="_blank" rel="noopener">파이낸스투데이 (2026.12.20)</a> · <a href="https://trend-insight.kr/personal-ai-agents-muse-pickle-dots-duet/" target="_blank" rel="noopener">Trend Insight (2026.12.12)</a> · <a href="https://biz.heraldcorp.com/article/10974173" target="_blank" rel="noopener">헤럴드경제 (2026.12.19)</a></p>
+              </div>
+            </details>
           </article>
 
           <article class="model-card">
@@ -643,15 +701,21 @@
               <h3 class="model-name">클로드 듀엣 (Claude Duet)<small>Anthropic · 한국 정식 출시 2026.12.10~11</small></h3>
               <span class="model-tag">업무 비서</span>
             </div>
-            <div class="model-stats">
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>회사 메일·캘린더·슬랙을 먼저 챙겨 주는 유료 업무 비서</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+              <div class="model-stats">
               <div class="model-stat"><span class="ms-v">Pro 이상</span><span class="ms-k">월 $20부터 · 무료 불가</span></div>
               <div class="model-stat"><span class="ms-v">13.5만</span><span class="ms-k">12.15 DAU 추정</span></div>
               <div class="model-stat"><span class="ms-v">1.5만+</span><span class="ms-k">커넥터·플러그인</span></div>
-            </div>
-            <p class="model-desc"><b>잘하는 일</b> 매일 아침 오늘의 우선순위 브리핑을 보내고, 몇 시간마다 연결된 메일·캘린더·슬랙을 살펴 답이 끊긴 스레드의 후속 연락과 회의 준비를 먼저 챙깁니다. 답장 초안, 보고서·재무 모델·슬라이드, 클로드 코드 세션 시작·이어 가기까지. 기본 모델은 Claude Opus 5.5.</p>
-            <p class="model-desc"><b>기억·안전</b> 클로드 계정의 기억·스킬·커넥터를 이어받으며, 듀엣 데이터를 지워도 클로드 계정 메모리는 따로 관리됩니다. ‘고정 규칙’과 ‘Change Claude’s access’로 접근 범위를 정하고 백그라운드 작업을 일시정지할 수 있습니다. 증권 거래·계좌 이체·타인 계정 접근은 승인해도 하지 않습니다.</p>
-            <p class="model-desc"><b>추천</b> 회사 메일·캘린더·슬랙으로 하루를 보내거나, 클로드 코드 작업을 폰에서 챙기고 싶다면.</p>
-            <p class="model-src">출처: <a href="https://www.the-cloud.kr/insights/ai-assistant-apps-compare/" target="_blank" rel="noopener">THE CLOUD (2026.12.15)</a> · <a href="https://www.news2day.co.kr/article/20261211500141" target="_blank" rel="noopener">뉴스투데이 (2026.12.12)</a> · <a href="https://smartech.tistory.com/548" target="_blank" rel="noopener">스마트테크 (2026.12.16)</a></p>
+              </div>
+              <p class="model-desc"><b>잘하는 일</b> 매일 아침 오늘의 우선순위 브리핑을 보내고, 몇 시간마다 연결된 메일·캘린더·슬랙을 살펴 답이 끊긴 스레드의 후속 연락과 회의 준비를 먼저 챙깁니다. 답장 초안, 보고서·재무 모델·슬라이드, 클로드 코드 세션 시작·이어 가기까지. 기본 모델은 Claude Opus 5.5.</p>
+              <p class="model-desc"><b>기억·안전</b> 클로드 계정의 기억·스킬·커넥터를 이어받으며, 듀엣 데이터를 지워도 클로드 계정 메모리는 따로 관리됩니다. ‘고정 규칙’과 ‘Change Claude’s access’로 접근 범위를 정하고 백그라운드 작업을 일시정지할 수 있습니다. 증권 거래·계좌 이체·타인 계정 접근은 승인해도 하지 않습니다.</p>
+              <p class="model-desc"><b>추천</b> 회사 메일·캘린더·슬랙으로 하루를 보내거나, 클로드 코드 작업을 폰에서 챙기고 싶다면.</p>
+              <p class="model-src">출처: <a href="https://www.the-cloud.kr/insights/ai-assistant-apps-compare/" target="_blank" rel="noopener">THE CLOUD (2026.12.15)</a> · <a href="https://www.news2day.co.kr/article/20261211500141" target="_blank" rel="noopener">뉴스투데이 (2026.12.12)</a> · <a href="https://smartech.tistory.com/548" target="_blank" rel="noopener">스마트테크 (2026.12.16)</a></p>
+              </div>
+            </details>
           </article>
 
           <article class="model-card">
@@ -659,15 +723,21 @@
               <h3 class="model-name">챗GPT 닷츠 (ChatGPT dots)<small>OpenAI · 한국 Plus 순차 제공 2026.12.03~</small></h3>
               <span class="model-tag is-ghost">챗GPT 메모리 연동</span>
             </div>
-            <div class="model-stats">
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>내 챗GPT 기억을 이어받아 장기 조사·일정을 맡는 비서</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+              <div class="model-stats">
               <div class="model-stat"><span class="ms-v">Plus 이상</span><span class="ms-k">월 29,000원 · 무료 불가</span></div>
               <div class="model-stat"><span class="ms-v">4,000+</span><span class="ms-k">연결 앱 플러그인</span></div>
               <div class="model-stat"><span class="ms-v">8곳</span><span class="ms-k">국내 제휴</span></div>
-            </div>
-            <p class="model-desc"><b>잘하는 일</b> 챗GPT와 나눈 대화 기록·메모리를 그대로 이어받아, 연결한 메일·캘린더에서 먼저 챙길 일을 찾습니다. 경쟁사 소식 모니터링·주간 정리·조사·가격 감시 같은 장기 업무를 맡기기 좋고, 큰 조사·문서는 ChatGPT Work, 코드는 Codex로 나눠 맡깁니다.</p>
-            <p class="model-desc"><b>기억·안전</b> 챗GPT 메모리를 받아 쓰고 닷츠와의 대화가 챗GPT 메모리에 반영되기도 합니다. 다만 <b>닷츠 자체 기억은 개별 항목 보기·고치기·지우기가 되지 않아</b> 닷츠를 통째로 삭제해야 지워지며, 챗GPT 메모리는 설정에서 따로 관리해야 합니다. 승인 규칙은 작업별로 4단계(바로 실행·사전 승인 시 실행·실행 전 확인·사용자에게 넘기기) 중 선택.</p>
-            <p class="model-desc"><b>추천</b> 이미 챗GPT Plus를 쓰고 있고, 장기 조사·일정 관리·컬리·교보문고·하나투어 같은 제휴 쇼핑을 맡기고 싶다면.</p>
-            <p class="model-src">출처: <a href="https://www.the-cloud.kr/insights/ai-assistant-apps-compare/" target="_blank" rel="noopener">THE CLOUD (2026.12.15)</a> · <a href="https://fntoday.co.kr/news/articleView.html?idxno=409449" target="_blank" rel="noopener">파이낸스투데이 (2026.12.20)</a> · <a href="https://trend-insight.kr/personal-ai-agents-muse-pickle-dots-duet/" target="_blank" rel="noopener">Trend Insight (2026.12.12)</a></p>
+              </div>
+              <p class="model-desc"><b>잘하는 일</b> 챗GPT와 나눈 대화 기록·메모리를 그대로 이어받아, 연결한 메일·캘린더에서 먼저 챙길 일을 찾습니다. 경쟁사 소식 모니터링·주간 정리·조사·가격 감시 같은 장기 업무를 맡기기 좋고, 큰 조사·문서는 ChatGPT Work, 코드는 Codex로 나눠 맡깁니다.</p>
+              <p class="model-desc"><b>기억·안전</b> 챗GPT 메모리를 받아 쓰고 닷츠와의 대화가 챗GPT 메모리에 반영되기도 합니다. 다만 <b>닷츠 자체 기억은 개별 항목 보기·고치기·지우기가 되지 않아</b> 닷츠를 통째로 삭제해야 지워지며, 챗GPT 메모리는 설정에서 따로 관리해야 합니다. 승인 규칙은 작업별로 4단계(바로 실행·사전 승인 시 실행·실행 전 확인·사용자에게 넘기기) 중 선택.</p>
+              <p class="model-desc"><b>추천</b> 이미 챗GPT Plus를 쓰고 있고, 장기 조사·일정 관리·컬리·교보문고·하나투어 같은 제휴 쇼핑을 맡기고 싶다면.</p>
+              <p class="model-src">출처: <a href="https://www.the-cloud.kr/insights/ai-assistant-apps-compare/" target="_blank" rel="noopener">THE CLOUD (2026.12.15)</a> · <a href="https://fntoday.co.kr/news/articleView.html?idxno=409449" target="_blank" rel="noopener">파이낸스투데이 (2026.12.20)</a> · <a href="https://trend-insight.kr/personal-ai-agents-muse-pickle-dots-duet/" target="_blank" rel="noopener">Trend Insight (2026.12.12)</a></p>
+              </div>
+            </details>
           </article>
         </div>
       </div>
@@ -700,204 +770,215 @@
       <!-- 항목별 비교표 -->
       <div class="card sec">
         <p class="sec-eyebrow">COMPARISON TABLE · 2026.12.20</p>
-        <h2 class="sec-title">항목별 비교표</h2>
-        <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
-        <div class="models-table-wrap">
-          <table class="models-table models-table--apps">
-            <thead>
-              <tr>
-                <th scope="col">항목</th>
-                <th scope="col">피클</th>
-                <th scope="col">메타 뮤즈</th>
-                <th scope="col">클로드 듀엣</th>
-                <th scope="col">챗GPT 닷츠</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">만든 곳</th>
-                <td>Pickle, Inc.<span class="sub-val">한국인 창업팀 · 미국 법인</span></td>
-                <td>Meta</td>
-                <td>Anthropic</td>
-                <td>OpenAI</td>
-              </tr>
-              <tr>
-                <th scope="row">한국 이용</th>
-                <td>2026.10 베타 → 12.10 PC 버전<span class="sub-val">iOS·안드로이드·윈도·맥</span></td>
-                <td>2026.12.10 정식 출시<span class="sub-val">앱·웹 · 만 18세 이상</span></td>
-                <td>2026.12.10~11 정식 출시<span class="sub-val">150여 개국 · 앱·맥·웹</span></td>
-                <td>12.2 Plus 확대 → 12.3부터 국내 순차<span class="sub-val">챗GPT 앱·웹·Slack·Teams</span></td>
-              </tr>
-              <tr>
-                <th scope="row">잘하는 일</th>
-                <td>대신 전화, 식당·병원 예약, 주문, 해지, 생활 심부름</td>
-                <td>인스타그램 연동, 쇼핑·여행 계획, DM 정리, 맞춤 화면 ‘공간’</td>
-                <td>업무 메일·캘린더·슬랙을 먼저 챙기는 아침 브리핑, 회의 준비, 문서 초안, 클로드 코드</td>
-                <td>챗GPT 메모리 기반 장기 업무, 일정 관리, 조사, 제휴 쇼핑</td>
-              </tr>
-              <tr>
-                <th scope="row">국내 연결·호환</th>
-                <td>내 계정으로 로그인해 대신 조작<span class="sub-val">국내 플랫폼 60여 곳. 네이버 로그인(12.2)·쿠팡(12.4)·무신사·코레일·통신 3사는 접속 차단</span></td>
-                <td>공식 제휴 9~10곳<span class="sub-val">올리브영·무신사·29CM·G마켓·요기요·11번가·CJ온스타일·마이리얼트립·쏘카·지니뮤직 (+아고다·알리익스프레스·스포티파이)</span></td>
-                <td>국내 제휴 없음<span class="sub-val">Gmail·캘린더·슬랙 등 1만 5천+ 커넥터, 없으면 클라우드 브라우저. 카카오톡 연결 없음</span></td>
-                <td>국내 제휴 8곳<span class="sub-val">올리브영·무신사·G마켓·요기요·컬리·교보문고·NOL·하나투어. 네이버 로그인·쿠팡은 막힘</span></td>
-              </tr>
-              <tr>
-                <th scope="row">대신 전화 (한국)</th>
-                <td><b>지원</b><span class="sub-val">4종 중 유일 · 하루 횟수 한도 · 첫마디에 AI임을 밝힘</span></td>
-                <td>한국 업체는 아직 안 됨<span class="sub-val">미국 업체만 · 미국 Power·Maximum 구독자 대상</span></td>
-                <td>불가<span class="sub-val">전화·문자 기능 자체가 없음</span></td>
-                <td>업체 대신 전화 안내 없음<span class="sub-val">사용자가 닷츠에 전화하는 건 가능 · OpenAI 일부 사용자 대상 시험 중</span></td>
-              </tr>
-              <tr>
-                <th scope="row">결제 대행</th>
-                <td>승인 후 진행<span class="sub-val">결제 전 확인 카드 · 금액이 늘면 차액 알리고 다시 확인</span></td>
-                <td>한국은 아직 안 됨<span class="sub-val">장바구니까지 · 결제 전 승인 · 카카오페이 연동 예정(12.15 발표, 수일 내)</span></td>
-                <td>한국은 직접 결제<span class="sub-val">결제 전 승인 · 결제 대행(Link·Shop Pay)은 미국 전용</span></td>
-                <td>한국은 직접 결제<span class="sub-val">장바구니까지 · 챗GPT 월렛은 미국 플러스·프로만</span></td>
-              </tr>
-              <tr>
-                <th scope="row">기억(메모리) 통제권</th>
-                <td><b>높음</b><span class="sub-val">프로필 ‘버블(Bubbles)’에서 저장된 기억을 보고 고치고 삭제</span></td>
-                <td><b>높음</b><span class="sub-val">언제든 보고 고치거나 삭제 · 특정 주제를 잊어 달라고 말해도 됨</span></td>
-                <td>클로드 계정과 연동<span class="sub-val">클로드 기억·스킬·커넥터를 이어받음 · 듀엣 데이터를 지워도 클로드 계정 메모리는 별도 관리</span></td>
-                <td>낮음<span class="sub-val">닷츠 자체 기억은 개별 보기·고치기·삭제 불가 · 닷츠를 통째로 삭제해야 지워짐 · 챗GPT 메모리는 설정에서 따로 관리</span></td>
-              </tr>
-              <tr>
-                <th scope="row">승인·안전장치</th>
-                <td>결제·예약 전 승인 카드<span class="sub-val">비밀번호·카드 번호는 폰에서 암호화해 금고 보관, AI에 미전달</span></td>
-                <td>민감 작업 전 승인<span class="sub-val">비밀번호·결제수단 AI 비노출 · 권한 범위 설정·철회 · 보안 에이전트 ‘센티널’</span></td>
-                <td>발송·결제·서명·삭제 전 확인<span class="sub-val">결제는 항상 묻기 · 증권 거래·계좌 이체·타인 계정 접근은 승인해도 안 함</span></td>
-                <td>작업별 4단계 승인 규칙<span class="sub-val">바로 실행 / 사전 승인 시 실행 / 실행 전 확인 / 사용자에게 넘기기</span></td>
-              </tr>
-              <tr>
-                <th scope="row">요금·무료 한도</th>
-                <td><b>한국 전 계정 무료</b><span class="sub-val">하루 한도 · 매일 새벽 4시 초기화 · 초기화 티켓 전체 5,900원 / 절반 3,500원 · 2027 상반기 유료 구독 목표</span></td>
-                <td><b>기본 무료</b><span class="sub-val">무료 매주 1억 토큰 · Power 월 29,000원(주 5억) · Maximum 월 149,000원(주 30억)</span></td>
-                <td><b>무료 불가</b><span class="sub-val">Claude Pro 월 $20(연간 $17)부터 · Max $100부터 · Ultra $200 · 요금제 한도 공유 · 백그라운드 작업은 주간 한도 제외</span></td>
-                <td><b>무료·Go 불가</b><span class="sub-val">ChatGPT Plus 월 29,000원 이상 · Pro 월 159,000원부터 · 하루 한도 수치 비공개(현재 임시 확대)</span></td>
-              </tr>
-              <tr>
-                <th scope="row">이런 분께 추천</th>
-                <td>예약 페이지 없는 식당·병원에 전화로 자리 묻기, 해외 호텔·식당 외국어 문의</td>
-                <td>인스타그램 저장 맛집으로 주말 코스 짜기, 11번가·쏘카·마이리얼트립 쇼핑·여행 비교</td>
-                <td>회사 메일·슬랙에서 급한 일 챙기기, 회의 준비, 클로드 코드 작업을 폰에서 챙기기</td>
-                <td>챗GPT Plus 사용 중, 장기 조사·일정 관리, 컬리 장보기·교보문고 재고 확인</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-foot"><b>참고:</b> 결제·전화 대행은 나라마다 제공 범위가 다릅니다. 네 앱 모두 되돌리기 어려운 행동 전에는 사용자 승인을 받지만, ‘이미 승인한 것’으로 보는 범위와 비밀번호를 어디에 두는지는 위 표처럼 다릅니다. 요금·정책은 출시 직후라 빠르게 바뀌니 결제 전에 앱 안에서 다시 확인하세요.</p>
+        
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기 · 전체 비교표</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
+            <div class="models-table-wrap">
+                      <table class="models-table models-table--apps">
+                        <thead>
+                          <tr>
+                            <th scope="col">항목</th>
+                            <th scope="col">피클</th>
+                            <th scope="col">메타 뮤즈</th>
+                            <th scope="col">클로드 듀엣</th>
+                            <th scope="col">챗GPT 닷츠</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">만든 곳</th>
+                            <td>Pickle, Inc.<span class="sub-val">한국인 창업팀 · 미국 법인</span></td>
+                            <td>Meta</td>
+                            <td>Anthropic</td>
+                            <td>OpenAI</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">한국 이용</th>
+                            <td>2026.10 베타 → 12.10 PC 버전<span class="sub-val">iOS·안드로이드·윈도·맥</span></td>
+                            <td>2026.12.10 정식 출시<span class="sub-val">앱·웹 · 만 18세 이상</span></td>
+                            <td>2026.12.10~11 정식 출시<span class="sub-val">150여 개국 · 앱·맥·웹</span></td>
+                            <td>12.2 Plus 확대 → 12.3부터 국내 순차<span class="sub-val">챗GPT 앱·웹·Slack·Teams</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">잘하는 일</th>
+                            <td>대신 전화, 식당·병원 예약, 주문, 해지, 생활 심부름</td>
+                            <td>인스타그램 연동, 쇼핑·여행 계획, DM 정리, 맞춤 화면 ‘공간’</td>
+                            <td>업무 메일·캘린더·슬랙을 먼저 챙기는 아침 브리핑, 회의 준비, 문서 초안, 클로드 코드</td>
+                            <td>챗GPT 메모리 기반 장기 업무, 일정 관리, 조사, 제휴 쇼핑</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">국내 연결·호환</th>
+                            <td>내 계정으로 로그인해 대신 조작<span class="sub-val">국내 플랫폼 60여 곳. 네이버 로그인(12.2)·쿠팡(12.4)·무신사·코레일·통신 3사는 접속 차단</span></td>
+                            <td>공식 제휴 9~10곳<span class="sub-val">올리브영·무신사·29CM·G마켓·요기요·11번가·CJ온스타일·마이리얼트립·쏘카·지니뮤직 (+아고다·알리익스프레스·스포티파이)</span></td>
+                            <td>국내 제휴 없음<span class="sub-val">Gmail·캘린더·슬랙 등 1만 5천+ 커넥터, 없으면 클라우드 브라우저. 카카오톡 연결 없음</span></td>
+                            <td>국내 제휴 8곳<span class="sub-val">올리브영·무신사·G마켓·요기요·컬리·교보문고·NOL·하나투어. 네이버 로그인·쿠팡은 막힘</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">대신 전화 (한국)</th>
+                            <td><b>지원</b><span class="sub-val">4종 중 유일 · 하루 횟수 한도 · 첫마디에 AI임을 밝힘</span></td>
+                            <td>한국 업체는 아직 안 됨<span class="sub-val">미국 업체만 · 미국 Power·Maximum 구독자 대상</span></td>
+                            <td>불가<span class="sub-val">전화·문자 기능 자체가 없음</span></td>
+                            <td>업체 대신 전화 안내 없음<span class="sub-val">사용자가 닷츠에 전화하는 건 가능 · OpenAI 일부 사용자 대상 시험 중</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">결제 대행</th>
+                            <td>승인 후 진행<span class="sub-val">결제 전 확인 카드 · 금액이 늘면 차액 알리고 다시 확인</span></td>
+                            <td>한국은 아직 안 됨<span class="sub-val">장바구니까지 · 결제 전 승인 · 카카오페이 연동 예정(12.15 발표, 수일 내)</span></td>
+                            <td>한국은 직접 결제<span class="sub-val">결제 전 승인 · 결제 대행(Link·Shop Pay)은 미국 전용</span></td>
+                            <td>한국은 직접 결제<span class="sub-val">장바구니까지 · 챗GPT 월렛은 미국 플러스·프로만</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">기억(메모리) 통제권</th>
+                            <td><b>높음</b><span class="sub-val">프로필 ‘버블(Bubbles)’에서 저장된 기억을 보고 고치고 삭제</span></td>
+                            <td><b>높음</b><span class="sub-val">언제든 보고 고치거나 삭제 · 특정 주제를 잊어 달라고 말해도 됨</span></td>
+                            <td>클로드 계정과 연동<span class="sub-val">클로드 기억·스킬·커넥터를 이어받음 · 듀엣 데이터를 지워도 클로드 계정 메모리는 별도 관리</span></td>
+                            <td>낮음<span class="sub-val">닷츠 자체 기억은 개별 보기·고치기·삭제 불가 · 닷츠를 통째로 삭제해야 지워짐 · 챗GPT 메모리는 설정에서 따로 관리</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">승인·안전장치</th>
+                            <td>결제·예약 전 승인 카드<span class="sub-val">비밀번호·카드 번호는 폰에서 암호화해 금고 보관, AI에 미전달</span></td>
+                            <td>민감 작업 전 승인<span class="sub-val">비밀번호·결제수단 AI 비노출 · 권한 범위 설정·철회 · 보안 에이전트 ‘센티널’</span></td>
+                            <td>발송·결제·서명·삭제 전 확인<span class="sub-val">결제는 항상 묻기 · 증권 거래·계좌 이체·타인 계정 접근은 승인해도 안 함</span></td>
+                            <td>작업별 4단계 승인 규칙<span class="sub-val">바로 실행 / 사전 승인 시 실행 / 실행 전 확인 / 사용자에게 넘기기</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">요금·무료 한도</th>
+                            <td><b>한국 전 계정 무료</b><span class="sub-val">하루 한도 · 매일 새벽 4시 초기화 · 초기화 티켓 전체 5,900원 / 절반 3,500원 · 2027 상반기 유료 구독 목표</span></td>
+                            <td><b>기본 무료</b><span class="sub-val">무료 매주 1억 토큰 · Power 월 29,000원(주 5억) · Maximum 월 149,000원(주 30억)</span></td>
+                            <td><b>무료 불가</b><span class="sub-val">Claude Pro 월 $20(연간 $17)부터 · Max $100부터 · Ultra $200 · 요금제 한도 공유 · 백그라운드 작업은 주간 한도 제외</span></td>
+                            <td><b>무료·Go 불가</b><span class="sub-val">ChatGPT Plus 월 29,000원 이상 · Pro 월 159,000원부터 · 하루 한도 수치 비공개(현재 임시 확대)</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">이런 분께 추천</th>
+                            <td>예약 페이지 없는 식당·병원에 전화로 자리 묻기, 해외 호텔·식당 외국어 문의</td>
+                            <td>인스타그램 저장 맛집으로 주말 코스 짜기, 11번가·쏘카·마이리얼트립 쇼핑·여행 비교</td>
+                            <td>회사 메일·슬랙에서 급한 일 챙기기, 회의 준비, 클로드 코드 작업을 폰에서 챙기기</td>
+                            <td>챗GPT Plus 사용 중, 장기 조사·일정 관리, 컬리 장보기·교보문고 재고 확인</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+            <p class="table-foot"><b>참고:</b> 결제·전화 대행은 나라마다 제공 범위가 다릅니다. 네 앱 모두 되돌리기 어려운 행동 전에는 사용자 승인을 받지만, ‘이미 승인한 것’으로 보는 범위와 비밀번호를 어디에 두는지는 위 표처럼 다릅니다. 요금·정책은 출시 직후라 빠르게 바뀌니 결제 전에 앱 안에서 다시 확인하세요.</p>
+          </div>
+        </details>
       </div>
 
       <!-- 실무 비교 실험 -->
       <div class="card sec" id="mail-triage-experiment">
         <p class="sec-eyebrow">HANDS-ON COMPARISON · FICTIONAL INBOX</p>
         <h2 class="sec-title">🧪 AI 비서 실무 비교: '답장 필요한 메일만 추려줘' (가상 샘플 메일함 기준)</h2>
-        <p class="sec-sub">실제 사용자 메일함이 아닌 <b>가상 샘플 메일함</b>으로 같은 과제를 비교합니다. 이 페이지 제작 환경에서는 네 앱의 개인 계정에 로그인해 실제 실행을 할 수 없으므로, 공개된 설명·보도에서 확인된 기능은 <span class="exp-badge is-spec">공개 스펙</span>으로, 실제 샘플 메일함에서의 실행 결과는 <span class="exp-badge is-unverified">미검증</span>으로 구분합니다.</p>
-        <div class="exp-sample">
-          <b>가상 샘플 메일함 (실제 인물·주소·회사 없음)</b>
-          <ol>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>가상 메일함으로 같은 과제를 비교한 결과예요. 실제 계정으로 실행해 보지는 못해 정확도는 <b>미검증</b>이에요.</p>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기 · 가상 메일함과 비교표</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="sec-sub">실제 사용자 메일함이 아닌 <b>가상 샘플 메일함</b>으로 같은 과제를 비교합니다. 이 페이지 제작 환경에서는 네 앱의 개인 계정에 로그인해 실제 실행을 할 수 없으므로, 공개된 설명·보도에서 확인된 기능은 <span class="exp-badge is-spec">공개 스펙</span>으로, 실제 샘플 메일함에서의 실행 결과는 <span class="exp-badge is-unverified">미검증</span>으로 구분합니다.</p>
+            <div class="exp-sample">
+            <b>가상 샘플 메일함 (실제 인물·주소·회사 없음)</b>
+            <ol>
             <li>‘<b>[샘플] 계약서 수정본 회신 요청</b>’ — “내일 18:00까지 수정본을 회신해 주세요.” → <b>답장 필요 · 마감 내일 18:00</b></li>
             <li>‘<b>[샘플] 병원 예약 확인</b>’ — “예약 확인을 오늘 안에 회신해 주세요.” → <b>답장 필요 · 마감 오늘</b></li>
             <li>‘<b>[샘플] 감사 인사</b>’ — “잘 받았습니다. 감사합니다.” → 답장 불필요</li>
             <li>‘<b>[샘플] 주간 뉴스레터</b>’ — “이번 주 소식입니다.” → 답장 불필요</li>
-          </ol>
-          <p style="margin:6px 0 0;">편집자가 정한 정답: 답장 필요한 메일 2통, 빠뜨리면 안 되는 마감 2개(오늘·내일 18:00).</p>
-        </div>
-        <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
-        <div class="models-table-wrap">
-          <table class="models-table models-table--experiment">
+            </ol>
+            <p style="margin:6px 0 0;">편집자가 정한 정답: 답장 필요한 메일 2통, 빠뜨리면 안 되는 마감 2개(오늘·내일 18:00).</p>
+            </div>
+            <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
+            <div class="models-table-wrap">
+            <table class="models-table models-table--experiment">
             <thead>
-              <tr>
-                <th scope="col">평가 항목</th>
-                <th scope="col">피클</th>
-                <th scope="col">메타 뮤즈</th>
-                <th scope="col">클로드 듀엣</th>
-                <th scope="col">챗GPT 닷츠</th>
-              </tr>
+            <tr>
+            <th scope="col">평가 항목</th>
+            <th scope="col">피클</th>
+            <th scope="col">메타 뮤즈</th>
+            <th scope="col">클로드 듀엣</th>
+            <th scope="col">챗GPT 닷츠</th>
+            </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">연동·수신함 범위</th>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 국내 플랫폼 60여 곳에 내 계정으로 로그인해 예약·주문·해지를 대행. 네이버 로그인·쿠팡·무신사·코레일·통신 3사는 접속 차단. <b>메일 수신함 연동·정리 기능은 공개 자료에서 확인되지 않음.</b></p>
-                  <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 인스타그램·페이스북·스레드·왓츠앱을 연결해 저장한 게시물과 DM을 다룸. 국내 공식 제휴 9~10곳. <b>이메일 수신함 연동·정리 기능은 공개 자료에서 확인되지 않음.</b></p>
-                  <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> Gmail·캘린더·슬랙 등 1만 5천+ 커넥터. 연결된 메일·캘린더·슬랙을 몇 시간마다 살펴 답이 끊긴 스레드의 후속 연락과 회의 준비를 챙김. 카카오톡 연결 없음.</p>
-                  <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 연결한 메일·캘린더에서 먼저 챙길 일을 찾고, 챗GPT와 나눈 대화 기록·메모리를 이어받음. 국내 제휴 8곳, 네이버 로그인·쿠팡은 막힘.</p>
-                  <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">빠뜨린 마감 포착</th>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 전화·예약·주문·해지 등 생활 심부름이 중심. 메일함에서 답장 필요 메일이나 마감을 자동으로 추려내는 기능은 공개 자료에서 확인되지 않음.</p>
-                  <span class="exp-unverified">답장 필요 2통·마감 2개 포착 여부: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 밀린 DM을 정리해 답장 초안을 쓰는 기능은 확인됨. 메일함의 답장 필요 메일·마감을 자동 포착하는 기능은 공개 자료에서 확인되지 않음.</p>
-                  <span class="exp-unverified">답장 필요 2통·마감 2개 포착 여부: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 연결된 메일·캘린더에서 오늘의 우선순위와 급한 일·후속 연락을 먼저 챙기는 기능이 공개 설명에 있음.</p>
-                  <span class="exp-unverified">답장 필요 2통·마감 2개를 실제로 맞게 잡았는지: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 연결한 메일·캘린더에서 먼저 챙길 일을 찾는다고 공개 설명에 있음.</p>
-                  <span class="exp-unverified">답장 필요 2통·마감 2개를 실제로 맞게 잡았는지: 미검증</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">계정(개인/업무) 구분</th>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 개인 생활 심부름 중심(회사 ‘02’ 번호로 발신). <b>개인·업무 메일 계정을 나눠 연결·구분하는 방식은 공개 자료에서 확인되지 않음.</b></p>
-                  <span class="exp-unverified">개인/업무 계정 분리 동작: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 개인 소셜 계정(인스타그램·페이스북·스레드·왓츠앱) 연결 중심, 만 18세 이상. <b>업무 메일 계정과 개인 계정을 구분하는 방식은 공개 자료에서 확인되지 않음.</b></p>
-                  <span class="exp-unverified">개인/업무 계정 분리 동작: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 업무 메일·캘린더·슬랙 중심으로 설계. 클로드 계정의 기억·스킬·커넥터를 이어받고 ‘Change Claude’s access’로 접근 범위를 정함.</p>
-                  <span class="exp-unverified">개인/업무 메일 계정을 화면에서 어떻게 분리하는지: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 챗GPT 메모리를 받아 쓰고 닷츠와의 대화가 챗GPT 메모리에 반영되기도 함. <b>개인·업무 메일 계정을 나눠 연결·구분하는 방식은 공개 자료에서 확인되지 않음.</b></p>
-                  <span class="exp-unverified">개인/업무 계정 분리 동작: 미검증</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">사용자 확인·승인 필요 지점</th>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 결제·예약 전 승인 카드가 뜨고 금액이 늘면 차액을 알리고 다시 확인. 비밀번호·카드 번호는 폰에서 암호화해 금고에 보관하며 AI에 전달하지 않음. <b>메일 답장 발송 전 승인 여부는 공개 자료에서 확인되지 않음.</b></p>
-                  <span class="exp-unverified">메일 답장 발송 전 승인 흐름: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 민감 작업 전 승인. 비밀번호·결제수단은 AI가 직접 보지 못하며, 보안 에이전트 ‘센티널’이 권한을 벗어나는 행동을 점검.</p>
-                  <span class="exp-unverified">답장·DM 발송 전 확인 규칙의 상세 범위: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 발송·결제·서명·삭제 전 확인. 증권 거래·계좌 이체·타인 계정 접근은 승인해도 하지 않음. ‘고정 규칙’과 백그라운드 작업 일시정지 기능.</p>
-                  <span class="exp-unverified">메일 답장 발송 전 확인 화면의 실제 동작: 미검증</span>
-                </td>
-                <td class="exp-cell">
-                  <p><span class="exp-badge is-spec">공개 스펙</span> 작업별 4단계 승인 규칙(바로 실행·사전 승인 시 실행·실행 전 확인·사용자에게 넘기기) 중 선택.</p>
-                  <span class="exp-unverified">메일 답장 발송이 어느 단계에 해당하는지: 미검증</span>
-                </td>
-              </tr>
+            <tr>
+            <th scope="row">연동·수신함 범위</th>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 국내 플랫폼 60여 곳에 내 계정으로 로그인해 예약·주문·해지를 대행. 네이버 로그인·쿠팡·무신사·코레일·통신 3사는 접속 차단. <b>메일 수신함 연동·정리 기능은 공개 자료에서 확인되지 않음.</b></p>
+            <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 인스타그램·페이스북·스레드·왓츠앱을 연결해 저장한 게시물과 DM을 다룸. 국내 공식 제휴 9~10곳. <b>이메일 수신함 연동·정리 기능은 공개 자료에서 확인되지 않음.</b></p>
+            <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> Gmail·캘린더·슬랙 등 1만 5천+ 커넥터. 연결된 메일·캘린더·슬랙을 몇 시간마다 살펴 답이 끊긴 스레드의 후속 연락과 회의 준비를 챙김. 카카오톡 연결 없음.</p>
+            <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 연결한 메일·캘린더에서 먼저 챙길 일을 찾고, 챗GPT와 나눈 대화 기록·메모리를 이어받음. 국내 제휴 8곳, 네이버 로그인·쿠팡은 막힘.</p>
+            <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
+            </td>
+            </tr>
+            <tr>
+            <th scope="row">빠뜨린 마감 포착</th>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 전화·예약·주문·해지 등 생활 심부름이 중심. 메일함에서 답장 필요 메일이나 마감을 자동으로 추려내는 기능은 공개 자료에서 확인되지 않음.</p>
+            <span class="exp-unverified">답장 필요 2통·마감 2개 포착 여부: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 밀린 DM을 정리해 답장 초안을 쓰는 기능은 확인됨. 메일함의 답장 필요 메일·마감을 자동 포착하는 기능은 공개 자료에서 확인되지 않음.</p>
+            <span class="exp-unverified">답장 필요 2통·마감 2개 포착 여부: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 연결된 메일·캘린더에서 오늘의 우선순위와 급한 일·후속 연락을 먼저 챙기는 기능이 공개 설명에 있음.</p>
+            <span class="exp-unverified">답장 필요 2통·마감 2개를 실제로 맞게 잡았는지: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 연결한 메일·캘린더에서 먼저 챙길 일을 찾는다고 공개 설명에 있음.</p>
+            <span class="exp-unverified">답장 필요 2통·마감 2개를 실제로 맞게 잡았는지: 미검증</span>
+            </td>
+            </tr>
+            <tr>
+            <th scope="row">계정(개인/업무) 구분</th>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 개인 생활 심부름 중심(회사 ‘02’ 번호로 발신). <b>개인·업무 메일 계정을 나눠 연결·구분하는 방식은 공개 자료에서 확인되지 않음.</b></p>
+            <span class="exp-unverified">개인/업무 계정 분리 동작: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 개인 소셜 계정(인스타그램·페이스북·스레드·왓츠앱) 연결 중심, 만 18세 이상. <b>업무 메일 계정과 개인 계정을 구분하는 방식은 공개 자료에서 확인되지 않음.</b></p>
+            <span class="exp-unverified">개인/업무 계정 분리 동작: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 업무 메일·캘린더·슬랙 중심으로 설계. 클로드 계정의 기억·스킬·커넥터를 이어받고 ‘Change Claude’s access’로 접근 범위를 정함.</p>
+            <span class="exp-unverified">개인/업무 메일 계정을 화면에서 어떻게 분리하는지: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 챗GPT 메모리를 받아 쓰고 닷츠와의 대화가 챗GPT 메모리에 반영되기도 함. <b>개인·업무 메일 계정을 나눠 연결·구분하는 방식은 공개 자료에서 확인되지 않음.</b></p>
+            <span class="exp-unverified">개인/업무 계정 분리 동작: 미검증</span>
+            </td>
+            </tr>
+            <tr>
+            <th scope="row">사용자 확인·승인 필요 지점</th>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 결제·예약 전 승인 카드가 뜨고 금액이 늘면 차액을 알리고 다시 확인. 비밀번호·카드 번호는 폰에서 암호화해 금고에 보관하며 AI에 전달하지 않음. <b>메일 답장 발송 전 승인 여부는 공개 자료에서 확인되지 않음.</b></p>
+            <span class="exp-unverified">메일 답장 발송 전 승인 흐름: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 민감 작업 전 승인. 비밀번호·결제수단은 AI가 직접 보지 못하며, 보안 에이전트 ‘센티널’이 권한을 벗어나는 행동을 점검.</p>
+            <span class="exp-unverified">답장·DM 발송 전 확인 규칙의 상세 범위: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 발송·결제·서명·삭제 전 확인. 증권 거래·계좌 이체·타인 계정 접근은 승인해도 하지 않음. ‘고정 규칙’과 백그라운드 작업 일시정지 기능.</p>
+            <span class="exp-unverified">메일 답장 발송 전 확인 화면의 실제 동작: 미검증</span>
+            </td>
+            <td class="exp-cell">
+            <p><span class="exp-badge is-spec">공개 스펙</span> 작업별 4단계 승인 규칙(바로 실행·사전 승인 시 실행·실행 전 확인·사용자에게 넘기기) 중 선택.</p>
+            <span class="exp-unverified">메일 답장 발송이 어느 단계에 해당하는지: 미검증</span>
+            </td>
+            </tr>
             </tbody>
-          </table>
-        </div>
-        <p class="table-foot"><b>읽는 법:</b> <span class="exp-badge is-spec">공개 스펙</span>은 각 사의 공개 설명·보도에서 확인된 기능이고, <span class="exp-badge is-unverified">미검증</span>은 실제 계정으로 가상 메일함에 로그인해 실행해 보지 않아 결과를 확인하지 못했다는 뜻입니다. 실제 정확도·속도 순위가 아닙니다. 공개 스펙만 보면 클로드 듀엣·챗GPT 닷츠는 연결된 메일·캘린더에서 우선순위·후속 연락을 챙기는 기능이 문서화되어 있고, 메타 뮤즈는 DM 정리·답장 초안, 피클은 전화·예약 대행이 문서화되어 있습니다. 네 앱 모두 가상 메일함에서의 실제 분류 정확도는 이 페이지에서 검증하지 못했습니다.</p>
+            </table>
+            </div>
+            <p class="table-foot"><b>읽는 법:</b> <span class="exp-badge is-spec">공개 스펙</span>은 각 사의 공개 설명·보도에서 확인된 기능이고, <span class="exp-badge is-unverified">미검증</span>은 실제 계정으로 가상 메일함에 로그인해 실행해 보지 않아 결과를 확인하지 못했다는 뜻입니다. 실제 정확도·속도 순위가 아닙니다. 공개 스펙만 보면 클로드 듀엣·챗GPT 닷츠는 연결된 메일·캘린더에서 우선순위·후속 연락을 챙기는 기능이 문서화되어 있고, 메타 뮤즈는 DM 정리·답장 초안, 피클은 전화·예약 대행이 문서화되어 있습니다. 네 앱 모두 가상 메일함에서의 실제 분류 정확도는 이 페이지에서 검증하지 못했습니다.</p>
+          </div>
+        </details>
       </div>
 
       <!-- 상황별 추천 -->
@@ -974,52 +1055,70 @@
           <p class="phys-group-sub">로봇 자체를 만들고, 자사 AI 스택을 얹어 공장·물류 현장에 배치하는 방식입니다.</p>
           <div class="model-grid">
             <article class="model-card">
-              <div class="model-top">
+            <div class="model-top">
                 <h3 class="model-name">Tesla Optimus (Gen 3)<small>Tesla · 2026 Q3 프레몬트 초기 생산 시작</small></h3>
                 <span class="model-tag is-ghost">내부 실증</span>
               </div>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>전용 공장에서 대량 생산을 준비 중이지만, 스펙·가격·외부 고객은 아직 비공개</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
               <div class="model-stats">
-                <div class="model-stat"><span class="ms-v">173cm</span><span class="ms-k">키 (Gen 2 기준)</span></div>
-                <div class="model-stat"><span class="ms-v">약 57kg</span><span class="ms-k">무게 (Gen 2 기준)</span></div>
-                <div class="model-stat"><span class="ms-v">미공개</span><span class="ms-k">V3 스펙·가격</span></div>
+              <div class="model-stat"><span class="ms-v">173cm</span><span class="ms-k">키 (Gen 2 기준)</span></div>
+              <div class="model-stat"><span class="ms-v">약 57kg</span><span class="ms-k">무게 (Gen 2 기준)</span></div>
+              <div class="model-stat"><span class="ms-v">미공개</span><span class="ms-k">V3 스펙·가격</span></div>
               </div>
               <p class="model-desc"><b>아키텍처</b> 휴머노이드. FSD 계열 엔드투엔드 신경망, 22자유도 손(특허), 2027년 4월쯤 AI5 칩 탑재 예정, Grok 음성.</p>
               <p class="model-desc"><b>강점</b> 프레몬트 공장의 모델 S·X 라인을 옮겨 만든 전용 라인에서 2026년 10월부터 <b>초기 생산(Early Ramp)</b> 시작. 연 100만 대 목표 라인을 가동 중이며 내부 실증 규모 생산이 진행 중입니다.</p>
               <p class="model-desc"><b>한계</b> V3 공개·스펙·가격·생산량 모두 미공시. 손과 전용 기어의 신뢰성, 생산 라인 자동화율 40~50%로 낮음. 외부 기업 인도는 2027년 말쯤, 대규모 유용한 로봇은 2027년 Q4 전망(머스크, 12.3 주주총회).</p>
               <p class="model-src">출처: <a href="https://www.tesla.com/AI" target="_blank" rel="noopener">Tesla</a> · <a href="https://humanoidanalytics.com/2026/12/09/teslas-optimus-line-is-running-the-design-is-still-moving/" target="_blank" rel="noopener">Humanoid Analytics (2026.12.09)</a> · <a href="https://manufacturingdispatch.com/news/tesla-optimus-fremont-production-line-1-million-robots/" target="_blank" rel="noopener">Manufacturing Dispatch (2026.12.03)</a></p>
-            </article>
+              </div>
+            </details>
+          </article>
 
             <article class="model-card">
-              <div class="model-top">
+            <div class="model-top">
                 <h3 class="model-name">Figure 03<small>Figure AI · 2025.10 공개</small></h3>
                 <span class="model-tag">상업 계약·초기 배치</span>
               </div>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>BMW 공장 실적에 이어 미국 물류센터와 상업 계약을 맺은 휴머노이드</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
               <div class="model-stats">
-                <div class="model-stat"><span class="ms-v">173cm · 61kg</span><span class="ms-k">키 · 무게</span></div>
-                <div class="model-stat"><span class="ms-v">20kg</span><span class="ms-k">적재 · 5시간 런타임</span></div>
-                <div class="model-stat"><span class="ms-v">1.2m/s</span><span class="ms-k">보행 · 2kW 무선 충전</span></div>
+              <div class="model-stat"><span class="ms-v">173cm · 61kg</span><span class="ms-k">키 · 무게</span></div>
+              <div class="model-stat"><span class="ms-v">20kg</span><span class="ms-k">적재 · 5시간 런타임</span></div>
+              <div class="model-stat"><span class="ms-v">1.2m/s</span><span class="ms-k">보행 · 2kW 무선 충전</span></div>
               </div>
               <p class="model-desc"><b>아키텍처</b> 휴머노이드 + 자체 VLA <b>Helix 02</b>(픽셀→액션, 전신 제어). 2026.09 <b>Helix 2.5</b>는 학습 데이터에 없던 30개 가정에서 청소·수건 접기·침대 정리를 평가. 손끝 촉각 센서(약 3g), 손바닥 카메라.</p>
               <p class="model-desc"><b>강점</b> BMW 스파턴버그에서 Figure 02가 2025년 약 1,250시간 동안 9만 개 이상의 부품을 처리해 <b>3만 대 이상의 X3 생산을 지원</b>. 2026.6 Figure 03가 부품 시퀀싱 시연. Catalyst Brands 리노 유통센터와 상업 계약(5.26) 후 Forbes 기준 운영 중.</p>
               <p class="model-desc"><b>한계</b> BMW의 Figure 03 프로젝트는 비생산 테스트(2~3대)로 종료(Forbes). Catalyst 배치 규모·운영 시간·처리량·비용은 비공개. Helix 2.5의 미학습 가정 전체 과제 성공률은 회사 발표 56%로, 자율 가정 사용까지는 갈 길이 있습니다.</p>
               <p class="model-src">출처: <a href="https://www.figure.ai/news/f-03-at-bmw" target="_blank" rel="noopener">Figure (2026.06.30)</a> · <a href="https://www.therobotreport.com/bmw-group-deploys-figure-03-humanoid-after-tests-previous-version/" target="_blank" rel="noopener">The Robot Report (2026.06.29)</a> · <a href="https://www.mechsen.com/figure-robot-news-roundup/" target="_blank" rel="noopener">Mechsen (2026.12.17)</a></p>
-            </article>
+              </div>
+            </details>
+          </article>
 
             <article class="model-card">
-              <div class="model-top">
+            <div class="model-top">
                 <h3 class="model-name">Boston Dynamics Atlas<small>Boston Dynamics (현대차그룹) · 전기형 2026 출시</small></h3>
                 <span class="model-tag">현장 파일럿</span>
               </div>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>현대차 공장에서 실제로 측정된 성과(98% 완료)를 공개한 휴머노이드</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
               <div class="model-stats">
-                <div class="model-stat"><span class="ms-v">1.9m · 90kg</span><span class="ms-k">키 · 무게 · 56자유도</span></div>
-                <div class="model-stat"><span class="ms-v">30kg</span><span class="ms-k">지속 적재 · 순간 50kg</span></div>
-                <div class="model-stat"><span class="ms-v">4시간</span><span class="ms-k">배터리 · 3분 자동 교체</span></div>
+              <div class="model-stat"><span class="ms-v">1.9m · 90kg</span><span class="ms-k">키 · 무게 · 56자유도</span></div>
+              <div class="model-stat"><span class="ms-v">30kg</span><span class="ms-k">지속 적재 · 순간 50kg</span></div>
+              <div class="model-stat"><span class="ms-v">4시간</span><span class="ms-k">배터리 · 3분 자동 교체</span></div>
               </div>
               <p class="model-desc"><b>아키텍처</b> 기업용 전기 휴머노이드. <b>VLM-VLA 이중 구조</b> — 클라우드의 System 2가 작업을 계획하고, 로봇 안의 System 1이 물리 동작을 제어. Orbit 플릿 소프트웨어로 MES·현황 연동, 사람 2m 접근 시 안전 정지.</p>
               <p class="model-desc"><b>강점</b> 현대차 HMGMA에서 약 1주 PoC로 자동차 부품 시퀀싱을 엔드투엔드 수행 — <b>98% 완료율</b>, 부품당 1~2분(시간당 약 30개), 개입은 20분당 1회(9.5%)로 대부분 자연어 지시. 도착 1시간 안에 작업 투입. IP67, -20~40℃.</p>
               <p class="model-desc"><b>한계</b> 생산 현장 요구 속도(시간당 60개)의 약 절반으로 <b>2배 속도 목표</b>. 2027년 실제 생산 준비, 현대차 조지아 시퀀싱 2028년·조립 2030년 계획, 2027년 초 GlobalFoundries 테스트 예정. 2026년 배치분은 모두 완료(HMGMA·Google DeepMind).</p>
               <p class="model-src">출처: <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/" target="_blank" rel="noopener">Boston Dynamics (2026.12.16)</a> · <a href="https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/" target="_blank" rel="noopener">The Robot Report (2026.12.18)</a> · <a href="https://www.koreaherald.com/article/10972825" target="_blank" rel="noopener">Korea Herald (2026.12.17)</a></p>
-            </article>
+              </div>
+            </details>
+          </article>
           </div>
         </div>
       </div>
@@ -1033,21 +1132,26 @@
           <div class="stage-row">
             <div class="stage-head"><span class="stage-name">Figure 03</span><span class="stage-state">3단계 · 상업 계약·초기 배치</span></div>
             <div class="stage-track" role="img" aria-label="Figure 03 상용화 단계: 4단계 중 3단계"><span class="stage-seg is-on"></span><span class="stage-seg is-on"></span><span class="stage-seg is-on"></span><span class="stage-seg"></span></div>
-            <p class="stage-note">Catalyst Brands 리노 유통센터 ‘운영 중’(규모 비공개). BMW 스파턴버그는 Figure 02가 3만 대 이상 X3 생산을 지원한 뒤 Figure 03가 부품 시퀀싱을 시연했으나, Forbes에 따르면 비생산 테스트 2~3대로 종료. 2026.04 기준 BotQ에서 350대 이상 생산, 시간당 1대 사이클 달성 발표.</p>
           </div>
           <div class="stage-row">
             <div class="stage-head"><span class="stage-name">Boston Dynamics Atlas</span><span class="stage-state">2단계 · 현장 파일럿</span></div>
             <div class="stage-track" role="img" aria-label="Boston Dynamics Atlas 상용화 단계: 4단계 중 2단계"><span class="stage-seg is-on"></span><span class="stage-seg is-on"></span><span class="stage-seg"></span><span class="stage-seg"></span></div>
-            <p class="stage-note">현대차 HMGMA에서 1주 PoC로 자동차 부품 시퀀싱 98% 완료를 측정·공개(2026.12). 얼리 액세스 프로그램으로 자동차 외 고객사 확대 중. 2027년 생산 투입 목표, 현대차 조지아 시퀀싱 2028년 배치 계획.</p>
           </div>
           <div class="stage-row">
             <div class="stage-head"><span class="stage-name">Tesla Optimus (Gen 3)</span><span class="stage-state">1단계 · 내부 실증</span></div>
             <div class="stage-track" role="img" aria-label="Tesla Optimus 상용화 단계: 4단계 중 1단계"><span class="stage-seg is-on"></span><span class="stage-seg"></span><span class="stage-seg"></span><span class="stage-seg"></span></div>
-            <p class="stage-note">프레몬트 라인에서 초기 생산(Early Ramp) 후 내부 실증·데이터 수집용으로 사용. 외부 고객·가격·판매 채널 없음. V3 공개와 AI5 칩(2027년 4월 예정) 이후 2027년 말 외부 기업 인도 전망.</p>
           </div>
           <div class="stage-legend">
             <span>1 연구·내부 실증</span><span>2 현장 파일럿</span><span>3 상업 계약·초기 배치</span><span>4 양산·전면 배치</span>
           </div>
+          <details class="more">
+            <summary class="more-sum"><span class="more-open">자세히 보기 · 단계별 근거</span><span class="more-close">접기</span></summary>
+            <div class="more-body">
+              <p class="stage-note"><b>Figure 03</b> · Catalyst Brands 리노 유통센터 ‘운영 중’(규모 비공개). BMW 스파턴버그는 Figure 02가 3만 대 이상 X3 생산을 지원한 뒤 Figure 03가 부품 시퀀싱을 시연했으나, Forbes에 따르면 비생산 테스트 2~3대로 종료. 2026.04 기준 BotQ에서 350대 이상 생산, 시간당 1대 사이클 달성 발표.</p>
+              <p class="stage-note"><b>Boston Dynamics Atlas</b> · 현대차 HMGMA에서 1주 PoC로 자동차 부품 시퀀싱 98% 완료를 측정·공개(2026.12). 얼리 액세스 프로그램으로 자동차 외 고객사 확대 중. 2027년 생산 투입 목표, 현대차 조지아 시퀀싱 2028년 배치 계획.</p>
+              <p class="stage-note"><b>Tesla Optimus (Gen 3)</b> · 프레몬트 라인에서 초기 생산(Early Ramp) 후 내부 실증·데이터 수집용으로 사용. 외부 고객·가격·판매 채널 없음. V3 공개와 AI5 칩(2027년 4월 예정) 이후 2027년 말 외부 기업 인도 전망.</p>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -1062,36 +1166,48 @@
           <p class="phys-group-sub">NVIDIA GEAR · 2026.11.09 CoRL 공개, 12.01 GTC Washington에서 ‘early access coming soon’ 발표</p>
           <div class="model-grid">
             <article class="model-card">
-              <div class="model-top">
+            <div class="model-top">
                 <h3 class="model-name">GR00T 2<small>NVIDIA · World-Action Model (WAM)</small></h3>
                 <span class="model-tag is-ghost">모델·플랫폼</span>
               </div>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>사람이 가르친 동작을 다른 로봇에 옮겨 주는 로봇용 AI 모델</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
               <div class="model-stats">
-                <div class="model-stat"><span class="ms-v">40%</span><span class="ms-k">미학습 50과제 제로샷</span></div>
-                <div class="model-stat"><span class="ms-v">95%</span><span class="ms-k">시연 5개 + 30분 파인튜닝</span></div>
-                <div class="model-stat"><span class="ms-v">124ms</span><span class="ms-k">G1 온보드 추론(Turbo)</span></div>
+              <div class="model-stat"><span class="ms-v">40%</span><span class="ms-k">미학습 50과제 제로샷</span></div>
+              <div class="model-stat"><span class="ms-v">95%</span><span class="ms-k">시연 5개 + 30분 파인튜닝</span></div>
+              <div class="model-stat"><span class="ms-v">124ms</span><span class="ms-k">G1 온보드 추론(Turbo)</span></div>
               </div>
               <p class="model-desc"><b>아키텍처</b> 하나의 확산 트랜스포머가 미래 영상과 로봇 행동을 함께 예측하는 WAM. 전작 N1.7(3B, 2026.04, 상업 라이선스)은 오픈. GR00T 2 Turbo(2B)는 Unitree G1의 Jetson Thor에서 124ms로 전신 동작을 제어. 사전 학습에 자아중심 영상 402,730시간, UMI 시연 10,184시간, 로봇 텔레오퍼레이션 23,500시간.</p>
               <p class="model-desc"><b>강점</b> 사람·핸드헬드 기기 시연을 다른 로봇으로 옮기는 ‘X-Adaptability’. 파인튜닝이 적고, 추론 모델이 API로 호출해 실패를 복구하는 에이전트 제어(3개 완구 100회 연속 조립 중 97회 이상)도 가능.</p>
               <p class="model-desc"><b>한계</b> 2026.12.10 기준 GPU·Hugging Face에 GR00T 2 가중치가 없고 라이선스·모델 크기도 미공개. 모든 수치는 NVIDIA 자체 발표이며, 실제 고객 현장 배치 사례는 아직 공개되지 않았습니다.</p>
               <p class="model-src">출처: <a href="https://research.nvidia.com/labs/gear/gr00t-2/" target="_blank" rel="noopener">NVIDIA GEAR 연구 페이지</a> · <a href="https://themodelpress.com/news/2026/12/nvidia-gr00t-2-gtc-washington" target="_blank" rel="noopener">The Model Press (2026.12.01)</a> · <a href="https://atomlog.ai/insights/robot-foundation-models-dec-2026-gr00t-2-world-action-models" target="_blank" rel="noopener">AtomLog (2026.12.09)</a></p>
-            </article>
+              </div>
+            </details>
+          </article>
 
             <article class="model-card">
-              <div class="model-top">
+            <div class="model-top">
                 <h3 class="model-name">π1 (π0 계열)<small>Physical Intelligence · 2026.12.16 공개</small></h3>
                 <span class="model-tag is-ghost">API 베타</span>
               </div>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>로봇이 혼자 이어서 일하는 시간을 39초에서 7분으로 늘린 행동 AI</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
               <div class="model-stats">
-                <div class="model-stat"><span class="ms-v">약 7분</span><span class="ms-k">물리 과제 지평</span></div>
-                <div class="model-stat"><span class="ms-v">8B</span><span class="ms-k">VLM 이해 백본</span></div>
-                <div class="model-stat"><span class="ms-v">600시간</span><span class="ms-k">평가 · 1만+ 에피소드</span></div>
+              <div class="model-stat"><span class="ms-v">약 7분</span><span class="ms-k">물리 과제 지평</span></div>
+              <div class="model-stat"><span class="ms-v">8B</span><span class="ms-k">VLM 이해 백본</span></div>
+              <div class="model-stat"><span class="ms-v">600시간</span><span class="ms-k">평가 · 1만+ 에피소드</span></div>
               </div>
               <p class="model-desc"><b>아키텍처</b> Mixture-of-Transformers 3요소 — 8B VLM 이해 백본, 행동·미래 영상을 함께 생성하는 플로 매칭 expert, 가치 함수를 예측하는 RL용 가치 expert. 행동을 영상·언어와 같은 1급 모달리티로 사전 학습(action-native)하고, 과제 수준·동작 수준 두 단계로 추론합니다.</p>
               <p class="model-desc"><b>강점</b> 물리 과제 지평(METR 방식 응용)이 <b>약 7분</b>으로 π0.7(39초)·π0.5(8초)의 약 10배. 같은 평가에서 GPT-6.2 Astra 32초, Claude Fable 5.2 20초. 와이어 하네스 조립, 에스프레소 그라인더 조정, 주문 포장, 집안일 시연. π0(2024.10)→π0.5→π0.6/π*0.6→π0.7(2026.04)→π1 계보.</p>
               <p class="model-desc"><b>한계</b> 대부분 회사 자체 평가이며, 지평은 ‘전문 텔레오퍼레이터 기준 시간 50% 지점’이라 전체 과제 완료율 50%를 뜻하지 않습니다. π0·π0.5만 공개(openpi)이고 π0.6 이후는 비공개. Pi API 베타로 파트너에게만 제공, 가격·현장 배치 규모 미공개.</p>
               <p class="model-src">출처: <a href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener">Physical Intelligence π1 (2026.12.16)</a> · <a href="https://www.tao.media/physical-intelligences-1-extends-robot-task-horizon-from-39-seconds-to-nearly-seven-minutes/" target="_blank" rel="noopener">Tao Media (2026.12.17)</a> · <a href="https://roboticaguide.com/what-is-physical-intelligence-pi0/" target="_blank" rel="noopener">Robótica Guide (2026.10.07)</a></p>
-            </article>
+              </div>
+            </details>
+          </article>
           </div>
         </div>
       </div>
@@ -1099,73 +1215,78 @@
       <!-- 비교표 -->
       <div class="card sec">
         <p class="sec-eyebrow">COMPARISON TABLE · 2026.12.20</p>
-        <h2 class="sec-title">피지컬 AI 항목별 비교표</h2>
-        <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
-        <div class="models-table-wrap">
-          <table class="models-table models-table--phys">
-            <thead>
-              <tr>
-                <th scope="col">항목</th>
-                <th scope="col">Tesla Optimus</th>
-                <th scope="col">Figure 03</th>
-                <th scope="col">Boston Dynamics Atlas</th>
-                <th scope="col">NVIDIA Isaac GR00T 2</th>
-                <th scope="col">Physical Intelligence π1</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">개발사</th>
-                <td>Tesla</td>
-                <td>Figure AI</td>
-                <td>Boston Dynamics (현대차그룹)</td>
-                <td>NVIDIA (GEAR)</td>
-                <td>Physical Intelligence</td>
-              </tr>
-              <tr>
-                <th scope="row">형태·아키텍처</th>
-                <td>휴머노이드 (Gen 3)<span class="sub-val">FSD 계열 엔드투엔드 NN · AI5 칩 예정 · Grok 음성</span></td>
-                <td>휴머노이드 + 자체 VLA<span class="sub-val">Helix 02(전신 제어) · Helix 2.5 · 손끝 3g 촉각</span></td>
-                <td>기업용 전기 휴머노이드<span class="sub-val">VLM-VLA 이중 구조(System 2 클라우드 + System 1 온보드) · Orbit</span></td>
-                <td>범용 로봇 파운데이션 모델 (WAM)<span class="sub-val">영상·행동 공동 예측 확산 트랜스포머 · 그리퍼·다손가락 손·휴머노이드</span></td>
-                <td>범용 로봇 파운데이션 모델 (VLA)<span class="sub-val">8B VLM + 행동·영상 생성 expert + 가치 expert · action-native 사전 학습</span></td>
-              </tr>
-              <tr>
-                <th scope="row">주요 스펙</th>
-                <td>V3 스펙 미공개<span class="sub-val">Gen 2 기준 173cm·약 57kg · 22 DoF 손(특허)</span></td>
-                <td>173cm · 61kg<span class="sub-val">20kg 적재 · 5시간 · 1.2m/s · 2kW 무선 충전 · UN38.3</span></td>
-                <td>1.9m · 90kg · 56 DoF<span class="sub-val">지속 30kg/순간 50kg · 4시간 · 3분 배터리 교체 · 2.3m 리치 · IP67</span></td>
-                <td>모델 크기·라이선스 미공개<span class="sub-val">Turbo 2B · Jetson Thor에서 124ms · 전신 SONIC 컨트롤러</span></td>
-                <td>모델 크기 미공개<span class="sub-val">8B 백본 + 생성·가치 expert · Pi API 베타로 파인튜닝·호스팅 추론</span></td>
-              </tr>
-              <tr>
-                <th scope="row">강점</th>
-                <td>프레몬트 전용 라인 초기 생산<span class="sub-val">연 100만 대 목표 · 내부 실증·데이터 수집</span></td>
-                <td>BMW 3만 대 이상 X3 생산 지원(Figure 02)<span class="sub-val">Figure 03 부품 시퀀싱 시연 · Catalyst Brands 운영 중</span></td>
-                <td>HMGMA 1주 PoC 시퀀싱 98% 완료<span class="sub-val">20분당 개입 1회 · 도착 1시간 내 투입 · 자연어 지시 복구</span></td>
-                <td>사람 영상·UMI 시연 전이<span class="sub-val">제로샷 40% → 시연 5개 95% · 에이전트 제어 97/100</span></td>
-                <td>물리 과제 지평 약 7분<span class="sub-val">π0.7의 약 10배 · 복잡한 장기 과제·정밀 조작</span></td>
-              </tr>
-              <tr>
-                <th scope="row">현장 배치·상용화 단계</th>
-                <td><b>내부 실증</b><span class="sub-val">Early Ramp · 외부 고객·가격 없음 · 2027년 말 외부 인도 전망</span></td>
-                <td><b>상업 계약·초기 배치</b><span class="sub-val">Catalyst Brands 리노 운영 중(규모 비공개) · BMW 테스트 종료</span></td>
-                <td><b>현장 파일럿</b><span class="sub-val">얼리 액세스 확대 · 2027년 생산 준비 목표 · 현대차 조지아 2028</span></td>
-                <td><b>연구·개발자 초기 액세스 예고</b><span class="sub-val">12.1 ‘coming soon’ · 코드는 12월 공개 예정 · 가중치 미공개</span></td>
-                <td><b>파트너 API 베타</b><span class="sub-val">Pi API 베타(유료·가격 비공개) · 현장 배치 규모 미공개</span></td>
-              </tr>
-              <tr>
-                <th scope="row">한계</th>
-                <td>V3 스펙·가격·생산량 미공시<span class="sub-val">손·기어 신뢰성, 낮은 자동화율, 디자인 변경 중</span></td>
-                <td>운영 시간·처리량·비용 비공개<span class="sub-val">Helix 2.5 미학습 가정 성공률 56% · 직원 개입 필요</span></td>
-                <td>요구 속도의 약 절반(시간당 30 vs 60개)<span class="sub-val">2배 속도 목표 · 20분당 1회 개입</span></td>
-                <td>가중치·라이선스 미공개<span class="sub-val">NVIDIA 자체 평가 · 현장 배치 사례 없음</span></td>
-                <td>회사 자체 평가 중심<span class="sub-val">임의 요청 일반화까지 갈 길 · π0.6 이후 비공개</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-foot"><b>읽는 법:</b> ‘상용화 단계’는 공개된 계약·현장 측정·외부 고객·가격 유무를 기준으로 구분했습니다. 회사가 공개하지 않은 수치는 ‘미공개’로 표기했습니다.</p>
+        
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기 · 전체 비교표</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
+            <div class="models-table-wrap">
+                      <table class="models-table models-table--phys">
+                        <thead>
+                          <tr>
+                            <th scope="col">항목</th>
+                            <th scope="col">Tesla Optimus</th>
+                            <th scope="col">Figure 03</th>
+                            <th scope="col">Boston Dynamics Atlas</th>
+                            <th scope="col">NVIDIA Isaac GR00T 2</th>
+                            <th scope="col">Physical Intelligence π1</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">개발사</th>
+                            <td>Tesla</td>
+                            <td>Figure AI</td>
+                            <td>Boston Dynamics (현대차그룹)</td>
+                            <td>NVIDIA (GEAR)</td>
+                            <td>Physical Intelligence</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">형태·아키텍처</th>
+                            <td>휴머노이드 (Gen 3)<span class="sub-val">FSD 계열 엔드투엔드 NN · AI5 칩 예정 · Grok 음성</span></td>
+                            <td>휴머노이드 + 자체 VLA<span class="sub-val">Helix 02(전신 제어) · Helix 2.5 · 손끝 3g 촉각</span></td>
+                            <td>기업용 전기 휴머노이드<span class="sub-val">VLM-VLA 이중 구조(System 2 클라우드 + System 1 온보드) · Orbit</span></td>
+                            <td>범용 로봇 파운데이션 모델 (WAM)<span class="sub-val">영상·행동 공동 예측 확산 트랜스포머 · 그리퍼·다손가락 손·휴머노이드</span></td>
+                            <td>범용 로봇 파운데이션 모델 (VLA)<span class="sub-val">8B VLM + 행동·영상 생성 expert + 가치 expert · action-native 사전 학습</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">주요 스펙</th>
+                            <td>V3 스펙 미공개<span class="sub-val">Gen 2 기준 173cm·약 57kg · 22 DoF 손(특허)</span></td>
+                            <td>173cm · 61kg<span class="sub-val">20kg 적재 · 5시간 · 1.2m/s · 2kW 무선 충전 · UN38.3</span></td>
+                            <td>1.9m · 90kg · 56 DoF<span class="sub-val">지속 30kg/순간 50kg · 4시간 · 3분 배터리 교체 · 2.3m 리치 · IP67</span></td>
+                            <td>모델 크기·라이선스 미공개<span class="sub-val">Turbo 2B · Jetson Thor에서 124ms · 전신 SONIC 컨트롤러</span></td>
+                            <td>모델 크기 미공개<span class="sub-val">8B 백본 + 생성·가치 expert · Pi API 베타로 파인튜닝·호스팅 추론</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">강점</th>
+                            <td>프레몬트 전용 라인 초기 생산<span class="sub-val">연 100만 대 목표 · 내부 실증·데이터 수집</span></td>
+                            <td>BMW 3만 대 이상 X3 생산 지원(Figure 02)<span class="sub-val">Figure 03 부품 시퀀싱 시연 · Catalyst Brands 운영 중</span></td>
+                            <td>HMGMA 1주 PoC 시퀀싱 98% 완료<span class="sub-val">20분당 개입 1회 · 도착 1시간 내 투입 · 자연어 지시 복구</span></td>
+                            <td>사람 영상·UMI 시연 전이<span class="sub-val">제로샷 40% → 시연 5개 95% · 에이전트 제어 97/100</span></td>
+                            <td>물리 과제 지평 약 7분<span class="sub-val">π0.7의 약 10배 · 복잡한 장기 과제·정밀 조작</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">현장 배치·상용화 단계</th>
+                            <td><b>내부 실증</b><span class="sub-val">Early Ramp · 외부 고객·가격 없음 · 2027년 말 외부 인도 전망</span></td>
+                            <td><b>상업 계약·초기 배치</b><span class="sub-val">Catalyst Brands 리노 운영 중(규모 비공개) · BMW 테스트 종료</span></td>
+                            <td><b>현장 파일럿</b><span class="sub-val">얼리 액세스 확대 · 2027년 생산 준비 목표 · 현대차 조지아 2028</span></td>
+                            <td><b>연구·개발자 초기 액세스 예고</b><span class="sub-val">12.1 ‘coming soon’ · 코드는 12월 공개 예정 · 가중치 미공개</span></td>
+                            <td><b>파트너 API 베타</b><span class="sub-val">Pi API 베타(유료·가격 비공개) · 현장 배치 규모 미공개</span></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">한계</th>
+                            <td>V3 스펙·가격·생산량 미공시<span class="sub-val">손·기어 신뢰성, 낮은 자동화율, 디자인 변경 중</span></td>
+                            <td>운영 시간·처리량·비용 비공개<span class="sub-val">Helix 2.5 미학습 가정 성공률 56% · 직원 개입 필요</span></td>
+                            <td>요구 속도의 약 절반(시간당 30 vs 60개)<span class="sub-val">2배 속도 목표 · 20분당 1회 개입</span></td>
+                            <td>가중치·라이선스 미공개<span class="sub-val">NVIDIA 자체 평가 · 현장 배치 사례 없음</span></td>
+                            <td>회사 자체 평가 중심<span class="sub-val">임의 요청 일반화까지 갈 길 · π0.6 이후 비공개</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+            <p class="table-foot"><b>읽는 법:</b> ‘상용화 단계’는 공개된 계약·현장 측정·외부 고객·가격 유무를 기준으로 구분했습니다. 회사가 공개하지 않은 수치는 ‘미공개’로 표기했습니다.</p>
+          </div>
+        </details>
       </div>
 
       <!-- 상황별 추천 + 출처 -->
