@@ -183,13 +183,19 @@
 .mc:active{transform:scale(.97);}
 .mc:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
 .bars{margin-top:4px;}
-.bar-row{margin-top:12px;}
+.bar-row{display:block; margin-top:12px;}
 .bar-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px;}
-.bar-label{font-size:13px; line-height:1.4; font-weight:700;}
+.bar-label{flex:1 1 auto; min-width:0; font-size:13px; line-height:1.4; font-weight:700; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere;}
 .bar-label .rank-dot{display:inline-block; min-width:16px; margin-right:4px; font-size:11px; font-weight:800; color:var(--quiet);}
-.bar-val{font-size:13px; font-weight:800; white-space:nowrap;}
-.bar-track{position:relative; height:12px; margin-top:5px; border-radius:999px; background:var(--bar-muted); overflow:hidden;}
+.bar-val{flex:none; text-align:right; font-size:13px; font-weight:800; white-space:nowrap;}
+.bar-track{position:relative; width:100%; height:12px; margin-top:5px; border-radius:999px; background:var(--bar-muted); overflow:hidden;}
 .bar-fill{height:100%; border-radius:999px; background:var(--bar); width:0; transition:width 420ms cubic-bezier(.22,.8,.3,1);}
+@media (max-width:640px){
+  .bar-row{margin-top:14px;}
+  .bar-head{gap:10px;}
+  .bar-label{font-size:14px; line-height:1.35;}
+  .bar-val{font-size:13.5px;}
+}
 .bar-row.is-leader .bar-fill{background:var(--key);}
 .bar-row.is-leader .bar-label .rank-dot{color:var(--text);}
 .chart-source{margin:12px 0 0; font-size:11.5px; line-height:1.55; color:var(--quiet);}
@@ -355,7 +361,7 @@
       <div class="card sec">
         <p class="sec-eyebrow">BAR CHART · METRIC SWITCH</p>
         <h2 class="sec-title">지표별 막대 차트</h2>
-        <p class="sec-sub">아래 버튼을 눌러 보고 싶은 지표로 바꿀 수 있습니다. <b>검은 막대</b>가 그 지표의 1위입니다.</p>
+        <p class="sec-sub">아래 버튼을 눌러 보고 싶은 지표로 바꿀 수 있습니다. <b>가장 진하게 강조된 막대</b>가 해당 지표 1위입니다.</p>
 
         <div class="chart-box">
           <p class="chart-title" id="llmChartTitle">Artificial Analysis Intelligence Index v5.1 <span>· 높을수록 좋음</span></p>
