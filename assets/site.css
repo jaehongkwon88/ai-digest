@@ -1316,3 +1316,12 @@ body .story.featured .more > summary{background:rgb(255 255 255 / .14); border-c
 body .story.featured .more > summary:hover{background:#FFFFFF; border-color:#FFFFFF; color:#111214;}
 body .story.featured .takeaway{border-left-color:#8FB0FF; color:#FFFFFF;}
 body .story.featured .takeaway-label{background:rgb(255 255 255 / .16); color:#DCE6FF;}
+
+  /* ✍️ 오늘의 AI Pulse 데일리 시선 (2026-12-21) */
+  .editorial{margin-top:16px; padding:22px 20px 20px; display:flex; flex-direction:column; gap:12px;}
+  @media (min-width:720px){ .editorial{padding:26px 26px 24px;} }
+  .ed-eyebrow{margin:0; font-size:12px; font-weight:800; letter-spacing:.02em; color:var(--quiet);}
+  .ed-title{margin:0; font-size:20px; line-height:1.38; font-weight:800; letter-spacing:-0.02em; text-wrap:balance;}
+  @media (min-width:720px){ .ed-title{font-size:23px;} }
+  .ed-body{margin:0; font-size:15px; line-height:1.78; color:var(--text);}
+  .ed-body strong{font-weight:800;}
