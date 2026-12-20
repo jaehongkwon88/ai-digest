@@ -152,6 +152,13 @@
 }
 </script>
 <link rel="stylesheet" href="assets/site.css">
+<style>
+  .poll-history{margin:0 0 20px;padding:18px;scroll-margin-top:20px;}
+  .poll-history h2{margin:0 0 6px;font-size:1.1rem;}
+  .poll-history p{margin:0 0 10px;}
+  .poll-history ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:5px 12px;list-style:none;padding:0;margin:0;}
+  .poll-history a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -174,6 +181,26 @@
       <p class="page-lede">AI Pulse가 그날그날 정리한 AI 여론 다이제스트를 날짜별 고정 링크로 모았습니다. 새 이슈는 매일 추가됩니다.</p>
       <p class="page-meta">전체 13개 이슈 · 최신 2026.12.20</p>
     </header>
+
+    <section class="card poll-history" id="poll-history" aria-labelledby="poll-history-title">
+      <h2 id="poll-history-title">🗳️ 날짜별 투표 결과</h2>
+      <p>날짜를 고르면 그날의 질문과 선택지별 집계를 볼 수 있어요.</p>
+      <ul id="poll-history-dates">
+        <li><a href="issues/2026-12-20.html#poll-title">2026.12.20 투표 결과</a></li>
+        <li><a href="issues/2026-12-19.html#poll-title">2026.12.19 투표 결과</a></li>
+        <li><a href="issues/2026-12-18.html#poll-title">2026.12.18 투표 결과</a></li>
+        <li><a href="issues/2026-12-17.html#poll-title">2026.12.17 투표 결과</a></li>
+        <li><a href="issues/2026-12-16.html#poll-title">2026.12.16 투표 결과</a></li>
+        <li><a href="issues/2026-12-15.html#poll-title">2026.12.15 투표 결과</a></li>
+        <li><a href="issues/2026-12-14.html#poll-title">2026.12.14 투표 결과</a></li>
+        <li><a href="issues/2026-12-13.html#poll-title">2026.12.13 투표 결과</a></li>
+        <li><a href="issues/2026-12-12.html#poll-title">2026.12.12 투표 결과</a></li>
+        <li><a href="issues/2026-12-11.html#poll-title">2026.12.11 투표 결과</a></li>
+        <li><a href="issues/2026-12-10.html#poll-title">2026.12.10 투표 결과</a></li>
+        <li><a href="issues/2026-12-09.html#poll-title">2026.12.09 투표 결과</a></li>
+        <li><a href="issues/2026-12-08.html#poll-title">2026.12.08 투표 결과</a></li>
+      </ul>
+    </section>
 
     <ol class="archive-list">
       <li>
@@ -377,5 +404,31 @@
   </footer>
 
 </div>
+<script>
+(function () {
+  var list = document.getElementById('poll-history-dates');
+  var links = document.querySelectorAll('.archive-list .archive-more');
+  // Fill in future dates when a new daily issue is added to the archive.
+  var known = new Set(Array.from(list.querySelectorAll('a'), function (link) {
+    return link.getAttribute('href');
+  }));
+  var added = document.createDocumentFragment();
+  links.forEach(function (issue) {
+    var path = issue.getAttribute('href') || '';
+    var match = /^issues\/(\d{4}-\d{2}-\d{2})\.html$/.exec(path);
+    if (!match || match[1] <= '2026-12-20') return;
+    var href = path + '#poll-title';
+    if (known.has(href)) return;
+    known.add(href);
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = match[1].replace(/-/g, '.') + ' 투표 결과';
+    li.appendChild(a);
+    added.appendChild(li);
+  });
+  list.prepend(added);
+})();
+</script>
 </body>
 </html>
