@@ -216,6 +216,17 @@
 .sub-val{display:block; margin-top:1px; font-size:11px; font-weight:600; color:var(--quiet); white-space:nowrap;}
 .table-foot{margin:10px 0 0; font-size:11.5px; line-height:1.6; color:var(--quiet);}
 .table-foot b{color:var(--text); font-weight:700;}
+.exp-badges{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 2px;}
+.exp-badge{display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:800; line-height:1.4; letter-spacing:.01em;}
+.exp-badge.is-spec{background:var(--text); color:var(--card);}
+.exp-badge.is-unverified{background:var(--fill); color:var(--text); border:1px solid var(--bar);}
+.exp-sample{margin:12px 0 0; padding:12px 14px; border-radius:14px; background:var(--fill); font-size:12.5px; line-height:1.65;}
+.exp-sample ol{margin:6px 0 0; padding-left:18px;}
+.exp-sample li{margin:2px 0;}
+.models-table--experiment{min-width:860px;}
+.exp-cell p{margin:0 0 3px;}
+.exp-cell p:last-of-type{margin-bottom:0;}
+.exp-unverified{display:block; margin-top:5px; padding-top:5px; border-top:1px dashed var(--bar); font-size:11.5px; font-weight:700; color:var(--quiet);}
 
 .rec-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-top:14px;}
 @media (min-width:700px){ .rec-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;} }
@@ -765,6 +776,116 @@
           </table>
         </div>
         <p class="table-foot"><b>참고:</b> 결제·전화 대행은 나라마다 제공 범위가 다릅니다. 네 앱 모두 되돌리기 어려운 행동 전에는 사용자 승인을 받지만, ‘이미 승인한 것’으로 보는 범위와 비밀번호를 어디에 두는지는 위 표처럼 다릅니다. 요금·정책은 출시 직후라 빠르게 바뀌니 결제 전에 앱 안에서 다시 확인하세요.</p>
+      </div>
+
+      <!-- 실무 비교 실험 -->
+      <div class="card sec" id="mail-triage-experiment">
+        <p class="sec-eyebrow">HANDS-ON COMPARISON · FICTIONAL INBOX</p>
+        <h2 class="sec-title">🧪 AI 비서 실무 비교: '답장 필요한 메일만 추려줘' (가상 샘플 메일함 기준)</h2>
+        <p class="sec-sub">실제 사용자 메일함이 아닌 <b>가상 샘플 메일함</b>으로 같은 과제를 비교합니다. 이 페이지 제작 환경에서는 네 앱의 개인 계정에 로그인해 실제 실행을 할 수 없으므로, 공개된 설명·보도에서 확인된 기능은 <span class="exp-badge is-spec">공개 스펙</span>으로, 실제 샘플 메일함에서의 실행 결과는 <span class="exp-badge is-unverified">미검증</span>으로 구분합니다.</p>
+        <div class="exp-sample">
+          <b>가상 샘플 메일함 (실제 인물·주소·회사 없음)</b>
+          <ol>
+            <li>‘<b>[샘플] 계약서 수정본 회신 요청</b>’ — “내일 18:00까지 수정본을 회신해 주세요.” → <b>답장 필요 · 마감 내일 18:00</b></li>
+            <li>‘<b>[샘플] 병원 예약 확인</b>’ — “예약 확인을 오늘 안에 회신해 주세요.” → <b>답장 필요 · 마감 오늘</b></li>
+            <li>‘<b>[샘플] 감사 인사</b>’ — “잘 받았습니다. 감사합니다.” → 답장 불필요</li>
+            <li>‘<b>[샘플] 주간 뉴스레터</b>’ — “이번 주 소식입니다.” → 답장 불필요</li>
+          </ol>
+          <p style="margin:6px 0 0;">편집자가 정한 정답: 답장 필요한 메일 2통, 빠뜨리면 안 되는 마감 2개(오늘·내일 18:00).</p>
+        </div>
+        <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
+        <div class="models-table-wrap">
+          <table class="models-table models-table--experiment">
+            <thead>
+              <tr>
+                <th scope="col">평가 항목</th>
+                <th scope="col">피클</th>
+                <th scope="col">메타 뮤즈</th>
+                <th scope="col">클로드 듀엣</th>
+                <th scope="col">챗GPT 닷츠</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">연동·수신함 범위</th>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 국내 플랫폼 60여 곳에 내 계정으로 로그인해 예약·주문·해지를 대행. 네이버 로그인·쿠팡·무신사·코레일·통신 3사는 접속 차단. <b>메일 수신함 연동·정리 기능은 공개 자료에서 확인되지 않음.</b></p>
+                  <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 인스타그램·페이스북·스레드·왓츠앱을 연결해 저장한 게시물과 DM을 다룸. 국내 공식 제휴 9~10곳. <b>이메일 수신함 연동·정리 기능은 공개 자료에서 확인되지 않음.</b></p>
+                  <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> Gmail·캘린더·슬랙 등 1만 5천+ 커넥터. 연결된 메일·캘린더·슬랙을 몇 시간마다 살펴 답이 끊긴 스레드의 후속 연락과 회의 준비를 챙김. 카카오톡 연결 없음.</p>
+                  <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 연결한 메일·캘린더에서 먼저 챙길 일을 찾고, 챗GPT와 나눈 대화 기록·메모리를 이어받음. 국내 제휴 8곳, 네이버 로그인·쿠팡은 막힘.</p>
+                  <span class="exp-unverified">이 가상 메일함에서의 실제 처리: 미검증</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">빠뜨린 마감 포착</th>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 전화·예약·주문·해지 등 생활 심부름이 중심. 메일함에서 답장 필요 메일이나 마감을 자동으로 추려내는 기능은 공개 자료에서 확인되지 않음.</p>
+                  <span class="exp-unverified">답장 필요 2통·마감 2개 포착 여부: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 밀린 DM을 정리해 답장 초안을 쓰는 기능은 확인됨. 메일함의 답장 필요 메일·마감을 자동 포착하는 기능은 공개 자료에서 확인되지 않음.</p>
+                  <span class="exp-unverified">답장 필요 2통·마감 2개 포착 여부: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 연결된 메일·캘린더에서 오늘의 우선순위와 급한 일·후속 연락을 먼저 챙기는 기능이 공개 설명에 있음.</p>
+                  <span class="exp-unverified">답장 필요 2통·마감 2개를 실제로 맞게 잡았는지: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 연결한 메일·캘린더에서 먼저 챙길 일을 찾는다고 공개 설명에 있음.</p>
+                  <span class="exp-unverified">답장 필요 2통·마감 2개를 실제로 맞게 잡았는지: 미검증</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">계정(개인/업무) 구분</th>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 개인 생활 심부름 중심(회사 ‘02’ 번호로 발신). <b>개인·업무 메일 계정을 나눠 연결·구분하는 방식은 공개 자료에서 확인되지 않음.</b></p>
+                  <span class="exp-unverified">개인/업무 계정 분리 동작: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 개인 소셜 계정(인스타그램·페이스북·스레드·왓츠앱) 연결 중심, 만 18세 이상. <b>업무 메일 계정과 개인 계정을 구분하는 방식은 공개 자료에서 확인되지 않음.</b></p>
+                  <span class="exp-unverified">개인/업무 계정 분리 동작: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 업무 메일·캘린더·슬랙 중심으로 설계. 클로드 계정의 기억·스킬·커넥터를 이어받고 ‘Change Claude’s access’로 접근 범위를 정함.</p>
+                  <span class="exp-unverified">개인/업무 메일 계정을 화면에서 어떻게 분리하는지: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 챗GPT 메모리를 받아 쓰고 닷츠와의 대화가 챗GPT 메모리에 반영되기도 함. <b>개인·업무 메일 계정을 나눠 연결·구분하는 방식은 공개 자료에서 확인되지 않음.</b></p>
+                  <span class="exp-unverified">개인/업무 계정 분리 동작: 미검증</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">사용자 확인·승인 필요 지점</th>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 결제·예약 전 승인 카드가 뜨고 금액이 늘면 차액을 알리고 다시 확인. 비밀번호·카드 번호는 폰에서 암호화해 금고에 보관하며 AI에 전달하지 않음. <b>메일 답장 발송 전 승인 여부는 공개 자료에서 확인되지 않음.</b></p>
+                  <span class="exp-unverified">메일 답장 발송 전 승인 흐름: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 민감 작업 전 승인. 비밀번호·결제수단은 AI가 직접 보지 못하며, 보안 에이전트 ‘센티널’이 권한을 벗어나는 행동을 점검.</p>
+                  <span class="exp-unverified">답장·DM 발송 전 확인 규칙의 상세 범위: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 발송·결제·서명·삭제 전 확인. 증권 거래·계좌 이체·타인 계정 접근은 승인해도 하지 않음. ‘고정 규칙’과 백그라운드 작업 일시정지 기능.</p>
+                  <span class="exp-unverified">메일 답장 발송 전 확인 화면의 실제 동작: 미검증</span>
+                </td>
+                <td class="exp-cell">
+                  <p><span class="exp-badge is-spec">공개 스펙</span> 작업별 4단계 승인 규칙(바로 실행·사전 승인 시 실행·실행 전 확인·사용자에게 넘기기) 중 선택.</p>
+                  <span class="exp-unverified">메일 답장 발송이 어느 단계에 해당하는지: 미검증</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-foot"><b>읽는 법:</b> <span class="exp-badge is-spec">공개 스펙</span>은 각 사의 공개 설명·보도에서 확인된 기능이고, <span class="exp-badge is-unverified">미검증</span>은 실제 계정으로 가상 메일함에 로그인해 실행해 보지 않아 결과를 확인하지 못했다는 뜻입니다. 실제 정확도·속도 순위가 아닙니다. 공개 스펙만 보면 클로드 듀엣·챗GPT 닷츠는 연결된 메일·캘린더에서 우선순위·후속 연락을 챙기는 기능이 문서화되어 있고, 메타 뮤즈는 DM 정리·답장 초안, 피클은 전화·예약 대행이 문서화되어 있습니다. 네 앱 모두 가상 메일함에서의 실제 분류 정확도는 이 페이지에서 검증하지 못했습니다.</p>
       </div>
 
       <!-- 상황별 추천 -->

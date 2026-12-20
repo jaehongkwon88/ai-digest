@@ -156,8 +156,16 @@
   .poll-history{margin:0 0 20px;padding:18px;scroll-margin-top:20px;}
   .poll-history h2{margin:0 0 6px;font-size:1.1rem;}
   .poll-history p{margin:0 0 10px;}
-  .poll-history ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:5px 12px;list-style:none;padding:0;margin:0;}
-  .poll-history a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;}
+  .poll-history ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;list-style:none;padding:0;margin:0;}
+  .poll-history li{min-width:0;}
+  .poll-history a{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:12px 14px;border-radius:14px;background:var(--fill);color:var(--text);text-decoration:none;border:1.5px solid transparent;}
+  .poll-history a:hover{border-color:var(--key);}
+  .poll-history a:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
+  .ph-date{font-size:12px;font-weight:800;color:var(--quiet);}
+  .ph-q{font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-0.01em;}
+  .ph-count{font-size:12.5px;font-weight:700;color:var(--quiet);}
+  .ph-count.is-confirmed{color:var(--text);}
+  .poll-history-note{font-size:12px;color:var(--quiet);}
 </style>
 </head>
 <body>
@@ -182,23 +190,24 @@
     </header>
 
     <section class="card poll-history" id="poll-history" aria-labelledby="poll-history-title">
-      <h2 id="poll-history-title">🗳️ 날짜별 투표 결과</h2>
-      <p>날짜를 고르면 그날의 질문과 선택지별 집계를 볼 수 있어요.</p>
+      <h2 id="poll-history-title">🗳️ 날짜별 투표 질문과 확인된 투표 수</h2>
+      <p>각 날짜의 투표 질문과 데이터베이스에 실제로 기록된 확인 투표 수입니다. 확인된 기록이 없는 날짜는 수를 표시하지 않습니다.</p>
       <ul id="poll-history-dates">
-        <li><a href="issues/2026-12-20.html#poll-title">2026.12.20 투표 결과</a></li>
-        <li><a href="issues/2026-12-19.html#poll-title">2026.12.19 투표 결과</a></li>
-        <li><a href="issues/2026-12-18.html#poll-title">2026.12.18 투표 결과</a></li>
-        <li><a href="issues/2026-12-17.html#poll-title">2026.12.17 투표 결과</a></li>
-        <li><a href="issues/2026-12-16.html#poll-title">2026.12.16 투표 결과</a></li>
-        <li><a href="issues/2026-12-15.html#poll-title">2026.12.15 투표 결과</a></li>
-        <li><a href="issues/2026-12-14.html#poll-title">2026.12.14 투표 결과</a></li>
-        <li><a href="issues/2026-12-13.html#poll-title">2026.12.13 투표 결과</a></li>
-        <li><a href="issues/2026-12-12.html#poll-title">2026.12.12 투표 결과</a></li>
-        <li><a href="issues/2026-12-11.html#poll-title">2026.12.11 투표 결과</a></li>
-        <li><a href="issues/2026-12-10.html#poll-title">2026.12.10 투표 결과</a></li>
-        <li><a href="issues/2026-12-09.html#poll-title">2026.12.09 투표 결과</a></li>
-        <li><a href="issues/2026-12-08.html#poll-title">2026.12.08 투표 결과</a></li>
+        <li data-poll-slug="2026-12-20"><a href="issues/2026-12-20.html#poll-title"><span class="ph-date">2026.12.20</span><span class="ph-q">AI가 쓴 코드, 테스트만 통과하면 리뷰 없이 머지?</span><span class="ph-count is-confirmed">확인된 투표 1표</span></a></li>
+        <li data-poll-slug="2026-12-19-v2"><a href="issues/2026-12-19.html#poll-title"><span class="ph-date">2026.12.19</span><span class="ph-q">동료가 AI로 쓴 보고서, 어디까지 괜찮아요?</span><span class="ph-count is-confirmed">확인된 투표 2표</span></a></li>
+        <li data-poll-slug="2026-12-18"><a href="issues/2026-12-18.html#poll-title"><span class="ph-date">2026.12.18</span><span class="ph-q">2026.12.18 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-17"><a href="issues/2026-12-17.html#poll-title"><span class="ph-date">2026.12.17</span><span class="ph-q">2026.12.17 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-16"><a href="issues/2026-12-16.html#poll-title"><span class="ph-date">2026.12.16</span><span class="ph-q">2026.12.16 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-15"><a href="issues/2026-12-15.html#poll-title"><span class="ph-date">2026.12.15</span><span class="ph-q">2026.12.15 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-14"><a href="issues/2026-12-14.html#poll-title"><span class="ph-date">2026.12.14</span><span class="ph-q">2026.12.14 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-13"><a href="issues/2026-12-13.html#poll-title"><span class="ph-date">2026.12.13</span><span class="ph-q">2026.12.13 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-12"><a href="issues/2026-12-12.html#poll-title"><span class="ph-date">2026.12.12</span><span class="ph-q">2026.12.12 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-11"><a href="issues/2026-12-11.html#poll-title"><span class="ph-date">2026.12.11</span><span class="ph-q">2026.12.11 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-10"><a href="issues/2026-12-10.html#poll-title"><span class="ph-date">2026.12.10</span><span class="ph-q">2026.12.10 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-09"><a href="issues/2026-12-09.html#poll-title"><span class="ph-date">2026.12.09</span><span class="ph-q">2026.12.09 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
+        <li data-poll-slug="2026-12-08"><a href="issues/2026-12-08.html#poll-title"><span class="ph-date">2026.12.08</span><span class="ph-q">2026.12.08 이슈, AI에 대한 내 생각은?</span><span class="ph-count">확인된 투표 없음</span></a></li>
       </ul>
+      <p class="poll-history-note">확인된 투표 수는 Supabase <code>poll_votes</code> 테이블에 기록된 행을 기준으로 셉니다.</p>
     </section>
 
     <ol class="archive-list">
@@ -422,13 +431,52 @@
     if (known.has(href)) return;
     known.add(href);
     var li = document.createElement('li');
+    li.setAttribute('data-poll-slug', match[1]);
     var a = document.createElement('a');
     a.href = href;
-    a.textContent = match[1].replace(/-/g, '.') + ' 투표 결과';
+    var date = document.createElement('span');
+    date.className = 'ph-date';
+    date.textContent = match[1].replace(/-/g, '.');
+    var q = document.createElement('span');
+    q.className = 'ph-q';
+    q.textContent = '투표 질문 보기';
+    var count = document.createElement('span');
+    count.className = 'ph-count';
+    count.textContent = '확인된 투표 없음';
+    a.appendChild(date); a.appendChild(q); a.appendChild(count);
     li.appendChild(a);
     added.appendChild(li);
   });
   list.prepend(added);
+
+  // Refresh confirmed counts from Supabase. Dates with no rows stay marked as having no confirmed votes.
+  var SUPABASE_URL = 'https://fifakdyoevwbduheaxbt.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_YDXFQx15wJQGPHb1zbkpIQ_Tzj13ze_';
+  fetch(SUPABASE_URL + '/rest/v1/poll_votes?select=page_slug', {
+    headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+  }).then(function (r) {
+    if (!r.ok) throw new Error('poll_votes fetch failed');
+    return r.json();
+  }).then(function (rows) {
+    if (!Array.isArray(rows)) return;
+    var counts = {};
+    rows.forEach(function (row) {
+      if (row && row.page_slug) counts[row.page_slug] = (counts[row.page_slug] || 0) + 1;
+    });
+    Array.prototype.slice.call(list.querySelectorAll('[data-poll-slug]')).forEach(function (item) {
+      var slug = item.getAttribute('data-poll-slug');
+      var countEl = item.querySelector('.ph-count');
+      if (!slug || !countEl) return;
+      var n = counts[slug] || 0;
+      if (n > 0) {
+        countEl.textContent = '확인된 투표 ' + n + '표';
+        countEl.classList.add('is-confirmed');
+      } else {
+        countEl.textContent = '확인된 투표 없음';
+        countEl.classList.remove('is-confirmed');
+      }
+    });
+  }).catch(function () {});
 })();
 </script>
 </body>

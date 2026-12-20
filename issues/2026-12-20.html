@@ -175,7 +175,7 @@
           "name": "한국과 미국의 AI 활용률 차이는?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "조사 방법에 따라 다르지만, 같은 조사 안에서는 한국이 미국보다 높습니다. Ipsos for Google 《Multi-Country AI Survey 2026》(2026년 1월 발표, 21개국 18세 이상 약 21,000명 온라인 설문)에서 지난 12개월 동안 생성형 AI를 사용한 비율은 한국 64%, 미국 40%였습니다(21개국 평균 62%). Microsoft AI Economy Institute 《Global AI Diffusion Q2 2026》(2026년 9월, 15~64세, 2026년 6월 기준)에서는 한국 40.6%로 세계 12위, 미국 33.0%였습니다(세계 평균 18.8%). 한국 국민 전체를 대상으로 한 과기정통부·NIA 《2025 인터넷이용실태조사》(2026년 3월 31일 발표)의 생성형 AI 경험률은 44.5%입니다. 조사마다 대상과 방법이 달라 숫자를 직접 비교할 수는 없습니다."
+            "text": "조사 방법에 따라 다르지만, 같은 조사 안에서는 한국이 미국보다 높습니다. Ipsos for Google 《Multi-Country AI Survey 2026》(2026년 1월 발표, 21개국 18세 이상 약 21,000명 온라인 설문)에서 지난 12개월 동안 생성형 AI를 사용한 비율은 한국 64%, 미국 40%였습니다(21개국 평균 62%). Microsoft AI Economy Institute 《Global AI Diffusion Q2 2026》(2026년 9월, 15~64세, 2026년 6월 기준)에서는 한국 40.6%로 세계 12위, 미국 33.0%였습니다(세계 평균 18.8%). 과기정통부·NIA 《2025 인터넷이용실태조사》(2026년 3월 31일 발표, 2026년 5월 26일 수정본)의 생성형 AI 경험률은 만 12세 이상 인터넷 이용자를 기준으로 최근 1년 경험 여부를 물어 44.5%입니다. 조사마다 대상과 방법이 달라 숫자를 직접 비교할 수는 없습니다."
           }
         },
         {
@@ -215,7 +215,7 @@
           "name": "한국에서 생성형 AI를 가장 많이 쓰는 세대는?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "과학기술정보통신부·한국지능정보사회진흥원(NIA) 《2025 인터넷이용실태조사》(2026년 3월 31일 발표, 전국 22,671가구·만 3세 이상 50,750명)의 연령별 생성형 AI 서비스 경험률은 20대 75.3%, 30대 71.1%, 12~19세 59.7%, 40대 58.4%, 50대 33.6%, 70대 이상 4.9%였습니다. 전체 경험률은 44.5%(2024년 33.3%)이고, 생성형 AI 유료 구독률은 7.9%(ChatGPT 7.3%)입니다."
+            "text": "과학기술정보통신부·한국지능정보사회진흥원(NIA) 《2025 인터넷이용실태조사》(2026년 3월 31일 발표, 2026년 5월 26일 수정본, 전국 22,671가구·만 3세 이상 50,750명 조사)의 연령별 생성형 AI 서비스 경험률은 20대 75.3%, 30대 71.1%, 12~19세 59.7%, 40대 58.4%, 50대 33.6%, 70대 이상 4.9%였습니다. 만 12세 이상 인터넷 이용자의 최근 1년 생성형 AI 경험률은 44.5%(2024년 33.3%)이고, 생성형 AI 이용자 중 유료 구독률은 17.8%(ChatGPT 이용자 17.4%)입니다."
           }
         },
         {
@@ -271,6 +271,7 @@
     </div>
     <p class="poll-status" id="pollStatus" role="status" aria-live="polite"></p>
     <div class="poll-results" id="pollResults" aria-live="polite"></div>
+    <p class="poll-next"><a class="poll-next-link" href="../models.html#llm" data-poll-next="models">코딩 모델 성능 비교 보기 →</a></p>
     <div class="poll-opinion" id="pollOpinion">
       <button class="poll-jump-link poll-opinion-toggle" type="button" id="pollOpinionToggle" aria-expanded="false" aria-controls="pollOpinionForm">💬 이 주제에 한줄 의견 남기기</button>
       <form class="poll-opinion-form" id="pollOpinionForm" novalidate hidden>
@@ -285,8 +286,7 @@
       </form>
       <div class="poll-opinion-list" id="pollOpinionList" aria-live="polite"></div>
     </div>
-    <div class="perspectives" aria-labelledby="perspectives-title">
-      <p class="perspectives-title" id="perspectives-title"><span class="persp-badge">관련 시각</span> 같은 주제의 다른 시각</p>
+    <div class="perspectives" role="group" aria-label="관련 시각">
       <div class="persp-grid">
         <a class="persp-card" href="#story-ai-code-review" data-perspective="human" data-view="people" data-target="story-ai-code-review">
           <span class="persp-head">👥 사람들 시각</span>
@@ -821,7 +821,7 @@
         <div class="stat-grid">
           <div class="stat">
             <div class="v">44.5<small>%</small></div>
-            <div class="k">생성형 AI 서비스 경험률 (전년 33.3%, +11.2%p) · 전 국민 설문</div>
+            <div class="k">생성형 AI 서비스 경험률 (전년 33.3%, +11.2%p) · 만 12세 이상 인터넷 이용자 최근 1년</div>
             <div class="src-mini">과기정통부·NIA 《2025 인터넷이용실태조사》 (2026)</div>
           </div>
           <div class="stat">
@@ -932,14 +932,14 @@
             <p class="lede">연령별 생성형 AI 서비스 경험률.</p>
           </div>
           <div class="stat-grid">
-            <div class="stat"><div class="v">44.5<small>%</small></div><div class="k">전체 생성형 AI 경험률 (2024년 33.3%)</div></div>
-            <div class="stat"><div class="v">7.9<small>%</small></div><div class="k">생성형 AI 유료 구독률 (ChatGPT 7.3%)</div></div>
+            <div class="stat"><div class="v">44.5<small>%</small></div><div class="k">만 12세 이상 인터넷 이용자 · 최근 1년 경험률 (2024년 33.3%)</div></div>
+            <div class="stat"><div class="v">17.8<small>%</small></div><div class="k">생성형 AI 이용자 중 유료 구독률 (ChatGPT 이용자 17.4%)</div></div>
             <div class="stat"><div class="v">67.0<small>%</small></div><div class="k">AI 서비스 경험률 (2021년 32.4%)</div></div>
             <div class="stat"><div class="v">66.8<small>%</small></div><div class="k">AI가 사회에 긍정적 영향 (정보·결과 신뢰 54.7%)</div></div>
           </div>
         </div>
         <p class="note-line">많이 경험한 AI 서비스는 <b>주거 편의(가사 지원 로봇·IoT 가전) 35.9%</b> &gt; 교통 25.6% &gt; 커뮤니케이션·친교 20.9% &gt; 교육·학습 19.1% 순. 이용한 생성형 AI는 ChatGPT 41.8% · Gemini 9.8% · Copilot 2.2% · CLOVA X 2.0%(복수응답). 직업 격차도 커서 사무직 경험률은 71.9%, 미이용자의 49.5%는 ‘관심이나 필요가 없어서’를 이유로 꼽았다.</p>
-        <p class="source">출처: <b>과학기술정보통신부·한국지능정보사회진흥원(NIA), 《2025 인터넷이용실태조사》 (2026년 3월 31일 발표)</b> — 전국 22,671가구·만 3세 이상 50,750명. 연령별 경험률은 NIA 《통계의 창》 2026 겨울호 및 같은 조사 보도 인용.</p>
+        <p class="source">출처: <b>과학기술정보통신부·한국지능정보사회진흥원(NIA), 《2025 인터넷이용실태조사》 (2026년 3월 31일 발표, 2026년 5월 26일 수정본)</b> — 전국 22,671가구·만 3세 이상 50,750명 조사. 생성형 AI 문항의 분모는 만 12세 이상 최근 1년 인터넷 이용자이며, 유료 구독률은 NIA 수정본 기준입니다. 연령별 경험률은 NIA 《통계의 창》 2026 겨울호 및 같은 조사 보도 인용.</p>
       </article>
     </div>
     </section>
@@ -957,14 +957,14 @@
         <div class="stat-grid">
           <div class="stat"><div class="v">40.6<small>%</small></div><div class="k">15~64세 생성형 AI 사용 비중 (2026.6) · 세계 12위, 1년 만에 25.9% → 40.6% (+14.7%p)</div><div class="src-mini">Microsoft AI Economy Institute 《Global AI Diffusion Q2 2026》 (2026)</div></div>
           <div class="stat"><div class="v">64<small>%</small></div><div class="k">지난 12개월 생성형 AI 사용 (21개국 평균 62%)</div><div class="src-mini">Ipsos for Google 《Multi-Country AI Survey 2026》 (2026)</div></div>
-          <div class="stat"><div class="v">44.5<small>%</small></div><div class="k">국민 생성형 AI 서비스 경험률 (2024년 33.3%)</div><div class="src-mini">과기정통부·NIA 《2025 인터넷이용실태조사》 (2026)</div></div>
+          <div class="stat"><div class="v">44.5<small>%</small></div><div class="k">만 12세 이상 인터넷 이용자 생성형 AI 경험률 · 최근 1년 (2024년 33.3%)</div><div class="src-mini">과기정통부·NIA 《2025 인터넷이용실태조사》 (2026)</div></div>
           <div class="stat"><div class="v">29<small>%</small></div><div class="k">로봇 불안감 — 9개국 중 최저 (영국 52%로 최고)</div><div class="src-mini">Hexagon 《The Robot Generation》 (2026)</div></div>
           <div class="stat"><div class="v">67<small>%</small></div><div class="k">“AI 제품·서비스는 이득이 더 크다” (32개국 평균 55%)</div><div class="src-mini">Ipsos 《AI Monitor 2026》 (2026)</div></div>
           <div class="stat"><div class="v">69<small>%</small></div><div class="k">“신뢰하진 않지만 AI 도구를 쓴다” (32개국 평균 63%)</div><div class="src-mini">Ipsos 《AI Monitor 2026》 (2026)</div></div>
           <div class="stat"><div class="v">68<small>%</small></div><div class="k">“AI가 5년 뒤 경제에 긍정적일 것” (미국 30% · 21개국 평균 45%)</div><div class="src-mini">Ipsos for Google 《Multi-Country AI Survey 2026》 (2026)</div></div>
           <div class="stat"><div class="v">65<small>%</small></div><div class="k">AI를 ‘기대하는 편’ (미국 33% · 21개국 평균 53%)</div><div class="src-mini">Ipsos for Google 《Multi-Country AI Survey 2026》 (2026)</div></div>
           <div class="stat"><div class="v">75.3<small>%</small></div><div class="k">20대 생성형 AI 경험률 — 70대 이상은 4.9%</div><div class="src-mini">과기정통부·NIA 《2025 인터넷이용실태조사》 (2026)</div></div>
-          <div class="stat"><div class="v">7.9<small>%</small></div><div class="k">생성형 AI 유료 구독률 (ChatGPT 7.3%)</div><div class="src-mini">과기정통부·NIA 《2025 인터넷이용실태조사》 (2026)</div></div>
+          <div class="stat"><div class="v">17.8<small>%</small></div><div class="k">생성형 AI 이용자 중 유료 구독률 (ChatGPT 이용자 17.4%)</div><div class="src-mini">과기정통부·NIA 《2025 인터넷이용실태조사》 (2026 수정본)</div></div>
           <div class="stat"><div class="v">66.8<small>%</small></div><div class="k">“AI가 사회에 긍정적 영향” (정보·결과 신뢰 54.7%)</div><div class="src-mini">과기정통부·NIA 《2025 인터넷이용실태조사》 (2026)</div></div>
           <div class="stat"><div class="v">71.9<small>%</small></div><div class="k">사무직 생성형 AI 경험률 (미이용자의 49.5%는 ‘관심·필요 없어서’)</div><div class="src-mini">과기정통부·NIA 《2025 인터넷이용실태조사》 (2026)</div></div>
         </div>
@@ -1575,6 +1575,13 @@
 
   pollBtns.forEach(function (b) {
     b.addEventListener('click', function () { submitVote(b.dataset.poll); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.poll-next-link')).forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        try { gtag('event', 'poll_next_click', { page_slug: POLL_SLUG, target: link.getAttribute('data-poll-next') || link.getAttribute('href') }); } catch (e) {}
+      }
+    });
   });
   renderPollButtons();
   updatePollStatus();

@@ -694,6 +694,11 @@ a{color:inherit}
 .poll-opinion-list .comment-item{padding:10px 12px; border-radius:12px; background:var(--fill);}
 .poll-opinion-list .comment-body{font-size:14px; line-height:1.55;}
 /* 관련 시각 cards, low-vote collecting state, yesterday link (added 2026-12-19) */
+/* poll next-click CTA (2026-12-20) */
+.poll-next{margin:2px 0 0;}
+.poll-next-link{display:inline-flex; align-items:center; gap:4px; min-height:40px; padding:0 14px; border-radius:999px; border:1.5px solid var(--key); background:var(--card); color:var(--text); font-size:13.5px; font-weight:800; text-decoration:none;}
+.poll-next-link:hover{background:var(--fill);}
+.poll-next-link:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
 .perspectives{display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px solid var(--fill);}
 .perspectives-title{margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:13px; font-weight:800; letter-spacing:-0.005em;}
 .persp-badge{display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:11.5px; font-weight:800; letter-spacing:.01em;}
