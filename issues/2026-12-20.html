@@ -271,7 +271,6 @@
     </div>
     <p class="poll-status" id="pollStatus" role="status" aria-live="polite"></p>
     <div class="poll-results" id="pollResults" aria-live="polite"></div>
-    <p class="poll-next"><a class="poll-next-link" href="../models.html#llm" data-poll-next="models">코딩 모델 성능 비교 보기 →</a></p>
     <div class="poll-opinion" id="pollOpinion">
       <button class="poll-jump-link poll-opinion-toggle" type="button" id="pollOpinionToggle" aria-expanded="false" aria-controls="pollOpinionForm">💬 이 주제에 한줄 의견 남기기</button>
       <form class="poll-opinion-form" id="pollOpinionForm" novalidate hidden>
@@ -1575,13 +1574,6 @@
 
   pollBtns.forEach(function (b) {
     b.addEventListener('click', function () { submitVote(b.dataset.poll); });
-  });
-  Array.prototype.slice.call(document.querySelectorAll('.poll-next-link')).forEach(function (link) {
-    link.addEventListener('click', function () {
-      if (typeof gtag === 'function') {
-        try { gtag('event', 'poll_next_click', { page_slug: POLL_SLUG, target: link.getAttribute('data-poll-next') || link.getAttribute('href') }); } catch (e) {}
-      }
-    });
   });
   renderPollButtons();
   updatePollStatus();
