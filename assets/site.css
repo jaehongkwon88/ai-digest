@@ -153,10 +153,10 @@ a{color:inherit}
 .permalink-link:hover{text-decoration-color:var(--text);}
 
 /* page head (about / privacy / archive) */
-.page-head{padding:32px 0 0;}
+.page-head{padding:18px 0 0;}
 .eyebrow{margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--quiet);}
 .page-title{
-  margin:8px 0 0;
+  margin:0;
   font-size:29px;
   line-height:1.2;
   font-weight:800;
