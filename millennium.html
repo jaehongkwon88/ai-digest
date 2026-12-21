@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JDTTR4Z5E4');
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>밀레니엄 난제 AI 증명 현황판 — 오늘의 AI 여론 | AI Pulse</title>
+<meta name="description" content="클레이 수학연구소의 밀레니엄 난제 7개를 기준으로 AI가 내놓은 Lean 증명과 공식 판정을 나란히 정리했습니다. 공식 해결은 푸앵카레 추측 1개, 리만 가설·내비어–스토크스 방정식은 검토 중(Active) 2개, BSD 추측·호지 추측·P vs NP·양–밀스 질량 간극은 미해결 4개 — 2026년 12월 21일 기준.">
+<link rel="canonical" href="https://aipulse.kr/millennium.html">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/millennium.html">
+<meta property="og:title" content="밀레니엄 난제 AI 증명 현황판 — 오늘의 AI 여론 | AI Pulse">
+<meta property="og:description" content="클레이 밀레니엄 난제 7개를 한눈에: 공식 해결 1개(푸앵카레), 검토 중(Active) 2개(리만 가설·내비어–스토크스), 미해결 4개(BSD·호지·P vs NP·양–밀스). AI의 Lean 형식 검증과 클레이 공식 해결은 다릅니다.">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="밀레니엄 난제 AI 증명 현황판 — AI Pulse">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="밀레니엄 난제 AI 증명 현황판 — 오늘의 AI 여론 | AI Pulse">
+<meta name="twitter:description" content="클레이 밀레니엄 난제 7개를 한눈에: 공식 해결 1개(푸앵카레), 검토 중 2개(리만 가설·내비어–스토크스), 미해결 4개(BSD·호지·P vs NP·양–밀스).">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://aipulse.kr/millennium.html#page",
+      "url": "https://aipulse.kr/millennium.html",
+      "name": "밀레니엄 난제 AI 증명 현황판 — 오늘의 AI 여론",
+      "description": "클레이 수학연구소의 밀레니엄 난제 7개를 기준으로 AI가 내놓은 Lean 형식 증명과 클레이 수학연구소의 공식 분류(해결 1·검토 중 2·미해결 4)를 나란히 정리한 현황판.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "mainEntity": {
+        "@id": "https://aipulse.kr/millennium.html#problems"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/millennium.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 여론",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 이정표",
+          "item": "https://aipulse.kr/milestones.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "밀레니엄 난제 AI 증명 현황판",
+          "item": "https://aipulse.kr/millennium.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://aipulse.kr/millennium.html#problems",
+      "name": "클레이 수학연구소 밀레니엄 난제 7개 — AI 증명과 공식 분류 (2026.12.21)",
+      "numberOfItems": 7,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "푸앵카레 추측 — 공식 해결 (페렐만 2003, 클레이 2010 인정)",
+          "url": "https://aipulse.kr/millennium.html#p-poincare"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "리만 가설 — 클레이 검토 중(Active), 2026.11.20 AI 증명·Lean 검증",
+          "url": "https://aipulse.kr/millennium.html#p-riemann"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "내비어–스토크스 방정식 — 클레이 검토 중(Active), 2026.09 AI 증명 주장",
+          "url": "https://aipulse.kr/millennium.html#p-navier-stokes"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "BSD 추측 — 클레이 미해결(Unsolved), 2026.12.19 약한 BSD Lean 증명 공개",
+          "url": "https://aipulse.kr/millennium.html#p-bsd"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "호지 추측 — 클레이 미해결(Unsolved)",
+          "url": "https://aipulse.kr/millennium.html#p-hodge"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "P vs NP — 클레이 미해결(Unsolved)",
+          "url": "https://aipulse.kr/millennium.html#p-pnp"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "양–밀스 질량 간극 — 클레이 미해결(Unsolved)",
+          "url": "https://aipulse.kr/millennium.html#p-yang-mills"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/millennium.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "밀레니엄 난제 7개 중 클레이 수학연구소가 공식 해결로 인정한 것은 몇 개인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 21일 클레이 수학연구소 기준으로 1개, 푸앵카레 추측뿐입니다. 2002~2003년 그리고리 페렐만의 증명이 검증을 거쳐 2010년 클레이 수학연구소가 공식 해결로 인정했습니다. 나머지는 검토 중(Active) 2개, 미해결(Unsolved) 4개입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI가 리만 가설을 증명해 클레이 상금을 받았나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아직 아닙니다. 2026년 11월 20일 Anthropic의 레번트 알포게가 Claude와 함께 리만 가설 증명을 발표했고, 11월 21일 Lean FRO·Mathlib Initiative가 Lean 형식 검증을 통과시켰습니다. 하지만 클레이 수학연구소는 12월 4일 성명에서 이를 '엄청난 역사적 의미'로 평가하면서도 문제 상태를 Active(검토 중)로 유지했습니다. 밀레니엄 상금은 정식 저널 게재, 최소 2년의 검증 기간, 수학계의 일반적 수용을 요구합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI가 BSD 추측을 증명했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부분 결과가 Lean으로 검증된 상태입니다. 2026년 12월 19일 OpenAI 내부 모델이 약한 BSD(계수 등식)의 Lean 증명을 공개했고, MIT의 앤드루 서덜랜드가 12월 20일 6개 도전과제·48개 검사를 모두 통과했다고 밝혔습니다. 그러나 전체 BSD 추측이 예측하는 선행 계수는 유리수체 위에서 일반적으로 결정되지 않았고, 클레이 수학연구소의 분류는 아직 Unsolved(미해결)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "내비어–스토크스 방정식 문제는 해결됐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아직 공식 해결은 아닙니다. 2026년 9월 8일 OpenAI가 내부 모델의 논문과 Lean 형식 증명을 공개했고, 클레이 수학연구소는 9월 11일 성명에서 문제가 '해결된 것으로 보인다'며 검토에 들어가 Active(검토 중)로 분류했습니다. 다만 외부에서 주는 힘이 있는 변형 진술 (C)·(D)에 관한 결과이고, Lean 형식화가 논문과 일치하지 않는다는 비판과 전체 증명의 독립 검증 부족이 지적되어 정식 저널 게재와 클레이 판정은 남아 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lean 형식 검증과 클레이 수학연구소의 공식 해결은 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lean 형식 검증은 증명의 논리 단계를 컴퓨터 커널이 처음부터 다시 계산해 논리적 허점이 없는지 확인하는 것입니다. 클레이 수학연구소의 공식 해결은 그와 별개로, 정식 저널 게재, 게재 후 최소 2년의 대기, 수학계의 일반적 수용을 거쳐 자문위원회가 상금 수여를 권고하는 절차입니다. Lean 파일이 통과됐다는 사실만으로는 클레이의 공식 해결이 되지 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ===== 밀레니엄 난제 AI 증명 현황판 (millennium.html) ===== */
+.sec-eyebrow{margin:0; font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--quiet);}
+.sec-title{margin:6px 0 0; font-size:21px; line-height:1.3; font-weight:800; letter-spacing:-0.02em; text-wrap:balance;}
+@media (min-width:720px){ .sec-title{font-size:24px;} }
+.ms-toc{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+.ms-toc a{display:inline-flex; align-items:center; min-height:44px; padding:0 15px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--text); font-size:13px; font-weight:700; text-decoration:none; transition:background-color 150ms ease-out, border-color 150ms ease-out;}
+.ms-toc a:hover{background:var(--fill); border-color:var(--line-strong);}
+
+.mm-summary{margin-top:14px; padding:22px 18px 18px;}
+@media (min-width:720px){ .mm-summary{padding:26px 26px 22px;} }
+.mm-lead{margin:12px 0 0; font-size:14.5px; line-height:1.68; letter-spacing:-0.005em;}
+.mm-lead b{font-weight:800;}
+.mm-bar{display:flex; gap:4px; margin-top:18px; height:42px;}
+.mm-seg{display:flex; align-items:center; justify-content:center; min-width:0; border-radius:11px; font-size:15px; font-weight:800; letter-spacing:-0.02em; overflow:hidden;}
+.mm-seg small{font-size:11px; font-weight:800; margin-left:4px; opacity:.92; letter-spacing:0;}
+@media (max-width:420px){ .mm-seg small{display:none;} }
+.mm-seg-solved{flex:1 1 0; background:var(--dot-gn); color:#FFFFFF;}
+.mm-seg-active{flex:2 1 0; background:var(--accent); color:var(--accent-ink);}
+.mm-seg-unsolved{flex:4 1 0; background:var(--bar-muted); color:var(--text);}
+.mm-legend{display:flex; flex-wrap:wrap; gap:6px 14px; margin:10px 0 0; font-size:12.5px; font-weight:700; line-height:1.45; color:var(--quiet);}
+.mm-legend span{display:inline-flex; align-items:center; gap:6px;}
+.mm-dot{width:10px; height:10px; border-radius:3px; flex:none;}
+.mm-dot-solved{background:var(--dot-gn);}
+.mm-dot-active{background:var(--accent);}
+.mm-dot-unsolved{background:var(--bar-muted); border:1px solid var(--line-strong);}
+.mm-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:14px;}
+.mm-stat{padding:12px 10px 10px; border-radius:16px; background:var(--fill); border:1px solid var(--line); min-width:0;}
+.mm-stat.is-solved{border-color:color-mix(in srgb, var(--dot-gn) 42%, var(--line)); background:color-mix(in srgb, var(--dot-gn) 8%, var(--fill));}
+.mm-stat.is-active{border-color:var(--accent-line); background:var(--accent-soft);}
+.mm-stat-num{margin:0; font-size:30px; line-height:1.05; font-weight:800; letter-spacing:-0.03em;}
+@media (min-width:720px){ .mm-stat-num{font-size:36px;} }
+.mm-stat-label{margin:4px 0 0; font-size:11.5px; font-weight:800; line-height:1.35; color:var(--text);}
+.mm-stat-sub{margin:2px 0 0; font-size:11px; line-height:1.42; color:var(--quiet);}
+.mm-rule{margin:14px 0 0; padding:12px 14px; border-radius:14px; background:var(--fill); border:1px solid var(--line); font-size:13px; line-height:1.66;}
+.mm-rule b{font-weight:800;}
+.mm-rule ol{margin:8px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:3px; font-size:12.5px; line-height:1.58; color:var(--quiet);}
+.mm-nav-label{margin:18px 0 0; font-size:12px; font-weight:800; letter-spacing:.03em; color:var(--quiet);}
+.mm-nav.ms-toc{margin-top:8px;}
+
+.ms-timeline-head{margin-top:34px;}
+.ms-timeline-title{margin:6px 0 0; font-size:22px; line-height:1.3; font-weight:800; letter-spacing:-0.02em;}
+@media (min-width:720px){ .ms-timeline-title{font-size:26px;} }
+.ms-timeline-sub{margin:8px 0 0; font-size:13.5px; line-height:1.64; color:var(--quiet);}
+.ms-timeline-sub b{color:var(--text); font-weight:700;}
+.filterbar{padding-top:8px; padding-bottom:8px; border-bottom:1px solid var(--line);}
+.ms-filterbar{padding-top:8px; padding-bottom:8px; border-bottom:1px solid var(--line);}
+.ms-filter-row{display:flex; align-items:center; gap:8px;}
+.ms-filter-label{flex:none; width:30px; font-size:11.5px; font-weight:800; letter-spacing:.04em; color:var(--quiet);}
+.ms-filter-row .chips{flex:1 1 auto; min-width:0;}
+.ms-filter-row .chip{min-height:44px; padding:0 13px; font-size:13.5px;}
+.quotes-status{margin:14px 0 0; font-size:12.5px; font-weight:600; color:var(--quiet);}
+.mm-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:12px;}
+@media (min-width:860px){ .mm-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;} }
+.mm-card{display:flex; flex-direction:column; gap:10px; padding:22px 20px 18px; min-width:0;}
+@media (min-width:720px){ .mm-card{padding:24px 24px 20px;} }
+.mm-card.is-solved{box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--dot-gn) 38%, var(--line));}
+.mm-card.is-active{box-shadow:inset 0 0 0 1.5px var(--accent-line);}
+.mm-card.is-unsolved{box-shadow:inset 0 0 0 1px var(--line);}
+.mm-head{display:flex; align-items:center; justify-content:space-between; gap:6px 10px; flex-wrap:wrap;}
+.mm-date{margin:0; font-size:12.5px; font-weight:800; color:var(--quiet); letter-spacing:.01em;}
+.mm-tag{flex:none;}
+.mm-tag.mm-tag-solved{background:color-mix(in srgb, var(--dot-gn) 14%, var(--fill)); border-color:color-mix(in srgb, var(--dot-gn) 40%, var(--line)); color:var(--text);}
+.mm-tag.mm-tag-active{background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent);}
+.mm-tag.mm-tag-unsolved{background:var(--fill); border-color:var(--line-strong); color:var(--quiet);}
+.mm-title{margin:0; font-size:18px; line-height:1.38; font-weight:800; letter-spacing:-0.015em; text-wrap:balance;}
+.mm-why{margin:0; font-size:14.5px; line-height:1.68;}
+.mm-why b{font-weight:800;}
+.mm-meaning{margin:0; padding:12px 14px; border-radius:14px; background:var(--fill); font-size:13.5px; line-height:1.66;}
+.mm-meaning .why-label{display:block; margin-bottom:2px; font-size:11.5px; font-weight:800; letter-spacing:.02em; color:var(--quiet);}
+.mm-steps{list-style:none; margin:0; padding:10px 12px; border-radius:14px; border:1px solid var(--line); display:flex; flex-direction:column; gap:6px;}
+.mm-steps li{display:flex; align-items:baseline; gap:8px; font-size:12.5px; line-height:1.55;}
+.mm-step-date{flex:none; min-width:66px; font-size:11.5px; font-weight:800; color:var(--accent); letter-spacing:.01em;}
+.mm-foot{margin-top:auto; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:6px;}
+.mm-src{display:inline-flex; align-items:center; min-height:40px; padding:0 13px; border-radius:999px; background:var(--fill); border:1px solid var(--line); color:var(--text); font-size:12.5px; font-weight:700; text-decoration:none;}
+.mm-src:hover{background:var(--bar-muted); border-color:var(--line-strong);}
+.mm-empty{margin:8px 0 0; padding:28px 18px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); text-align:center; font-size:14px; line-height:1.6; color:var(--quiet);}
+.mm-empty p{margin:0;}
+.mm-empty .chip{margin-top:12px;}
+.mm-faq{margin-top:28px; padding:20px 18px 18px;}
+@media (min-width:720px){ .mm-faq{padding:24px 24px 20px;} }
+.mm-related{margin-top:14px;}
+@media (max-width:480px){
+  .mm-card{padding:16px 16px 14px;}
+  .mm-title{font-size:17px;}
+  .mm-why{font-size:14px;}
+  .mm-stat{padding:10px 8px 9px;}
+  .mm-stat-num{font-size:26px;}
+  .mm-stat-label{font-size:11px;}
+  .mm-stat-sub{font-size:10.5px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="index.html">오늘의 여론</a>
+      <a href="global.html">국가별 인식</a>
+      <a href="milestones.html">AI 이정표</a>
+      <a href="models.html">AI 모델 비교</a>
+      <a href="quotes.html">리더들의 한마디</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </header>
+
+  <main>
+    <header class="page-head">
+      <p class="eyebrow">MILLENNIUM PRIZE BOARD · 2026.12.21</p>
+      <h1 class="page-title">밀레니엄 난제 AI 증명 현황판</h1>
+      <p class="page-lede">클레이 수학연구소의 7개 밀레니엄 난제를 기준으로, <b>AI가 내놓은 Lean 형식 증명</b>과 <b>클레이 수학연구소의 공식 분류</b>를 나란히 정리했어요. 공식 해결은 아직 1개, AI 증명이 나온 문제들은 ‘검토 중’ 또는 ‘미해결’이에요.</p>
+      <p class="page-meta">기준일 2026.12.21 · 클레이 수학연구소 분류 기준 · AI Pulse 편집</p>
+    </header>
+
+    <!-- ================= 요약 보드 ================= -->
+    <section class="card mm-summary" id="board" aria-labelledby="boardTitle">
+      <p class="sec-eyebrow">AT A GLANCE · 7 PROBLEMS</p>
+      <h2 class="sec-title" id="boardTitle">7개 문제 한눈에 — 공식 해결 1 · 검토 중 2 · 미해결 4</h2>
+
+      <p class="mm-lead"><b>한눈에:</b> 2000년 클레이 수학연구소가 문제당 100만 달러를 걸고 지정한 7개 난제 가운데, 공식적으로 해결된 것은 <b>푸앵카레 추측 1개</b>뿐이에요. 2026년 AI가 리만 가설과 내비어–스토크스 방정식의 증명을 내놓아 클레이가 <b>검토 중(Active)</b>으로 분류한 문제는 2개, <b>미해결(Unsolved)</b>은 4개예요. AI의 Lean 형식 검증을 통과했다고 해서 곧바로 클레이의 공식 해결이 되는 것은 아니에요.</p>
+
+      <div class="mm-bar" role="img" aria-label="밀레니엄 난제 7개 상태: 공식 해결 1개, 검토 중(Active) 2개, 미해결 4개">
+        <div class="mm-seg mm-seg-solved">1<small>해결</small></div>
+        <div class="mm-seg mm-seg-active">2<small>검토 중</small></div>
+        <div class="mm-seg mm-seg-unsolved">4<small>미해결</small></div>
+      </div>
+      <p class="mm-legend">
+        <span><i class="mm-dot mm-dot-solved" aria-hidden="true"></i>공식 해결(Solved) 1</span>
+        <span><i class="mm-dot mm-dot-active" aria-hidden="true"></i>검토 중(Active) 2</span>
+        <span><i class="mm-dot mm-dot-unsolved" aria-hidden="true"></i>미해결(Unsolved) 4</span>
+      </p>
+
+      <div class="mm-stats">
+        <div class="mm-stat is-solved">
+          <p class="mm-stat-num">1</p>
+          <p class="mm-stat-label">공식 해결</p>
+          <p class="mm-stat-sub">푸앵카레 추측 · 2010년 인정</p>
+        </div>
+        <div class="mm-stat is-active">
+          <p class="mm-stat-num">2</p>
+          <p class="mm-stat-label">검토 중 (Active)</p>
+          <p class="mm-stat-sub">리만 가설 · 내비어–스토크스</p>
+        </div>
+        <div class="mm-stat">
+          <p class="mm-stat-num">4</p>
+          <p class="mm-stat-label">미해결 (Unsolved)</p>
+          <p class="mm-stat-sub">BSD · 호지 · P vs NP · 양–밀스</p>
+        </div>
+      </div>
+
+      <div class="mm-rule">
+        <b>꼭 구분하세요 — AI의 Lean 형식 검증 ≠ 클레이 공식 해결</b>
+        <ol>
+          <li><b>논문·Lean 증명 공개</b> — AI나 연구팀이 증명과 컴퓨터 검증 파일을 공개한 단계</li>
+          <li><b>Lean 형식 검증</b> — 작은 커널이 논리 단계를 처음부터 다시 계산해 허점이 없는지 확인</li>
+          <li><b>클레이 공식 해결</b> — 정식 저널 게재 + 게재 후 최소 2년 + 수학계의 일반적 수용을 거쳐 자문위원회가 상금 수여를 권고해야 인정</li>
+        </ol>
+      </div>
+
+      <p class="mm-nav-label">7개 문제 바로가기</p>
+      <nav class="ms-toc mm-nav" aria-label="7개 문제 바로가기">
+        <a href="#p-poincare">✅ 푸앵카레 추측</a>
+        <a href="#p-riemann">🔎 리만 가설</a>
+        <a href="#p-navier-stokes">🔎 내비어–스토크스</a>
+        <a href="#p-bsd">⬜ BSD 추측</a>
+        <a href="#p-hodge">⬜ 호지 추측</a>
+        <a href="#p-pnp">⬜ P vs NP</a>
+        <a href="#p-yang-mills">⬜ 양–밀스 질량 간극</a>
+      </nav>
+    </section>
+
+    <!-- ================= 7개 문제 목록 ================= -->
+    <header class="ms-timeline-head" id="problems">
+      <p class="eyebrow">STATUS BOARD · CLAY CLASSIFICATION 2026.12.21</p>
+      <h2 class="ms-timeline-title">밀레니엄 난제 7개 — AI 증명과 공식 상태</h2>
+      <p class="ms-timeline-sub">상단 칩으로 상태를 골라 볼 수 있어요. 카드의 <b>한눈에</b>는 쉬운 한 줄 요약, <b>자세히 보기</b>를 누르면 확인된 날짜·수치와 원 출처가 열려요.</p>
+    </header>
+
+    <div class="filterbar ms-filterbar" id="mmFilterbar">
+      <div class="ms-filter-row">
+        <span class="ms-filter-label" id="mmStatusLabel">상태</span>
+        <div class="chips" role="group" aria-labelledby="mmStatusLabel">
+          <button class="chip is-on" type="button" data-status-filter="all" aria-pressed="true">전체 <span class="cnt">7</span></button>
+          <button class="chip" type="button" data-status-filter="solved" aria-pressed="false">✅ 공식 해결 <span class="cnt">1</span></button>
+          <button class="chip" type="button" data-status-filter="active" aria-pressed="false">🔎 검토 중(Active) <span class="cnt">2</span></button>
+          <button class="chip" type="button" data-status-filter="unsolved" aria-pressed="false">⬜ 미해결 <span class="cnt">4</span></button>
+        </div>
+      </div>
+    </div>
+
+    <p class="quotes-status" id="mmStatus" role="status" aria-live="polite">전체 7개 문제 · 클레이 수학연구소 분류 기준 (2026.12.21)</p>
+
+    <div class="mm-grid" id="mmGrid">
+
+      <!-- 1. 푸앵카레 추측 -->
+      <article class="card mm-card is-solved" id="p-poincare" data-status="solved">
+        <div class="mm-head">
+          <p class="mm-date"><time datetime="2026-12-21">Clay 분류 · 2026.12.21</time></p>
+          <span class="aibadge mm-tag mm-tag-solved">✅ 공식 해결 (Solved)</span>
+        </div>
+        <h3 class="mm-title">1. 푸앵카레 추측 — 클레이가 인정한 유일한 공식 해결</h3>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>러시아 수학자 페렐만이 2002~2003년에 증명을 내놓았고, 클레이 수학연구소가 2010년 공식 해결로 인정했어요.</p>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="mm-why">푸앵카레 추측은 “구멍 없는 3차원 공간(위상적으로 단순 연결된 닫힌 3차원 다양체)은 3차원 구면과 같다”는 주장으로, 앙리 푸앵카레가 1904년 제기했습니다. 그리고리 페렐만은 2002년 11월부터 2003년 3월까지 arXiv에 3편의 논문을 올려 리치 흐름(Ricci flow)을 이용한 증명을 공개했습니다. 수학계의 검증을 거쳐 2006년 필즈상을 받았고(페렐만은 수상 거부), 클레이 수학연구소는 <b>2010년 3월 공식적으로 해결된 밀레니엄 문제</b>로 선언했습니다. 페렐만은 100만 달러 상금도 받지 않았습니다.</p>
+            <div class="mm-meaning"><span class="why-label">이 문제의 의미</span>AI 이전에 사람이 해결한 유일한 밀레니엄 난제예요. ‘공식 해결’은 증명 공개가 아니라 클레이가 정한 절차를 끝까지 통과했다는 뜻이라는 점을 보여줍니다.</div>
+            <ul class="mm-steps">
+              <li><span class="mm-step-date">1904</span><span>앙리 푸앵카레가 추측 제기</span></li>
+              <li><span class="mm-step-date">2002~2003</span><span>그리고리 페렐만이 arXiv에 증명 3편 공개</span></li>
+              <li><span class="mm-step-date">2006</span><span>수학계 검증 완료 · 페렐만 필즈상 수상(거부)</span></li>
+              <li><span class="mm-step-date">2010.03</span><span>클레이 수학연구소, 공식 해결 인정 · 상금 수여 발표(페렐만 거부)</span></li>
+            </ul>
+            <div class="mm-foot">
+              <a class="mm-src" href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">출처 · Clay Mathematics Institute (2026.12.21 확인) ↗</a>
+              <a class="mm-src" href="milestones.html#m-gate-millennium">AI 이정표 · 밀레니엄 난제 항목 →</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 2. 리만 가설 -->
+      <article class="card mm-card is-active" id="p-riemann" data-status="active">
+        <div class="mm-head">
+          <p class="mm-date"><time datetime="2026-12-21">Clay 분류 · 2026.12.21</time></p>
+          <span class="aibadge mm-tag mm-tag-active">🔎 검토 중 (Active)</span>
+        </div>
+        <h3 class="mm-title">2. 리만 가설 — AI 증명이 Lean 검증을 통과했지만 클레이는 ‘검토 중’</h3>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>2026년 11월 Anthropic의 레번트 알포게가 Claude와 함께 리만 가설 증명을 발표해 Lean 형식 검증까지 통과했어요. 클레이의 공식 해결은 아직 아니에요.</p>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="mm-why">리만 가설은 “리만 제타 함수의 자명하지 않은 모든 영점의 실수부는 1/2”이라는 1859년 베른하르트 리만의 추측입니다. 2026년 11월 20일 Anthropic의 수학자 레번트 알포게가 Claude와 함께 리만 가설의 증명을 발표했고, 다음 날인 <b>11월 21일 Lean FRO·Mathlib Initiative가 Lean 형식 검증을 통과</b>시켰습니다. 그러나 클레이 수학연구소는 12월 4일 성명에서 이 결과를 “엄청난 역사적 의미”라고 평가하면서도 문제 상태는 여전히 <b>Active(검토 중)</b>로 두었습니다.</p>
+            <div class="mm-meaning"><span class="why-label">이 문제의 의미</span>Lean 검증은 증명의 논리가 기계적으로 맞는지 확인한 것이고, 클레이는 정식 저널 게재, 수학계의 일반적 수용, 2년 이상의 검증 기간을 요구합니다. 그래서 현황판에서는 ‘검토 중’으로 분류해요.</div>
+            <ul class="mm-steps">
+              <li><span class="mm-step-date">11.20</span><span>레번트 알포게 · Claude, 리만 가설 증명 발표</span></li>
+              <li><span class="mm-step-date">11.21</span><span>Lean FRO·Mathlib Initiative, Lean 형식 검증 통과</span></li>
+              <li><span class="mm-step-date">12.04</span><span>클레이 수학연구소 “엄청난 역사적 의미” 성명 · 상태는 Active 유지</span></li>
+            </ul>
+            <div class="mm-foot">
+              <a class="mm-src" href="https://www.claymath.org/news/millennium-prize-problems-update/" target="_blank" rel="noopener">출처 · Clay 성명 (2026.12.04) ↗</a>
+              <a class="mm-src" href="https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/" target="_blank" rel="noopener">출처 · The Decoder (2026.12.06) ↗</a>
+              <a class="mm-src" href="reports/bsd-riemann-millennium-2026.html">📄 밀레니엄 난제 해설 리포트 →</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 3. 내비어–스토크스 방정식 -->
+      <article class="card mm-card is-active" id="p-navier-stokes" data-status="active">
+        <div class="mm-head">
+          <p class="mm-date"><time datetime="2026-12-21">Clay 분류 · 2026.12.21</time></p>
+          <span class="aibadge mm-tag mm-tag-active">🔎 검토 중 (Active)</span>
+        </div>
+        <h3 class="mm-title">3. 내비어–스토크스 방정식 — AI 증명 주장 이후 클레이가 검토 중</h3>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>2026년 9월 AI가 유체 방정식의 해가 유한 시간에 무너진다는 증명을 내놓았고, 클레이가 ‘해결된 것으로 보인다’며 검토에 들어갔어요. 다만 외부 힘이 있는 변형 문제라는 비판도 있어요.</p>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="mm-why">내비어–스토크스 방정식은 물·공기 같은 점성 유체의 운동을 기술하는 방정식으로, 3차원 공간에서 매끄러운 해가 시간이 지나도 계속 존재하는지(아니면 유한 시간에 무너지는지)가 밀레니엄 문제입니다. 2026년 9월 8일 OpenAI는 내부 모델이 만든 166쪽 논문 『Finite Time Blowup for Navier–Stokes』와 Lean 형식 증명을 공개하고, 클레이 문제문의 <b>(C)·(D) 진술 — 외부에서 주는 매끄러운 힘이 있는 경우</b> — 에서 유한 시간 폭발이 일어남을 보였다고 밝혔습니다. 같은 시기 레번트 알포게와 트리스탄 벅마스터(NYU)도 Claude를 활용해 외부 힘이 없는 경우의 폭발을 주장했습니다. 클레이 수학연구소는 <b>9월 11일 성명</b>에서 문제가 “해결된 것으로 보인다(has apparently been settled)”며 수학계의 검증을 환영하고, 평가 규칙에 따라 신중하게 검토하겠다고 밝혔습니다. 12월 21일 현재 클레이 분류는 <b>Active(검토 중)</b>입니다.</p>
+            <p class="mm-why">다만 10월 알렉산더 바스투니스·파비안 치르첼리·안데르스 한센은 OpenAI의 Lean 코드가 논문의 핵심 단계(보조정리 8.6 등)를 그대로 옮기지 않았다고 비판했습니다. 사이언티픽 아메리칸(9월 21일)도 이번 결과가 외부 힘을 허용한 변형 문제에 해당하고 수학자들이 중요하게 여기는 ‘힘 없는’ 본래 문제는 여전히 미해결이라고 전했습니다. 11월 29일 기준 정식 저널 게재나 전체 증명의 독립 검증은 확인되지 않았습니다. Lean 정리의 문장은 DeepMind의 Formal Conjectures 프로젝트가 2026년 5월 정리해 둔 클레이 공식 진술 (C)·(D)를 그대로 사용했습니다.</p>
+            <div class="mm-meaning"><span class="why-label">이 문제의 의미</span>증명 공개 → Lean 형식 검증 → 정식 논문 게재·2년 검증 → 클레이 판정 가운데 지금은 ‘검토 중’ 단계예요. DeepMind가 2025년 9월 신경망으로 유체 특이점 후보를 찾아낸 연구도 있었지만, 그 역시 증명은 아니었습니다.</div>
+            <ul class="mm-steps">
+              <li><span class="mm-step-date">09.08</span><span>OpenAI, 166쪽 논문과 Lean 형식 증명 공개 · 알포게·벅마스터도 주장 발표</span></li>
+              <li><span class="mm-step-date">09.11</span><span>클레이 수학연구소 “해결된 것으로 보인다” 성명 · Active(검토 중) 분류</span></li>
+              <li><span class="mm-step-date">09.21</span><span>사이언티픽 아메리칸 “외부 힘이 있는 변형 문제, 본래 문제는 미해결”</span></li>
+              <li><span class="mm-step-date">10월</span><span>Lean 형식화가 논문과 일치하지 않는다는 독립 비판 제기</span></li>
+            </ul>
+            <div class="mm-foot">
+              <a class="mm-src" href="https://www.claymath.org/news/navier-stokes-announcement/" target="_blank" rel="noopener">출처 · Clay 성명 (2026.09.11) ↗</a>
+              <a class="mm-src" href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">출처 · OpenAI (2026.09.08) ↗</a>
+              <a class="mm-src" href="https://www.scientificamerican.com/article/did-openai-solve-the-wrong-navier-stokes-problem/" target="_blank" rel="noopener">출처 · Scientific American (2026.09.21) ↗</a>
+              <a class="mm-src" href="https://kingy.ai/blog/navier-stokes-ai-proof-claims-dispute/" target="_blank" rel="noopener">출처 · Kingy 추적 (2026.11.29) ↗</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 4. BSD 추측 -->
+      <article class="card mm-card is-unsolved" id="p-bsd" data-status="unsolved">
+        <div class="mm-head">
+          <p class="mm-date"><time datetime="2026-12-21">Clay 분류 · 2026.12.21</time></p>
+          <span class="aibadge mm-tag mm-tag-unsolved">⬜ 미해결 (Unsolved)</span>
+        </div>
+        <h3 class="mm-title">4. BSD 추측 — OpenAI가 약한 BSD의 Lean 증명을 공개, 공식 상태는 ‘미해결’</h3>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>2026년 12월 19일 OpenAI 내부 모델이 약한 BSD(계수 등식)의 Lean 증명을 공개했고 MIT 수학자가 48개 검사를 모두 통과시켰어요. 다만 선행 계수는 다루지 않았고, 클레이 분류는 아직 미해결이에요.</p>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="mm-why">BSD(버치–스위너턴다이어) 추측은 타원곡선의 유리점 무리의 계수(rank)와 L함수의 s=1에서의 소실 차수가 같다는 <b>‘약한 BSD’</b>와, 그 L함수의 선행 계수까지 정확히 예측하는 <b>‘전체 BSD’</b>로 나뉩니다. 2026년 12월 19일(미국 시간) OpenAI는 공개 저장소 openai/math에 약 900쪽 주 논문과 동반 논문·Lean 형식 증명을 올리고, 유리수체 위 모든 타원곡선에서 약한 BSD를 증명했다고 밝혔습니다. MIT 수학자 앤드루 서덜랜드는 12월 20일 커밋 25d68c071b48의 Lean 증명을 별도로 격리된 기계에서 검사해 <b>6개 도전과제·48개 검사가 모두 통과</b>했다고 공개했습니다. 사이언티픽 아메리칸은 “AI가 밀레니엄 문제의 100만 달러 버전을 풀었다”고 보도했습니다.</p>
+            <div class="mm-meaning"><span class="why-label">이 문제의 의미</span>다만 전체 BSD 추측은 L함수의 선행 계수까지 예측하는데, 이번 결과는 유리수체 위에서 선행 계수를 일반적으로 결정하지 못한다고 OpenAI도 밝혔습니다. 클레이 수학연구소는 아직 BSD 추측을 ‘미해결(Unsolved)’로 분류하며, 정식 출판과 2년 이상의 학계 검증이 남아 있습니다.</div>
+            <ul class="mm-steps">
+              <li><span class="mm-step-date">12.19</span><span>OpenAI, openai/math에 약 900쪽 논문 · Lean 형식 증명 공개</span></li>
+              <li><span class="mm-step-date">12.20</span><span>MIT 앤드루 서덜랜드 독립 검사 · 6개 도전과제 48/48 통과</span></li>
+              <li><span class="mm-step-date">12.21</span><span>클레이 분류는 Unsolved(미해결) 유지 · 선행 계수는 미결정</span></li>
+            </ul>
+            <div class="mm-foot">
+              <a class="mm-src" href="https://math.mit.edu/~drew/openai-bsd/" target="_blank" rel="noopener">출처 · 앤드루 서덜랜드 검증 (2026.12.20) ↗</a>
+              <a class="mm-src" href="https://github.com/openai/math" target="_blank" rel="noopener">출처 · openai/math (2026.12.19) ↗</a>
+              <a class="mm-src" href="https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/" target="_blank" rel="noopener">출처 · Scientific American (2026.12.20) ↗</a>
+              <a class="mm-src" href="reports/bsd-riemann-millennium-2026.html">📄 쉬운 해설 리포트 →</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 5. 호지 추측 -->
+      <article class="card mm-card is-unsolved" id="p-hodge" data-status="unsolved">
+        <div class="mm-head">
+          <p class="mm-date"><time datetime="2026-12-21">Clay 분류 · 2026.12.21</time></p>
+          <span class="aibadge mm-tag mm-tag-unsolved">⬜ 미해결 (Unsolved)</span>
+        </div>
+        <h3 class="mm-title">5. 호지 추측 — 복소기하학의 구조를 묻는 추측, 공식 미해결</h3>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>복소기하학에서 위상적 구조가 대수적 구조로 설명되는지 묻는 추측이에요. 클레이 분류는 미해결이고, AI는 일부 특수한 경우의 증명만 주장했어요.</p>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="mm-why">호지 추측은 1950년 윌리엄 호지가 제안한 복소대수기하학의 추측으로, 매끄러운 복소 사영다양체의 ‘호지 클래스’가 대수 사이클(부분다양체)의 합으로 표현되는지 묻습니다. 2026년 10월 OpenAI가 복소 곱셈(CM)을 갖는 아벨 다양체라는 <b>특수한 경우</b>의 AI 생성 증명을 공개하고 10월 26일 Lean 형식화를 덧붙였지만, 일반 추측에 대한 증명이나 반증은 없었고 해당 특수 결과도 동료 검토를 거치지 않았습니다. 같은 달 관련 원고 3편은 부호 오류로 철회되기도 했습니다.</p>
+            <div class="mm-meaning"><span class="why-label">이 문제의 의미</span>특수한 경우의 논문·Lean 파일이 있어도 전체 추측이 해결된 것은 아닙니다. 클레이 수학연구소는 여전히 Unsolved(미해결)로 분류합니다.</div>
+            <div class="mm-foot">
+              <a class="mm-src" href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">출처 · Clay Mathematics Institute (2026.12.21 확인) ↗</a>
+              <a class="mm-src" href="https://math.observer/corrections/" target="_blank" rel="noopener">출처 · math.observer 정정 기록 ↗</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 6. P vs NP -->
+      <article class="card mm-card is-unsolved" id="p-pnp" data-status="unsolved">
+        <div class="mm-head">
+          <p class="mm-date"><time datetime="2026-12-21">Clay 분류 · 2026.12.21</time></p>
+          <span class="aibadge mm-tag mm-tag-unsolved">⬜ 미해결 (Unsolved)</span>
+        </div>
+        <h3 class="mm-title">6. P vs NP — 컴퓨터 과학 최대 난제, 공식 미해결</h3>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>빠르게 답을 ‘확인’할 수 있는 문제는 빠르게 ‘풀’ 수도 있는지 묻는 컴퓨터 과학의 난제예요. 클레이 분류는 미해결이고, AI가 P vs NP 자체를 풀었다는 주장은 없어요.</p>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="mm-why">P vs NP는 1971년 스티븐 쿡과 1973년 레오니드 레빈이 정리한 복잡도 이론의 문제입니다. “어떤 답이 맞는지 빠르게 확인할 수 있는 문제(P가 아닌 NP)는 모두 빠르게 풀 수 있는가?”라는 질문으로, 2000년 클레이 밀레니엄 문제로 지정됐습니다. 2026년 12월 21일 현재 클레이 분류는 <b>Unsolved(미해결)</b>입니다. 2026년 AI가 ‘지수 시간 가설(ETH)이 거짓’이라거나 ‘VP ≠ VNP(대수적 아날로그)’를 증명했다는 주장을 내놓았지만, 둘 다 P vs NP를 직접 해결하는 결과가 아니고 동료 검토도 마치지 않았습니다.</p>
+            <div class="mm-meaning"><span class="why-label">이 문제의 의미</span>관련 난제의 진전이 있어도 P vs NP 자체를 해결한 공인된 증명은 아직 없습니다. 만약 P=NP라면 암호·최적화 같은 분야가 크게 바뀌기 때문에 오랫동안 컴퓨터 과학의 최대 난제로 꼽혀요.</div>
+            <div class="mm-foot">
+              <a class="mm-src" href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">출처 · Clay Mathematics Institute (2026.12.21 확인) ↗</a>
+              <a class="mm-src" href="https://cairn-commons.com/guides/millennium-prize-problems-status-2026" target="_blank" rel="noopener">출처 · Millennium Prize Problems 상태 정리 (2026.12.18) ↗</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 7. 양–밀스 질량 간극 -->
+      <article class="card mm-card is-unsolved" id="p-yang-mills" data-status="unsolved">
+        <div class="mm-head">
+          <p class="mm-date"><time datetime="2026-12-21">Clay 분류 · 2026.12.21</time></p>
+          <span class="aibadge mm-tag mm-tag-unsolved">⬜ 미해결 (Unsolved)</span>
+        </div>
+        <h3 class="mm-title">7. 양–밀스 질량 간극 — ‘존재’ 절반의 AI 주장, 질량 간극은 미해결</h3>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>4차원 양자 양–밀스 이론이 수학적으로 존재하고, 가장 가벼운 입자에 질량 간극이 있음을 증명하는 문제예요. 2026년 10월 ‘존재’ 절반의 AI 증명 주장이 나왔지만 질량 간극은 아직 열려 있어요.</p>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="mm-why">양–밀스 이론(1954)은 양성자·중성자를 이루는 쿼크 사이의 강한 상호작용을 설명하는 게이지 이론입니다. 클레이 문제는 두 부분으로 나뉩니다. (1) 4차원 양자 양–밀스 이론을 수학적으로 엄밀하게 구성하고, (2) 가장 가벼운 여기 상태가 0보다 큰 질량(질량 간극)을 가짐을 증명하는 것입니다. 2026년 10월 26일 OpenAI가 AI가 만든 <b>‘존재’ 절반의 증명</b>과 Lean 형식화를 공개했고, 데이비드 그로스가 이끄는 자문단은 11월 10일 Lean 형식 증명이 표준적 진술에서 순수 양–밀스 이론의 존재를 보인다고 확인했습니다. 다만 이는 전체 논문에 대한 검증이나 보증이 아니며, <b>질량 간극은 누구도 증명하지 못했습니다.</b> 클레이 분류는 여전히 Unsolved(미해결)입니다.</p>
+            <div class="mm-meaning"><span class="why-label">이 문제의 의미</span>‘존재’ 절반에 대한 AI 주장이 나와도 질량 간극까지 해결되어 클레이가 인정하기 전까지는 미해결 문제예요. 두 절반을 모두 해결해야 밀레니엄 난제 하나가 끝납니다.</div>
+            <div class="mm-foot">
+              <a class="mm-src" href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">출처 · Clay Mathematics Institute (2026.12.21 확인) ↗</a>
+              <a class="mm-src" href="https://www.science.org/content/article/ai-rivals-tackle-one-physics-deepest-mathematical-challenges" target="_blank" rel="noopener">출처 · Science (2026.11.11) ↗</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+    </div>
+
+    <div class="mm-empty" id="mmEmpty" hidden>
+      <p>조건에 맞는 문제가 없어요. 다른 상태를 골라 보세요.</p>
+      <button class="chip" type="button" id="mmReset">전체 보기</button>
+    </div>
+
+    <!-- ================= FAQ ================= -->
+    <section class="card mm-faq" id="faq" aria-labelledby="faqTitle">
+      <p class="sec-eyebrow">FAQ</p>
+      <h2 class="sec-title" id="faqTitle">자주 묻는 질문</h2>
+      <div class="report-faq">
+        <details>
+          <summary>밀레니엄 난제 7개 중 클레이가 공식 해결로 인정한 것은 몇 개인가요?</summary>
+          <p class="faq-a">2026년 12월 21일 기준 1개, 푸앵카레 추측뿐입니다. 2002~2003년 그리고리 페렐만의 증명이 검증을 거쳐 2010년 클레이 수학연구소가 공식 해결로 인정했습니다. 나머지는 검토 중(Active) 2개, 미해결(Unsolved) 4개입니다.</p>
+        </details>
+        <details>
+          <summary>AI가 리만 가설을 증명해 클레이 상금을 받았나요?</summary>
+          <p class="faq-a">아직 아닙니다. 2026년 11월 20일 Anthropic의 레번트 알포게가 Claude와 함께 리만 가설 증명을 발표했고, 11월 21일 Lean FRO·Mathlib Initiative가 Lean 형식 검증을 통과시켰습니다. 하지만 클레이 수학연구소는 12월 4일 성명에서 이를 ‘엄청난 역사적 의미’로 평가하면서도 문제 상태를 Active(검토 중)로 유지했습니다.</p>
+        </details>
+        <details>
+          <summary>AI가 BSD 추측을 증명했나요?</summary>
+          <p class="faq-a">부분 결과가 Lean으로 검증된 상태입니다. 2026년 12월 19일 OpenAI 내부 모델이 약한 BSD(계수 등식)의 Lean 증명을 공개했고, MIT의 앤드루 서덜랜드가 12월 20일 6개 도전과제·48개 검사를 모두 통과했다고 밝혔습니다. 그러나 전체 BSD 추측이 예측하는 선행 계수는 유리수체 위에서 일반적으로 결정되지 않았고, 클레이 분류는 아직 Unsolved(미해결)입니다.</p>
+        </details>
+        <details>
+          <summary>내비어–스토크스 방정식 문제는 해결됐나요?</summary>
+          <p class="faq-a">아직 공식 해결은 아닙니다. 2026년 9월 8일 OpenAI가 내부 모델의 논문과 Lean 형식 증명을 공개했고, 클레이 수학연구소는 9월 11일 성명에서 문제가 ‘해결된 것으로 보인다’며 검토에 들어가 Active(검토 중)로 분류했습니다. 다만 외부에서 주는 힘이 있는 변형 진술 (C)·(D)에 관한 결과이고, Lean 형식화가 논문과 일치하지 않는다는 비판과 전체 증명의 독립 검증 부족이 지적되어 정식 저널 게재와 클레이 판정은 남아 있습니다.</p>
+        </details>
+        <details>
+          <summary>Lean 형식 검증과 클레이 수학연구소의 공식 해결은 어떻게 다른가요?</summary>
+          <p class="faq-a">Lean 형식 검증은 증명의 논리 단계를 컴퓨터 커널이 처음부터 다시 계산해 논리적 허점이 없는지 확인하는 것입니다. 클레이 수학연구소의 공식 해결은 그와 별개로, 정식 저널 게재, 게재 후 최소 2년의 대기, 수학계의 일반적 수용을 거쳐 자문위원회가 상금 수여를 권고하는 절차입니다. Lean 파일이 통과됐다는 사실만으로는 클레이의 공식 해결이 되지 않습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= 관련 읽을거리 ================= -->
+    <section class="card mm-faq mm-related" aria-labelledby="mmRelatedTitle">
+      <p class="sec-eyebrow">RELATED</p>
+      <h2 class="sec-title" id="mmRelatedTitle">관련 읽을거리</h2>
+      <div class="related-grid">
+        <a class="related-link" href="milestones.html">
+          <span class="rl-eyebrow">AI 이정표</span>
+          <span class="rl-title">오늘의 AGI 도달 지수(65.0)와 검증된 사건 타임라인 전체 보기 →</span>
+        </a>
+        <a class="related-link" href="reports/bsd-riemann-millennium-2026.html">
+          <span class="rl-eyebrow">📄 밀레니엄 난제 해설 리포트</span>
+          <span class="rl-title">AI가 내놓은 밀레니엄 난제 증명 — BSD 추측·리만 가설은 어디까지 왔나 →</span>
+        </a>
+        <a class="related-link" href="issues/2026-12-21.html">
+          <span class="rl-eyebrow">2026.12.21 이슈</span>
+          <span class="rl-title">OpenAI BSD 증명 공개 · DeepMind 안전 책임자 사임 상세 기사 →</span>
+        </a>
+        <a class="related-link" href="index.html#daily-poll">
+          <span class="rl-eyebrow">오늘의 AI 여론</span>
+          <span class="rl-title">오늘의 투표 ‘AI 개발 속도 지금 늦춰야 하나?’에 답하기 →</span>
+        </a>
+      </div>
+      <p class="note-line" style="margin:14px 0 0; font-size:12.5px; line-height:1.6; color:var(--quiet);">이 현황판의 클레이 분류는 2026년 12월 21일 클레이 수학연구소 홈페이지 기준이며, 각 문제의 날짜·수치는 카드 안에 링크한 공개 출처에서 확인한 내용만 실었습니다. AI Pulse가 새로 추정한 수치는 없습니다.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="index.html">오늘의 여론</a>
+      <a href="global.html">국가별 인식</a>
+      <a href="milestones.html">AI 이정표</a>
+      <a href="models.html">AI 모델 비교</a>
+      <a href="quotes.html">리더들의 한마디</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.21 · 수정·정정 요청은 <a href="about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<!-- Floating quick-scroll buttons (top / bottom) for mobile reading -->
+<div class="quick-scroll" id="quickScroll" aria-label="빠른 이동">
+  <button class="quick-scroll-btn" type="button" id="quickScrollTop" aria-label="맨 위로 이동" title="맨 위로">↑</button>
+  <button class="quick-scroll-btn" type="button" id="quickScrollBottom" aria-label="맨 아래로 이동" title="맨 아래">↓</button>
+</div>
+
+<script>
+/* 밀레니엄 난제 현황판 — 상태 필터 */
+(function () {
+  'use strict';
+  var grid = document.getElementById('mmGrid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.mm-card'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.chip[data-status-filter]'));
+  var statusEl = document.getElementById('mmStatus');
+  var emptyEl = document.getElementById('mmEmpty');
+  var resetEl = document.getElementById('mmReset');
+  var BASE = '클레이 수학연구소 분류 기준 (2026.12.21)';
+
+  function apply(status) {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var on = status === 'all' || c.dataset.status === status;
+      c.hidden = !on;
+      if (on) shown += 1;
+    });
+    buttons.forEach(function (b) {
+      var on = b.dataset.statusFilter === status;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    if (statusEl) statusEl.textContent = (status === 'all' ? '전체 ' : '') + shown + '개 문제 · ' + BASE;
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var status = b.dataset.statusFilter;
+      apply(status);
+      if (typeof gtag === 'function') {
+        try { gtag('event', 'mm_filter', { status: status, page_path: location.pathname }); } catch (e) {}
+      }
+    });
+  });
+  if (resetEl) resetEl.addEventListener('click', function () { apply('all'); });
+  apply('all');
+})();
+</script>
+
+<script>
+/* Floating top / bottom scroll buttons: appear once the page is scrolled and scroll smoothly. */
+(function () {
+  'use strict';
+  var box = document.getElementById('quickScroll');
+  if (!box) return;
+  var topBtn = document.getElementById('quickScrollTop');
+  var bottomBtn = document.getElementById('quickScrollBottom');
+  var THRESHOLD = 200;
+
+  function currentY() {
+    return window.pageYOffset || document.documentElement.scrollTop || 0;
+  }
+  function maxScroll() {
+    var doc = document.documentElement;
+    var body = document.body;
+    var h = Math.max(doc ? doc.scrollHeight : 0, body ? body.scrollHeight : 0);
+    return Math.max(0, h - window.innerHeight);
+  }
+  function smoothTo(y) {
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, y); }
+  }
+  function update() {
+    var y = currentY();
+    var max = maxScroll();
+    var show = y > THRESHOLD && max > THRESHOLD + 100;
+    box.classList.toggle('is-on', show);
+  }
+  if (topBtn) topBtn.addEventListener('click', function () { smoothTo(0); });
+  if (bottomBtn) bottomBtn.addEventListener('click', function () { smoothTo(maxScroll()); });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
