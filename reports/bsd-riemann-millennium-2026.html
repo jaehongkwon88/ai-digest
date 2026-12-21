@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JDTTR4Z5E4');
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>AI가 내놓은 밀레니엄 난제 증명 — BSD 추측·리만 가설 어디까지 왔나 | AI Pulse</title>
+<meta name="description" content="OpenAI 내부 모델이 2026년 12월 19일 밀레니엄 난제 중 하나인 BSD 추측의 핵심 등식(rank 등식)의 Lean 증명을 공개했고, MIT 수학자 앤드루 서덜랜드가 12월 20일 48개 검사를 모두 통과했다고 확인했습니다. BSD 추측을 쉬운 말로 풀어보고, 리만 가설과 함께 클레이 수학연구소 7문제가 지금 어디까지 왔는지 정리했습니다.">
+<link rel="canonical" href="https://aipulse.kr/reports/bsd-riemann-millennium-2026.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/reports/bsd-riemann-millennium-2026.html">
+<meta property="og:title" content="AI가 내놓은 밀레니엄 난제 증명 — BSD 추측·리만 가설 어디까지 왔나 | AI Pulse">
+<meta property="og:description" content="OpenAI 내부 모델이 2026년 12월 19일 밀레니엄 난제 중 하나인 BSD 추측의 핵심 등식(rank 등식)의 Lean 증명을 공개했고, MIT 수학자 앤드루 서덜랜드가 12월 20일 48개 검사를 모두 통과했다고 확인했습니다. BSD 추측을 쉬운 말로 풀어보고, 클레이 수학연구소 7문제가 지금 어디까지 왔는지 정리했습니다.">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI가 내놓은 밀레니엄 난제 증명 — BSD 추측과 리만 가설, 어디까지 왔나">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI가 내놓은 밀레니엄 난제 증명 — BSD 추측·리만 가설 어디까지 왔나 | AI Pulse">
+<meta name="twitter:description" content="BSD 추측의 rank 등식 Lean 증명을 MIT 수학자가 48개 검사로 확인했습니다. BSD 추측을 쉬운 말로 풀어보고 클레이 밀레니엄 7문제의 현재 상태를 정리했습니다.">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "Article",
+      "@id": "https://aipulse.kr/reports/bsd-riemann-millennium-2026.html#article",
+      "url": "https://aipulse.kr/reports/bsd-riemann-millennium-2026.html",
+      "mainEntityOfPage": "https://aipulse.kr/reports/bsd-riemann-millennium-2026.html",
+      "headline": "AI가 내놓은 밀레니엄 난제 증명 — BSD 추측·리만 가설 어디까지 왔나",
+      "alternativeHeadline": "약 900쪽 논문, Lean 48개 검사 통과 — 클레이 수학연구소 7문제 현재 상태",
+      "description": "OpenAI 내부 모델이 2026년 12월 19일 밀레니엄 난제 중 하나인 BSD 추측의 핵심 등식(rank 등식)의 Lean 증명을 공개했고, MIT 수학자 앤드루 서덜랜드가 12월 20일 48개 검사를 모두 통과했다고 확인했습니다. BSD 추측을 쉬운 말로 풀어보고, 리만 가설과 함께 클레이 수학연구소 7문제가 지금 어디까지 왔는지 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "image": [
+        "https://aipulse.kr/assets/og-default.png"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "AI Pulse",
+        "url": "https://aipulse.kr/"
+      },
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "버치–스위너턴다이어 추측 (BSD 추측)"
+        },
+        {
+          "@type": "Thing",
+          "name": "리만 가설"
+        },
+        {
+          "@type": "Thing",
+          "name": "밀레니엄 상금 문제"
+        },
+        {
+          "@type": "Thing",
+          "name": "Lean 형식 증명"
+        }
+      ],
+      "citation": [
+        "Scientific American, \"OpenAI solves million-dollar math problem, the Birch and Swinnerton-Dyer conjecture\" (Joseph Howlett, 2026-12-20)",
+        "Andrew Sutherland (MIT), \"Lean exports of OpenAI's proofs of weak BSD and related results\" (2026-12-20)",
+        "OpenAI, openai/math GitHub 저장소 및 scope document 386 (2026-12-19)",
+        "Clay Mathematics Institute, The Millennium Prize Problems (2026-12-21 확인)",
+        "Clay Mathematics Institute, Millennium Prize Problems Update (2026-12-04)"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/reports/bsd-riemann-millennium-2026.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 AI 여론 | AI Pulse",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 이정표",
+          "item": "https://aipulse.kr/milestones.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI가 내놓은 밀레니엄 난제 증명 — BSD 추측·리만 가설 어디까지 왔나",
+          "item": "https://aipulse.kr/reports/bsd-riemann-millennium-2026.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/reports/bsd-riemann-millennium-2026.html#faq",
+      "name": "AI가 내놓은 밀레니엄 난제 증명 — FAQ",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BSD 추측(버치–스위너턴다이어 추측)이란 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "타원곡선(예: y² = x³ − x)의 유리수 해들이 이루는 구조에 관한 추측입니다. 1960년대 수학자 브라이언 버치와 피터 스위너턴다이어가 케임브리지대 컴퓨터로 타원곡선의 해를 계산하다 제안했습니다. 추측의 핵심은 유리점 무리의 계수(rank)가 타원곡선의 L함수가 s=1에서 0이 되는 차수와 같다는 것이며, 클레이 수학연구소가 2000년 지정한 7개 밀레니엄 문제 중 하나(상금 100만 달러)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "OpenAI는 정확히 무엇을 증명했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenAI는 2026년 12월 19일(미국 시간) openai/math 저장소에 약 900쪽 주 논문과 동반 논문·Lean 형식 증명을 공개하고, 모든 유리수체 위 타원곡선에서 L함수가 해석적 연속을 가지며 s=1에서의 소실 차수가 유리점 무리의 계수(rank)와 같다는 '약한 BSD(weak BSD)'를 증명했다고 밝혔습니다. 다만 전체 BSD 추측이 예측하는 선행 계수는 유리수체 위에서 일반적으로 결정하지 못한다고 OpenAI 스스로 밝혔습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MIT 수학자 앤드루 서덜랜드는 무엇을 확인했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MIT의 앤드루 서덜랜드는 2026년 12월 20일 openai/math 커밋 25d68c071b48의 Lean 증명들을 독립적으로 검사한 결과를 공개했습니다. BSD·타테–샤파레비치 유한성·함수체 BSD·타테 추측 등 5개 도전과제와 그가 BSD 증명에서 추출한 타원곡선 리만 가설까지 6개 명제에 대해 별도로 격리된 기계에서 48개 검사가 모두 통과했고, 사용된 공리는 propext·Classical.choice·Quot.sound 세 개뿐이었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "그럼 클레이 수학연구소의 100만 달러 상금을 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아직 아닙니다. 클레이 수학연구소는 2026년 12월 21일 확인 기준 홈페이지에서 BSD 추측을 여전히 'Unsolved(미해결)'로 분류하고 있습니다. 연구소는 12월 4일 리만 가설 관련 성명에서 상금 규칙의 원칙(정확성과 수학계의 폭넓은 수용)은 여전히 유효하며 정식 저널 게재와 수학계의 이해·수용에 시간이 걸린다고 밝혔습니다. 약 900쪽 산문 논문의 피어리뷰와 2년 이상의 학계 검증 절차가 남아 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI가 리만 가설도 증명했나요? 지금 상태는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 11월 20일 Anthropic의 수학자 레번트 알포게가 Claude와 함께 리만 가설의 증명을 발표했고, 다음 날 Lean FRO·Mathlib Initiative가 형식 검증을 통과시켰습니다. 그러나 클레이 수학연구소는 12월 4일 성명에서 이를 '엄청난 역사적 의미'라고 평가하면서도 문제 상태는 'Active(검토 중)'로 두었고, 12월 21일 확인 기준 홈페이지에서도 리만 가설은 Active로 분류됩니다. 공식 '해결' 선언과 상금 지급은 아직 이뤄지지 않았습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="crumbs" aria-label="위치">
+      <a href="../index.html">오늘의 AI 여론</a> / <a href="../milestones.html">AI 이정표</a> / AI 리포트
+    </nav>
+
+    <header class="page-head report-head">
+      <h1 class="page-title">AI가 내놓은 밀레니엄 난제 증명 — BSD 추측·리만 가설은 어디까지 왔나</h1>
+      <div class="share-row">
+        <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+        <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+        <span class="share-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <div class="report-body">
+      <div class="prose-stack">
+
+        <!-- ========== 1. 한눈에 보기 ========== -->
+        <section class="card-block" aria-labelledby="sec-summary">
+          <div class="prose">
+            <h2 id="sec-summary">한눈에 보기 — 12월 19~20일, 무슨 일이 있었나</h2>
+            <p>OpenAI가 2026년 12월 19일(미국 시간) 밀레니엄 난제 중 하나인 <b>BSD(버치–스위너턴다이어) 추측</b>의 핵심 등식을 증명했다며 논문과 Lean 형식 증명을 공개했어요. 다음 날 MIT 수학자가 Lean 증명을 독립적으로 검사해 모두 통과했다고 밝혔습니다. 다만 <b>클레이 수학연구소의 공식 해결 선언은 아직 아닙니다.</b></p>
+            <div class="key-cards">
+              <div class="key-card">
+                <p class="kc-num">12.19<small>~20</small></p>
+                <p class="kc-src">OpenAI · openai/math 공개 → MIT 독립 검증</p>
+                <p class="kc-label">약 900쪽 주 논문과 Lean 형식 증명을 12월 19일 밤(미국) 공개, 서덜랜드가 12월 20일 새벽(미국 동부) Lean 검증 완료</p>
+              </div>
+              <div class="key-card is-hl">
+                <p class="kc-num">48<small>/48</small></p>
+                <p class="kc-src">Andrew Sutherland (MIT) 독립 검사</p>
+                <p class="kc-label">6개 도전과제(BSD 포함)에 대한 Lean 내보내기 검사를 격리된 기계에서 모두 통과 · 표준 공리 3개만 사용</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">1<small> / 2 / 4</small></p>
+                <p class="kc-src">클레이 수학연구소 7문제 (2026.12.21)</p>
+                <p class="kc-label">해결 1개(푸앵카레) · 검토 중(Active) 2개(리만 가설, 내비어–스토크스) · 미해결(Unsolved) 4개(BSD, 호지, P vs NP, 양–밀스)</p>
+              </div>
+            </div>
+            <p class="note-line">이 페이지의 모든 날짜·수치·인용은 아래 <a href="#sec-sources">원 출처</a>(Scientific American, MIT 검증 페이지, openai/math 저장소, 클레이 수학연구소)에서 확인한 내용만 실었습니다. AI Pulse가 새로 계산하거나 추정한 수치는 없습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 2. 무슨 일이 있었나 ========== -->
+        <section class="card-block" aria-labelledby="sec-what">
+          <div class="prose">
+            <h2 id="sec-what">무슨 일이 있었나 — 1960년대 추측에서 2026년 Lean 증명까지</h2>
+            <p>BSD 추측은 1960년대 브라이언 버치와 피터 스위너턴다이어가 케임브리지대 컴퓨터로 타원곡선의 해를 계산하다가 제안한 추측입니다. 2000년 클레이 수학연구소가 문제당 100만 달러 상금을 걸고 지정한 <b>7개 밀레니엄 문제</b> 가운데 하나이기도 합니다.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">BSD 추측과 AI 증명 관련 주요 일지</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">시기</th>
+                    <th scope="col">사건</th>
+                    <th scope="col">확인된 내용</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1960년대</th>
+                    <td>BSD 추측 제안</td>
+                    <td>버치·스위너턴다이어가 케임브리지대 컴퓨터로 타원곡선의 해를 계산하다 추측을 제시</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2000.05.24</th>
+                    <td>클레이 밀레니엄 문제 지정</td>
+                    <td>7개 문제, 문제당 100만 달러 상금 (파리 콜레주 드 프랑스 발표)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026.11.20</th>
+                    <td>리만 가설 증명 발표</td>
+                    <td>Anthropic 수학자 레번트 알포게가 Claude와 함께 발표, 다음 날 Lean 형식 검증 통과</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026.12.04</th>
+                    <td>클레이 수학연구소 성명</td>
+                    <td>리만 가설 증명을 ‘엄청난 역사적 의미’로 평가, 공식 판정은 수학계의 이해·수용 절차가 남았다고 밝힘</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026.12.19</th>
+                    <td>OpenAI, BSD 논문·Lean 증명 공개</td>
+                    <td>openai/math 저장소에 약 900쪽 주 논문과 동반 논문·Lean 형식 증명 게시(미국 토요일 밤)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026.12.20</th>
+                    <td>MIT 서덜랜드 독립 검증</td>
+                    <td>Lean 내보내기 48개 검사 모두 통과 발표(UTC 04:00~06:30), Scientific American 보도</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source">출처: Scientific American 「OpenAI solves million-dollar math problem, the Birch and Swinnerton-Dyer conjecture」 (2026.12.20) · Andrew Sutherland (MIT) 「Lean exports of OpenAI’s proofs of weak BSD and related results」 (2026.12.20) · Clay Mathematics Institute (2000, 2026.12.04)</p>
+          </div>
+        </section>
+
+        <!-- ========== 3. BSD 추측 쉬운 말로 ========== -->
+        <section class="card-block" aria-labelledby="sec-bsd">
+          <div class="prose">
+            <h2 id="sec-bsd">BSD 추측, 쉬운 말로 — 타원곡선의 ‘해의 개수’가 함수의 ‘0의 차수’와 같다?</h2>
+            <p>BSD 추측은 <b>타원곡선</b>이라는 도형 위의 해에 관한 수학의 오래된 추측입니다. Scientific American이 든 예는 <b>y² = x³ − x</b>처럼 간단한 방정식으로 그려지는 곡선이에요. 이 방정식에 x와 y를 넣어 참이 되게 하는 유리수 쌍(유리수 해)들이 있습니다.</p>
+            <ol>
+              <li><b>유리수 해들은 ‘기본 해 몇 개’로 만들어지나?</b> 타원곡선 위의 유리수 해 전체는 몇 개의 독립적인 기본 해로 만들 수 있는데, 이 개수를 <b>계수(rank)</b>라고 불러요.</li>
+              <li><b>L함수는 ‘소수별 해의 개수’를 모은 함수</b>예요. 소수 p로 나눈 나머지에서 해가 몇 개인지 세어 만든 특별한 함수를 <b>L함수</b>라고 합니다.</li>
+              <li><b>BSD 추측의 핵심</b>: 이 L함수가 <b>s=1</b>이라는 지점에서 0이 되는 차수(몇 겹으로 0에 닿는지)가 바로 위의 <b>계수(rank)</b>와 같다는 것이에요.</li>
+            </ol>
+            <div class="callout"><b>전체 BSD 추측과 ‘약한 BSD’를 구분하세요.</b> 전체 BSD 추측은 L함수가 s=1 근처에서 0에 닿는 모양(선행 계수)까지 예측합니다. 이번에 Lean 검증을 통과한 것은 <b>계수(rank) 등식</b>과 L함수의 해석적 연속을 주장하는 <b>약한 BSD(weak BSD)</b>입니다. OpenAI도 유리수체 위에서 선행 계수는 일반적으로 결정하지 못한다고 명시했습니다.</div>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 증명된 문장을 기호로 보면</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <p>OpenAI 저장소가 제시한 약한 BSD의 문장은 다음과 같습니다. 서덜랜드의 검증 페이지에 따르면 이 문장은 OpenAI가 새로 만든 것이 아니라 구글 딥마인드의 ‘Formal Conjectures’ 프로젝트에 이미 정의돼 있던 명제이며, comparator 도구가 증명된 정리와 문장이 정확히 같은지 확인했습니다.</p>
+                <p><b>유리수체 ℚ 위 모든 타원곡선 E에 대해</b>, E의 L급수 L(E, s)를 복소평면 전체로 확장하는 해석적 연속 L이 존재하고, 이 L이 s=1에서 갖는 0의 차수(order of vanishing)가 E(ℚ)의 계수(rank)와 같다.</p>
+                <p>서덜랜드의 검증은 5개 도전과제(BSD, 타테–샤파레비치 유한성, 수체 위 아벨다양체의 타테–샤파레비치 유한성, 전역 함수체 위 전체 BSD 공식, 유한체 위 2차원 이하 매끄러운 사영 스킴의 인자 타테 추측)와 그가 BSD 증명에서 별도로 추출한 타원곡선 리만 가설까지 6개에 대해 이뤄졌습니다. 각 명제마다 8개 검사, 합계 48개 검사가 모두 통과(exit 0)했고 사용된 공리는 propext, Classical.choice, Quot.sound 세 개뿐입니다.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 4. 무엇이 증명됐고 무엇이 남았나 ========== -->
+        <section class="card-block" aria-labelledby="sec-status">
+          <div class="prose">
+            <h2 id="sec-status">무엇이 증명·검증됐고, 무엇이 남았나</h2>
+            <p>Lean 검증은 “증명의 논리적 단계가 맞다”는 것을 기계가 확인하는 것입니다. 수학계가 논문을 읽고 이해하고 받아들이는 일이나, 클레이 수학연구소의 공식 ‘해결’ 판정과는 다른 단계예요.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <caption class="sr-only">BSD 추측 관련 증명·검증 현황</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">상태 (2026.12.21 기준)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">유리수체 위 약한 BSD (rank 등식 + L함수 해석적 연속)</th>
+                  <td><b>Lean 검증 통과</b> — 서덜랜드 독립 검사 48/48 (2026.12.20)</td>
+                </tr>
+                <tr>
+                  <th scope="row">타테–샤파레비치 군 유한성 (유리수체 위 타원곡선 · 수체 위 아벨다양체)</th>
+                  <td><b>Lean 검증 통과</b> — 같은 저장소의 도전과제</td>
+                </tr>
+                <tr>
+                  <th scope="row">전역 함수체 위 아벨다양체의 전체 BSD 공식과 Sha 유한성</th>
+                  <td><b>Lean 검증 통과</b> — 유리수체가 아닌 함수체 위 결과</td>
+                </tr>
+                <tr>
+                  <th scope="row">유한체 위 2차원 이하 매끄러운 사영 스킴의 인자 타테 추측</th>
+                  <td><b>Lean 검증 통과</b></td>
+                </tr>
+                <tr>
+                  <th scope="row">타원곡선 L함수의 리만 가설 (완성 L함수 영점의 실수부 1)</th>
+                  <td><b>Lean 검증 통과</b> — 서덜랜드가 BSD 증명에서 추출해 별도 검사</td>
+                </tr>
+                <tr>
+                  <th scope="row">유리수체 위 전체 BSD의 선행 계수</th>
+                  <td><b>미결정</b> — OpenAI가 “일반적으로 결정하지 못한다”고 명시</td>
+                </tr>
+                <tr>
+                  <th scope="row">높은 대칭멱(symmetric powers)으로의 확장</th>
+                  <td>Lean 형식화 범위 밖 (OpenAI 풀 리퀘스트 설명)</td>
+                </tr>
+                <tr>
+                  <th scope="row">약 900쪽 산문 논문의 피어리뷰</th>
+                  <td><b>아직 없음</b> — 클레이 수학연구소의 공식 판정 전</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-line">OpenAI는 저장소 README에서 이 논문들을 “정제된 학술 논문이라기보다 원시 연구 데이터에 가깝다”고 설명하며, 공로·선행성·동시 연구에 대해서는 수학계의 판단에 맡긴다고 밝혔습니다. 결과는 이름이 공개되지 않은 OpenAI 내부 모델이 만들었고, 평균적으로 결과당 ChatGPT Pro 추론 컴퓨트 3시간가량을 썼으며 약 4,000개 문제를 평가했다고 합니다.</p>
+          <p class="source">출처: openai/math README·scope document 386 · Andrew Sutherland (MIT) 검증 페이지 (2026.12.20) · Scientific American (2026.12.20)</p>
+        </section>
+
+        <!-- ========== 5. 클레이 7문제 현황 ========== -->
+        <section class="card-block" aria-labelledby="sec-clay">
+          <div class="prose">
+            <h2 id="sec-clay">클레이 수학연구소 7문제, 지금 어디까지 왔나</h2>
+            <p>2026년 12월 21일 클레이 수학연구소 홈페이지가 분류한 상태입니다. AI가 증명을 내놓은 문제와 연구소가 ‘해결’로 인정한 문제는 다릅니다.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <caption class="sr-only">클레이 수학연구소 밀레니엄 문제 7개 상태</caption>
+              <thead>
+                <tr>
+                  <th scope="col">클레이 분류</th>
+                  <th scope="col">문제</th>
+                  <th scope="col">메모</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">해결 (Solved)</th>
+                  <td><b>푸앵카레 추측</b></td>
+                  <td>2003년 해결 (클레이 홈페이지 기준)</td>
+                </tr>
+                <tr>
+                  <th scope="row">검토 중 (Active)</th>
+                  <td><b>리만 가설</b></td>
+                  <td>2026.11.20 AI·수학자 공동 증명 발표, 다음 날 Lean 형식 검증 통과 · 클레이 12.04 성명 “엄청난 역사적 의미”, 공식 판정은 보류</td>
+                </tr>
+                <tr>
+                  <th scope="row">검토 중 (Active)</th>
+                  <td><b>내비어–스토크스 방정식</b></td>
+                  <td>클레이가 2026.09.10 성명으로 관련 주장을 인지·검토 중이라고 밝힘</td>
+                </tr>
+                <tr>
+                  <th scope="row">미해결 (Unsolved)</th>
+                  <td><b>BSD 추측</b></td>
+                  <td>2026.12.19~20 약한 BSD의 Lean 증명 공개·독립 검증 통과, 클레이 분류는 아직 미해결</td>
+                </tr>
+                <tr>
+                  <th scope="row">미해결 (Unsolved)</th>
+                  <td><b>호지 추측</b></td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <th scope="row">미해결 (Unsolved)</th>
+                  <td><b>P vs NP</b></td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <th scope="row">미해결 (Unsolved)</th>
+                  <td><b>양–밀스 이론 (질량 간극)</b></td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-line">Scientific American은 12월 20일 기사 부제로 “7개의 유명한 ‘클레이 문제’ 가운데 이제 고스란히 남은 것은 두 개뿐이며, 사람 혼자서 푼 문제는 하나뿐”이라고 적었고, 본문에서는 “9월 이후 AI가 밀레니엄 문제 3개를 풀고 4번째에서도 큰 진전을 냈다”고 전했습니다. 이는 Scientific American의 표현이며, 공식 상태 분류는 클레이 수학연구소 홈페이지를 따랐습니다.</p>
+          <p class="source">출처: Clay Mathematics Institute 「The Millennium Prize Problems」 (2026.12.21 확인) · 「Millennium Prize Problems Update」 (2026.12.04) · Scientific American (2026.12.20)</p>
+        </section>
+
+        <!-- ========== 6. Lean 검증이란 ========== -->
+        <section class="card-block" aria-labelledby="sec-lean">
+          <div class="prose">
+            <h2 id="sec-lean">Lean 검증이란? — ‘컴퓨터가 증명의 논리를 다시 계산한다’</h2>
+            <p><b>Lean</b>은 수학적 증명을 컴퓨터가 검사할 수 있는 언어로 적는 도구(증명 보조기)입니다. 증명을 Lean으로 옮기면, 작은 커널이 모든 논리 단계를 처음부터 다시 계산해 허점이 없는지 확인합니다. 사람이 논문을 읽고 “이해”하는 것과 달리, 형식 검증은 <b>논리의 정확성</b>만 기계적으로 확인합니다.</p>
+            <ul>
+              <li>서덜랜드는 증명 전체(약 2만 개 모듈)를 다시 빌드하지 않아도 검사할 수 있도록, 증명이 의존하는 모든 선언을 내보내기 파일로 만들고 네트워크를 끊은 별도 기계에서 검사했습니다.</li>
+              <li>비교 도구(comparator)가 “증명된 정리의 문장이 도전과제 문장과 정확히 같은지”까지 확인했고, 네 개의 추가 커널이 같은 내보내기를 다시 검사했습니다.</li>
+              <li>사용된 공리는 표준적인 세 개(propext, Classical.choice, Quot.sound)뿐이었습니다.</li>
+            </ul>
+            <div class="callout"><b>Lean 검증이 ‘수학계의 공식 인정’은 아닙니다.</b> 서덜랜드의 검증 페이지도 “내보내기 파일은 신뢰할 수 없는 데이터로 취급한다”며, 커널이 모든 선언을 처음부터 다시 검사한다고 설명합니다. 반면 약 900쪽의 사람이 읽는 논문이 맞는지, 수학계가 받아들이는지는 별도의 절차입니다.</div>
+            <p class="source">출처: Andrew Sutherland (MIT) 「Lean exports of OpenAI’s proofs of weak BSD and related results」 (2026.12.20)</p>
+          </div>
+        </section>
+
+        <!-- ========== 7. 수학계는 어떻게 보나 ========== -->
+        <section class="card-block" aria-labelledby="sec-reaction">
+          <div class="prose">
+            <h2 id="sec-reaction">수학계는 어떻게 보나 — “너무 아름다워서 참일 수밖에 없는 공식”</h2>
+            <p>BSD 추측을 검증한 앤드루 서덜랜드(MIT)는 Scientific American에 “BSD 추측은 정말로 제 경력의 등대였다”며 “제가 하는 일 대부분의 동기이고, 저만 그런 게 아니다”라고 말했습니다. 그가 추측이 예측하는 공식을 두고 한 표현은 “너무 아름다워서 참일 수밖에 없는” 공식이었습니다.</p>
+            <p>칠레 가톨릭대학교·국립인공지능센터의 수학자 엑토르 파스텐은 “이건 태양계를 탐험하는 것과 같다. 그것을 해 두고 나면 별을 향한 여행을 시작할 수 있다”고 말했습니다.</p>
+            <p>Scientific American은 이번 결과가 BSD 공식 전체를 증명한 것은 아니지만, 클레이 문제의 문구상 요구하는 것은 해결하며 두 수학자가 관찰한 현상을 상당 부분 확인해 주는 중요한 진전이라고 짚었습니다. 또 이번에 AI가 조립·발명한 도구는 타원곡선 전반에 대한 더 깊은 이해를 줄 수 있다고 전했습니다.</p>
+            <div class="callout">AI Pulse의 해석: 빠르게 쏟아지는 ‘AI가 난제를 풀었다’는 소식을 읽을 때는 ① 어떤 문장을 증명했는지(약한 BSD인지 전체 BSD인지), ② Lean 검증을 통과했는지, ③ 클레이 수학연구소가 공식 상태를 바꿨는지를 나눠서 보는 것이 안전합니다.</div>
+            <p class="source">출처: Scientific American 「OpenAI solves million-dollar math problem, the Birch and Swinnerton-Dyer conjecture」 (Joseph Howlett, 2026.12.20)</p>
+          </div>
+        </section>
+
+        <!-- ========== 8. FAQ ========== -->
+        <section class="card-block" aria-labelledby="sec-faq">
+          <div class="prose">
+            <h2 id="sec-faq">자주 묻는 질문</h2>
+          </div>
+          <div class="report-faq">
+            <details>
+              <summary>BSD 추측(버치–스위너턴다이어 추측)이란 무엇인가요?</summary>
+              <p class="faq-a">타원곡선(예: y² = x³ − x)의 유리수 해들이 이루는 구조에 관한 추측입니다. 1960년대 수학자 브라이언 버치와 피터 스위너턴다이어가 케임브리지대 컴퓨터로 타원곡선의 해를 계산하다 제안했습니다. 추측의 핵심은 유리점 무리의 계수(rank)가 타원곡선의 L함수가 s=1에서 0이 되는 차수와 같다는 것이며, 클레이 수학연구소가 2000년 지정한 7개 밀레니엄 문제 중 하나(상금 100만 달러)입니다.</p>
+            </details>
+            <details>
+              <summary>OpenAI는 정확히 무엇을 증명했나요?</summary>
+              <p class="faq-a">OpenAI는 2026년 12월 19일(미국 시간) openai/math 저장소에 약 900쪽 주 논문과 동반 논문·Lean 형식 증명을 공개하고, 모든 유리수체 위 타원곡선에서 L함수가 해석적 연속을 가지며 s=1에서의 소실 차수가 유리점 무리의 계수(rank)와 같다는 ‘약한 BSD(weak BSD)’를 증명했다고 밝혔습니다. 다만 전체 BSD 추측이 예측하는 선행 계수는 유리수체 위에서 일반적으로 결정하지 못한다고 OpenAI 스스로 밝혔습니다.</p>
+            </details>
+            <details>
+              <summary>MIT 수학자 앤드루 서덜랜드는 무엇을 확인했나요?</summary>
+              <p class="faq-a">MIT의 앤드루 서덜랜드는 2026년 12월 20일 openai/math 커밋 25d68c071b48의 Lean 증명들을 독립적으로 검사한 결과를 공개했습니다. BSD·타테–샤파레비치 유한성·함수체 BSD·타테 추측 등 5개 도전과제와 그가 BSD 증명에서 추출한 타원곡선 리만 가설까지 6개 명제에 대해 별도로 격리된 기계에서 48개 검사가 모두 통과했고, 사용된 공리는 propext·Classical.choice·Quot.sound 세 개뿐이었습니다.</p>
+            </details>
+            <details>
+              <summary>그럼 클레이 수학연구소의 100만 달러 상금을 받나요?</summary>
+              <p class="faq-a">아직 아닙니다. 클레이 수학연구소는 2026년 12월 21일 확인 기준 홈페이지에서 BSD 추측을 여전히 ‘Unsolved(미해결)’로 분류하고 있습니다. 연구소는 12월 4일 리만 가설 관련 성명에서 상금 규칙의 원칙(정확성과 수학계의 폭넓은 수용)은 여전히 유효하며 정식 저널 게재와 수학계의 이해·수용에 시간이 걸린다고 밝혔습니다. 약 900쪽 산문 논문의 피어리뷰와 2년 이상의 학계 검증 절차가 남아 있습니다.</p>
+            </details>
+            <details>
+              <summary>AI가 리만 가설도 증명했나요? 지금 상태는?</summary>
+              <p class="faq-a">2026년 11월 20일 Anthropic의 수학자 레번트 알포게가 Claude와 함께 리만 가설의 증명을 발표했고, 다음 날 Lean FRO·Mathlib Initiative가 형식 검증을 통과시켰습니다. 그러나 클레이 수학연구소는 12월 4일 성명에서 이를 ‘엄청난 역사적 의미’라고 평가하면서도 문제 상태는 ‘Active(검토 중)’로 두었고, 12월 21일 확인 기준 홈페이지에서도 리만 가설은 Active로 분류됩니다. 공식 ‘해결’ 선언과 상금 지급은 아직 이뤄지지 않았습니다.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 9. 원 출처 ========== -->
+        <section class="card-block" aria-labelledby="sec-sources">
+          <div class="prose">
+            <h2 id="sec-sources">원 출처 · 원자료</h2>
+            <p>이 페이지의 모든 수치와 날짜는 아래 원 출처에서 확인한 내용입니다. 링크는 2026년 12월 21일 확인 기준입니다.</p>
+            <ul class="source-list">
+              <li>
+                <span class="src-org">Scientific American · 2026.12.20</span>
+                <a href="https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/" target="_blank" rel="noopener">OpenAI solves million-dollar math problem, the Birch and Swinnerton-Dyer conjecture — Joseph Howlett</a>
+              </li>
+              <li>
+                <span class="src-org">Andrew Sutherland (MIT) · 2026.12.20</span>
+                <a href="https://math.mit.edu/~drew/openai-bsd/" target="_blank" rel="noopener">Lean exports of OpenAI’s proofs of weak BSD and related results</a>
+              </li>
+              <li>
+                <span class="src-org">OpenAI · 2026.12.19</span>
+                <a href="https://github.com/openai/math" target="_blank" rel="noopener">openai/math — 수학 원고 및 Lean 형식화 저장소</a> · <a href="https://github.com/openai/math/blob/main/lean/docs/386.md" target="_blank" rel="noopener">scope document 386</a>
+              </li>
+              <li>
+                <span class="src-org">Clay Mathematics Institute · 2026.12.21 확인</span>
+                <a href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">The Millennium Prize Problems (Active · Unsolved · Solved 분류)</a> · <a href="https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/" target="_blank" rel="noopener">Birch and Swinnerton-Dyer Conjecture</a>
+              </li>
+              <li>
+                <span class="src-org">Clay Mathematics Institute · 2026.12.04</span>
+                <a href="https://www.claymath.org/news/millennium-prize-problems-update/" target="_blank" rel="noopener">Millennium Prize Problems Update</a>
+              </li>
+              <li>
+                <span class="src-org">Nature · 2026.11.20</span>
+                <a href="https://www.nature.com/articles/d41586-026-03812-7" target="_blank" rel="noopener">리만 가설 증명 발표 보도</a>
+              </li>
+              <li>
+                <span class="src-org">Scientific American · 2026.11.20</span>
+                <a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener">The AI Riemann hypothesis proof is almost certainly true, independent mathematicians attest</a>
+              </li>
+            </ul>
+            <div class="callout">이 사건을 시간순으로 정리한 <a href="../milestones.html">‘AI 이정표’</a> 페이지와, 12월 21일 이슈의 상세 기사 <a href="../issues/2026-12-21.html">‘2026년 12월 21일 이슈’</a>도 함께 볼 수 있습니다.</div>
+          </div>
+        </section>
+
+        <!-- ========== 10. 관련 읽을거리 ========== -->
+        <section class="card-block" aria-labelledby="sec-related">
+          <div class="prose">
+            <h2 id="sec-related">관련 읽을거리</h2>
+            <div class="related-grid">
+              <a class="related-link" href="../milestones.html">
+                <span class="rl-eyebrow">AI 이정표</span>
+                <span class="rl-title">오늘의 AGI 도달 지수(65.0)와 검증된 사건 타임라인 전체 보기 →</span>
+              </a>
+              <a class="related-link" href="../issues/2026-12-21.html">
+                <span class="rl-eyebrow">2026.12.21 이슈</span>
+                <span class="rl-title">OpenAI BSD 증명 공개 · DeepMind 안전 책임자 사임 상세 기사 →</span>
+              </a>
+              <a class="related-link" href="../models.html">
+                <span class="rl-eyebrow">AI 모델 비교</span>
+                <span class="rl-title">GPT-6.3 Astra · Claude Fable 5.2 · Gemini 4 Neon 성능·요금 비교 →</span>
+              </a>
+              <a class="related-link" href="../index.html">
+                <span class="rl-eyebrow">오늘의 AI 여론</span>
+                <span class="rl-title">오늘의 투표 ‘AI 개발 속도 지금 늦춰야 하나?’에 답하기 →</span>
+              </a>
+            </div>
+            <div class="report-cta">
+              <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+              <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+              <span class="share-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 11. 주간 요약 구독 ========== -->
+        <section class="card-block subscribe-card" id="subscribe" aria-labelledby="subscribe-title">
+          <h2 class="subscribe-title" id="subscribe-title">✉️ 주 1회 요약 구독 · 이번 주 놓치면 아까운 AI 이슈 3개</h2>
+          <p class="subscribe-desc">매주 한 번, 꼭 봐야 할 AI 이슈 3개만 골라 메일로 보내드려요. 이메일 주소만 남겨 주세요.</p>
+          <form class="subscribe-form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="subscribeEmail">이메일 주소</label>
+            <div class="subscribe-row">
+              <input class="field-input subscribe-input" id="subscribeEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: you@example.com)" required>
+              <button class="subscribe-submit" id="subscribeSubmit" type="submit">구독하기</button>
+            </div>
+            <p class="subscribe-feedback" id="subscribeFeedback" role="status" aria-live="polite"></p>
+            <p class="subscribe-note">주간 요약 발송 목적으로만 이메일을 사용하며, 언제든 해지·삭제를 요청할 수 있습니다. <a href="../privacy.html">개인정보처리방침</a></p>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.21 · 수정·정정 요청은 <a href="../about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<script>
+/* Copy-link share buttons: copies the button's data-share-url or the current page URL. */
+(function () {
+  'use strict';
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function feedbackFor(btn) {
+    var box = btn.parentElement;
+    for (var i = 0; i < 3 && box; i++) {
+      var fb = box.querySelector('.share-feedback');
+      if (fb) return fb;
+      box = box.parentElement;
+    }
+    return null;
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.share-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-share-url') || (location.href.split('#')[0]);
+      var fb = feedbackFor(btn);
+      copyText(url).then(function () {
+        if (fb) { fb.textContent = '링크가 복사됐어요'; fb.className = 'share-feedback is-ok'; }
+        btn.classList.add('is-done');
+        window.setTimeout(function () { btn.classList.remove('is-done'); }, 1800);
+      }).catch(function () {
+        if (fb) { fb.textContent = '복사에 실패했어요. 주소창의 링크를 복사해 주세요.'; fb.className = 'share-feedback is-error'; }
+      });
+    });
+  });
+})();
+</script>
+<script>
+/* Weekly email subscription via Supabase REST (publishable apikey only; no Authorization header). */
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://fifakdyoevwbduheaxbt.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_YDXFQx15wJQGPHb1zbkpIQ_Tzj13ze_';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var form = document.getElementById('subscribeForm');
+  if (!form) return;
+  var input = document.getElementById('subscribeEmail');
+  var submitBtn = document.getElementById('subscribeSubmit');
+  var feedback = document.getElementById('subscribeFeedback');
+  var busy = false;
+
+  function setFeedback(text, kind) {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.className = 'subscribe-feedback' + (kind ? ' is-' + kind : '');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var email = (input.value || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) {
+      setFeedback('이메일 주소를 정확히 입력해 주세요. 예: you@example.com', 'error');
+      input.focus();
+      return;
+    }
+    busy = true;
+    submitBtn.disabled = true;
+    setFeedback('구독 신청 중…', '');
+
+    fetch(SUPABASE_URL + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: email })
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 204) {
+        form.reset();
+        setFeedback('구독 신청이 완료됐어요! 매주 엄선한 핵심 이슈만 보내드릴게요.', 'ok');
+        return;
+      }
+      return res.text().then(function (t) {
+        var code = '';
+        try { code = (JSON.parse(t) || {}).code || ''; } catch (e) {}
+        if (res.status === 409 || code === '23505') {
+          setFeedback('이미 구독 신청된 이메일이에요!', 'note');
+        } else if (code === '23514') {
+          setFeedback('이메일 주소 형식을 확인한 뒤 다시 시도해 주세요.', 'error');
+        } else {
+          setFeedback('구독 신청을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+        }
+      });
+    }).catch(function () {
+      setFeedback('네트워크 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+    }).then(function () {
+      busy = false;
+      submitBtn.disabled = false;
+    });
+  });
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
