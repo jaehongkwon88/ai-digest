@@ -11,13 +11,14 @@
  */
 'use strict';
 
-var VERSION = 'aipulse-sw-v6';
+var VERSION = 'aipulse-sw-v7';
 var STATIC_CACHE = VERSION + '-static';
 var HTML_CACHE = VERSION + '-html';
 
 var PRECACHE = [
   '/assets/site.css',
   '/assets/logo.svg',
+  '/assets/logo-lockup.svg',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/assets/apple-touch-icon.png',
