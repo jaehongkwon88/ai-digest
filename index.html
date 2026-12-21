@@ -177,11 +177,14 @@
     </div>
     <p class="poll-status" id="pollStatus" role="status" aria-live="polite"></p>
     <div class="poll-results" id="pollResults" aria-live="polite"></div>
-    <div class="poll-share-row">
-      <button class="share-card-btn" type="button" data-share-card>🖼️ 결과 카드 공유</button>
+    <div class="poll-actions" id="pollActions">
+      <p class="poll-actions-hint" id="pollActionsHint" role="status" aria-live="polite" hidden></p>
+      <div class="poll-action-row">
+        <button class="share-card-btn" type="button" data-share-card>🖼️ 결과 카드 공유</button>
+        <button class="poll-opinion-toggle" type="button" id="pollOpinionToggle" aria-expanded="false" aria-controls="pollOpinionForm">💬 한줄 의견 남기기</button>
+      </div>
     </div>
     <div class="poll-opinion" id="pollOpinion">
-      <button class="poll-jump-link poll-opinion-toggle" type="button" id="pollOpinionToggle" aria-expanded="false" aria-controls="pollOpinionForm">💬 이 주제에 한줄 의견 남기기</button>
       <form class="poll-opinion-form" id="pollOpinionForm" novalidate hidden>
         <label class="sr-only" for="pollOpinionBody">한줄 의견</label>
         <div class="poll-opinion-row">
@@ -208,7 +211,31 @@
         </a>
       </div>
     </div>
-    <p class="poll-yesterday">어제의 질문과 결과: <a href="issues/2026-12-20.html">‘AI가 쓴 코드, 테스트만 통과하면 리뷰 없이 머지?’ → OK 2표(67%) · 가벼운 리뷰 필수 1표(33%) · 리뷰 없인 금지 0표 (총 3표)</a></p>
+    <div class="poll-yesterday-card" aria-labelledby="pollYesterdayTitle">
+      <div class="py-head">
+        <p class="py-eyebrow" id="pollYesterdayTitle">🗳️ 어제의 질문과 결과</p>
+        <a class="py-badge" href="issues/2026-12-20.html">어제 이슈 보기 →</a>
+      </div>
+      <p class="poll-yesterday"><a href="issues/2026-12-20.html">‘AI가 쓴 코드, 테스트만 통과하면 리뷰 없이 머지?’</a></p>
+      <ul class="py-bars" aria-label="어제 투표 결과 — OK 2표(67%), 가벼운 리뷰 필수 1표(33%), 리뷰 없인 금지 0표, 총 3표">
+        <li class="py-bar-row">
+          <span class="py-bar-label">OK</span>
+          <span class="py-bar-track"><span class="py-bar-fill" style="width:67%"></span></span>
+          <span class="py-bar-val">2표 · 67%</span>
+        </li>
+        <li class="py-bar-row">
+          <span class="py-bar-label">가벼운 리뷰 필수</span>
+          <span class="py-bar-track"><span class="py-bar-fill" style="width:33%"></span></span>
+          <span class="py-bar-val">1표 · 33%</span>
+        </li>
+        <li class="py-bar-row">
+          <span class="py-bar-label">리뷰 없인 금지</span>
+          <span class="py-bar-track"><span class="py-bar-fill" style="width:0%"></span></span>
+          <span class="py-bar-val">0표 · 0%</span>
+        </li>
+      </ul>
+      <p class="py-total">총 3표</p>
+    </div>
     <p class="poll-history-link"><a class="poll-jump-link" href="archive.html#poll-history">🗳️ 지난 투표 결과 보기 →</a></p>
   </section>
 
@@ -350,8 +377,26 @@
     if (pollStatus) pollStatus.textContent = text;
   }
 
+  var pollActions = document.getElementById('pollActions');
+  var pollActionsHint = document.getElementById('pollActionsHint');
+
+  /* Post-vote action area: reveal the short guidance line and highlight the two
+     touch buttons (결과 카드 공유 · 한줄 의견 남기기) as soon as a vote is stored. */
+  function updatePollActions(voted) {
+    if (pollActions) pollActions.classList.toggle('is-voted', !!voted);
+    if (!pollActionsHint) return;
+    if (voted) {
+      pollActionsHint.textContent = '투표 완료! 결과 카드를 공유하거나 한 줄 의견을 남겨 보세요.';
+      pollActionsHint.hidden = false;
+    } else {
+      pollActionsHint.textContent = '';
+      pollActionsHint.hidden = true;
+    }
+  }
+
   function updatePollStatus() {
     var voted = storedVote();
+    updatePollActions(voted);
     if (pollError) {
       setPollStatus(pollError);
       return;

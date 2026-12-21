@@ -778,6 +778,61 @@ a{color:inherit}
 .poll-yesterday{margin:0; padding-top:14px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.68; color:var(--quiet);}
 .poll-yesterday a{color:var(--text); font-weight:700; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--faint);}
 .poll-yesterday a:hover{text-decoration-color:var(--text);}
+
+/* ===== CTO-2 (2026-12-22): yesterday result mini bars + post-vote action row ===== */
+.poll-yesterday-card{
+  display:flex; flex-direction:column; gap:10px;
+  margin-top:4px; padding-top:16px; border-top:1px solid var(--line);
+}
+.py-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;}
+.py-eyebrow{margin:0; font-size:12px; font-weight:800; letter-spacing:.05em; color:var(--quiet);}
+.py-badge{
+  appearance:none; -webkit-appearance:none;
+  display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 16px;
+  border-radius:999px; border:1px solid var(--accent-line);
+  background:var(--accent-soft); color:var(--accent);
+  font-size:12.5px; font-weight:800; line-height:1.3; text-decoration:none; white-space:nowrap;
+  transition:background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+}
+.py-badge:hover{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.py-badge:active{transform:scale(.97);}
+.py-badge:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.poll-yesterday-card .poll-yesterday{padding-top:0; border-top:0; font-size:14px; line-height:1.45; color:var(--text);}
+.poll-yesterday-card .poll-yesterday a{font-weight:800; color:var(--text); text-decoration:none;}
+.poll-yesterday-card .poll-yesterday a:hover{text-decoration:underline; text-decoration-color:var(--accent);}
+.py-bars{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px;}
+.py-bar-row{
+  display:grid; grid-template-columns:minmax(0,118px) minmax(0,1fr) auto; align-items:center; gap:10px;
+  font-size:12.5px; line-height:1.35;
+}
+.py-bar-label{font-weight:700; color:var(--text); word-break:keep-all;}
+.py-bar-track{height:6px; border-radius:999px; background:var(--fill); overflow:hidden;}
+.py-bar-fill{display:block; height:100%; border-radius:999px; background:var(--accent);}
+.py-bar-val{font-size:12px; font-weight:700; color:var(--quiet); white-space:nowrap;}
+.py-total{margin:0; font-size:11.5px; font-weight:600; color:var(--quiet);}
+@media (max-width:420px){
+  .py-bar-row{grid-template-columns:minmax(0,94px) minmax(0,1fr) auto; gap:8px; font-size:12px;}
+  .py-bar-val{font-size:11.5px;}
+}
+/* post-vote actions: 결과 카드 공유 + 한줄 의견 남기기 side by side, 44px+ touch targets */
+.poll-actions{display:flex; flex-direction:column; gap:8px;}
+.poll-actions-hint{margin:0; font-size:12.5px; font-weight:700; line-height:1.5; color:var(--accent);}
+.poll-action-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
+.poll-action-row .share-card-btn,
+.poll-action-row .poll-opinion-toggle{
+  align-self:stretch; justify-content:center; width:100%; min-height:48px; padding:0 10px;
+  font-size:13.5px; white-space:nowrap;
+}
+.poll-actions.is-voted .poll-action-row .share-card-btn,
+.poll-actions.is-voted .poll-action-row .poll-opinion-toggle{
+  border-color:var(--accent-line);
+}
+@media (max-width:360px){
+  .poll-action-row{grid-template-columns:minmax(0,1fr);}
+}
+@media (min-width:720px){
+  .poll-action-row{grid-template-columns:repeat(2,minmax(0,240px)); justify-content:flex-start;}
+}
 .story-anchor{display:block; height:0; scroll-margin-top:84px;}
 .community-grid.is-single{grid-template-columns:minmax(0,1fr); max-width:760px;}
 .type-filter{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0;}
