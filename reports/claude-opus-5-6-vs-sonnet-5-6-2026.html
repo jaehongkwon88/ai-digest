@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JDTTR4Z5E4');
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>Claude Opus 5.6 vs Sonnet 5.6 완벽 비교 — 뭐가 달라졌고 무료로 어디까지 되나 | AI Pulse</title>
+<meta name="description" content="2026년 12월 21일 공개된 Anthropic Claude Opus 5.6과 Claude Sonnet 5.6을 가격·성능·안전 분류기 기준으로 비교했습니다. 가격은 5.5 세대와 같고(Opus $4/$20, Sonnet $2/$10), Opus 5.6은 Artificial Analysis Intelligence Index v5.1 65로 1위, Sonnet 5.6은 claude.ai 무료 플랜의 기본 모델이 됐습니다. 무료로 어디까지 되는지, 누가 어떤 모델을 쓰면 좋은지 정리했습니다.">
+<link rel="canonical" href="https://aipulse.kr/reports/claude-opus-5-6-vs-sonnet-5-6-2026.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/reports/claude-opus-5-6-vs-sonnet-5-6-2026.html">
+<meta property="og:title" content="Claude Opus 5.6 vs Sonnet 5.6 완벽 비교 — 뭐가 달라졌고 무료로 어디까지 되나 | AI Pulse">
+<meta property="og:description" content="가격은 5.5 세대와 그대로, 성능은 세대 점프. Opus 5.6은 AA Intelligence Index v5.1 65로 1위, Sonnet 5.6은 무료 플랜 기본 모델. 가격·성능·안전 분류기 비교와 무료로 할 수 있는 것까지 정리했습니다.">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claude Opus 5.6 vs Sonnet 5.6 완벽 비교 — 뭐가 달라졌고 무료로 어디까지 되나">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Opus 5.6 vs Sonnet 5.6 완벽 비교 — 뭐가 달라졌고 무료로 어디까지 되나 | AI Pulse">
+<meta name="twitter:description" content="Opus 5.6은 AA 지능 65로 1위, Sonnet 5.6은 무료 플랜 기본 모델. 가격($4/$20 vs $2/$10)·성능·안전 분류기 차이를 표로 비교했습니다.">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "Article",
+      "@id": "https://aipulse.kr/reports/claude-opus-5-6-vs-sonnet-5-6-2026.html#article",
+      "url": "https://aipulse.kr/reports/claude-opus-5-6-vs-sonnet-5-6-2026.html",
+      "mainEntityOfPage": "https://aipulse.kr/reports/claude-opus-5-6-vs-sonnet-5-6-2026.html",
+      "headline": "Claude Opus 5.6 vs Sonnet 5.6 완벽 비교 — 뭐가 달라졌고 무료로 어디까지 되나",
+      "alternativeHeadline": "가격은 그대로, 지능은 1위로 — Opus 5.6·Sonnet 5.6 가격·성능·안전 분류기 비교",
+      "description": "2026년 12월 21일 공개된 Anthropic Claude Opus 5.6과 Claude Sonnet 5.6을 가격·성능·안전 분류기 기준으로 비교했습니다. 가격은 5.5 세대와 같고(Opus $4/$20, Sonnet $2/$10), Opus 5.6은 Artificial Analysis Intelligence Index v5.1 65로 1위, Sonnet 5.6은 claude.ai 무료 플랜의 기본 모델이 됐습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "image": [
+        "https://aipulse.kr/assets/og-default.png"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "AI Pulse",
+        "url": "https://aipulse.kr/"
+      },
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Claude Opus 5.6"
+        },
+        {
+          "@type": "Thing",
+          "name": "Claude Sonnet 5.6"
+        },
+        {
+          "@type": "Thing",
+          "name": "Anthropic Claude"
+        }
+      ],
+      "citation": [
+        "Anthropic, \"Introducing Claude Opus 5.6 and Claude Sonnet 5.6\" (2026-12-21)",
+        "Anthropic, \"Claude Opus 5.6 and Claude Sonnet 5.6\" Claude Platform Docs (2026-12-21)",
+        "Anthropic, \"Claude Opus 5.6 and Claude Sonnet 5.6 system card\" (2026-12-21)",
+        "Artificial Analysis, \"Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2\" (2026-12-21)",
+        "Anthropic, \"Expanding our safeguards on AI research\" (Sam McCandlish, 2026-12-18)",
+        "9to5Mac, \"Claude Opus 5.6 and Sonnet 5.6 bring coding upgrades\" (2026-12-21)"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/reports/claude-opus-5-6-vs-sonnet-5-6-2026.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 AI 여론 | AI Pulse",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 모델 비교",
+          "item": "https://aipulse.kr/models.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Claude Opus 5.6 vs Sonnet 5.6 완벽 비교 — 뭐가 달라졌고 무료로 어디까지 되나",
+          "item": "https://aipulse.kr/reports/claude-opus-5-6-vs-sonnet-5-6-2026.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/reports/claude-opus-5-6-vs-sonnet-5-6-2026.html#faq",
+      "name": "Claude Opus 5.6 vs Sonnet 5.6 — FAQ",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Claude Opus 5.6과 Sonnet 5.6은 언제, 얼마에 나왔나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 21일 공개됐고 가격은 이전 세대와 같습니다. Opus 5.6은 100만 토큰당 입력 $4·출력 $20, Sonnet 5.6은 입력 $2·출력 $10입니다. 5분 캐시 쓰기는 Opus 5.6 $5·Sonnet 5.6 $2.50, 캐시 읽기는 $0.20·$0.10이며 배치 API는 입력·출력 50% 할인입니다. 컨텍스트 100만 토큰, 최대 출력 128K, 지식 컷오프는 2026년 10월입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "무료로 어디까지 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "claude.ai 무료 플랜에서는 Claude Sonnet 5.6이 기본 모델로 제공됩니다. Opus 5.6은 유료 플랜에서 쓸 수 있고, 두 모델 모두 유료 플랜 앱과 Claude Code에 순차 적용되며 Claude Duet에도 들어갑니다. 12월 21일부터 1월 3일(미국 태평양시간 오후 4시)까지 조건을 갖춘 Pro·Max·Ultra·Team·Enterprise 유료 플랜은 사용 한도가 최대 2배로 늘어나고, 12월 21일 오전 10시(PT) 이전에 만든 유료 계정에는 12월 24일 밤까지 쓸 수 있는 사용 한도 리셋 1회가 제공됩니다. API에는 무료 등급이 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Opus 5.6과 Sonnet 5.6은 성능이 얼마나 차이 나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Artificial Analysis Intelligence Index v5.1에서 Opus 5.6이 65(1위), Sonnet 5.6이 59입니다. Anthropic 비교표에서 FrontierCode 2.0 Main은 57.6% 대 52.1%, Terminal-Bench 4.1은 73.0% 대 67.9%, Terminal-Bench-Science 0.1은 79.3% 대 74.9%, Harvey LAB 2.0은 2219 대 2109 Elo입니다. Sonnet 5.6은 직전 Opus 5.5(AA 55, FrontierCode 47.3%)를 넘어섰고, AA 작업당 비용은 $7.89로 Opus 5.6($11.56)보다 쌉니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5.5 세대에서 무엇이 달라졌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Opus 5.6은 FrontierCode 2.0 Main 47.3→57.6%, Terminal-Bench 4.1 69.2→73.0%, Terminal-Bench-Science 0.1 58.7→79.3%, AutomationBench 1.5 27.0→63.0%로 올랐고 AA 지능은 55→65입니다. Sonnet 5.6은 FrontierCode 42.2→52.1%, Terminal-Bench-Science 0.1 59.9→74.9%, AutomationBench 1.5 35.0→50.0%, AA 지능 52→59입니다. 다만 AA-Briefcase는 Opus 5.6 1758 Elo(Opus 5.5 1789), Sonnet 5.6 1732 Elo(Sonnet 5.5 1804)로 전작보다 낮아졌습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "안전 분류기는 무엇을 막나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "두 모델 모두 생물학, 사이버보안, 일부 AI 연구(LLM 사전학습), 암호학·고급 수학 분야에서 위험 요청을 분류기가 걸러 이전 모델로 넘깁니다. Opus 5.6은 생물학에서 위험 임계선(CB-2)에 처음 도달해 생물학 요청이 Opus 5로, Sonnet 5.6의 생물학 요청은 Sonnet 5.5로 넘어갑니다. Opus 5.6의 LLM 사전학습 분류기 요청은 Opus 5.5로 넘어가며, Anthropic은 이 분류기가 전체 세션의 0.1% 미만에서 작동할 것으로 추정합니다. Anthropic은 안전장치를 다듬기 위해 Opus 5.6의 일반 공개를 늦췄다고 밝혔습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지금 사용자에게 가장 큰 변화는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "claude.ai 무료 사용자의 기본 모델이 Sonnet 5.6으로 바뀐 것과, 같은 가격에 Opus 5.6·Sonnet 5.6이 제공된다는 점입니다. 두 모델은 Claude Duet에 순차 적용되고, 새 아티팩트 Claude 3D Builds(베타)로 3D 모델을 만들어 정교화하고 3D 프린팅용으로 내보낼 수 있습니다. Anthropic은 Claude 헌법도 v2로 업데이트했습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="crumbs" aria-label="위치">
+      <a href="../index.html">오늘의 AI 여론</a> / <a href="../models.html">AI 모델 비교</a> / AI 리포트
+    </nav>
+
+    <header class="page-head report-head">
+      <h1 class="page-title">Claude Opus 5.6 vs Sonnet 5.6 완벽 비교 — 뭐가 달라졌고 무료로 어디까지 되나</h1>
+      <div class="share-row">
+        <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+        <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+        <span class="share-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <div class="report-body">
+      <div class="prose-stack">
+
+        <a class="report-promo" href="../models.html">
+          <p class="rp-eyebrow">🧠 AI 모델 비교</p>
+          <p class="rp-title">Claude Opus 5.6 · Sonnet 5.6 · GPT-6.3 Astra · Gemini 4 Neon 한눈에 비교</p>
+          <p class="rp-body">지표를 바꿔 보는 막대 차트와 전체 스펙 비교표, 상황별 추천을 한 페이지에 정리했어요.</p>
+          <p class="rp-go">모델 비교표 보기 →</p>
+        </a>
+
+        <!-- ========== 1. 한눈에 보기 ========== -->
+        <section class="card-block" aria-labelledby="sec-summary">
+          <div class="prose">
+            <h2 id="sec-summary">한눈에 보기 — 12월 21일, 가격은 그대로 · 성능은 한 세대 위로</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>Anthropic이 <b>Claude Opus 5.6</b>과 <b>Claude Sonnet 5.6</b>을 냈어요. 가격은 5.5 세대와 똑같고, 무료 플랜은 이제 Sonnet 5.6이 기본이에요.</p>
+            <p>Anthropic은 2026년 12월 21일 Claude Opus 5.6과 Claude Sonnet 5.6을 공개했습니다. 두 모델 모두 이전 세대와 <b>같은 단가</b>를 유지하면서(Opus 5.6 입력 $4·출력 $20, Sonnet 5.6 입력 $2·출력 $10, 100만 토큰당) 코딩·업무 자동화·과학 벤치마크를 끌어올렸습니다. Artificial Analysis Intelligence Index v5.1에서 Opus 5.6은 <b>65점으로 1위</b>에 올랐고, Sonnet 5.6은 claude.ai <b>무료 플랜의 기본 모델</b>이 됐습니다.</p>
+            <div class="key-cards">
+              <div class="key-card is-hl">
+                <p class="kc-num">65<small>점 · 1위</small></p>
+                <p class="kc-src">Claude Opus 5.6 · AA Intelligence Index v5.1</p>
+                <p class="kc-label">직전 최고 Claude Fable 5.2(62)와 Opus 5.5(55)를 넘어선 1위. 작업당 비용은 $11.56으로 Fable 5.2($32.63)의 3분의 1</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">$4<small>/$20 · $2/$10</small></p>
+                <p class="kc-src">Opus 5.6 · Sonnet 5.6 (1M 토큰당)</p>
+                <p class="kc-label">이전 세대와 같은 API 단가 · 컨텍스트 1M · 최대 출력 128K · 지식 컷오프 2026.10</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">무료<small>= Sonnet 5.6</small></p>
+                <p class="kc-src">claude.ai 무료 플랜 기본 모델</p>
+                <p class="kc-label">Opus 5.6은 유료 플랜에서 사용. 12.21~1.3 유료 플랜 사용 한도 최대 2배</p>
+              </div>
+            </div>
+            <p class="note-line">이 페이지의 모든 날짜·수치·인용은 아래 <a href="#sec-sources">원 출처</a>(Anthropic 발표·문서·시스템 카드, Artificial Analysis, 주요 매체)에서 확인한 내용만 실었습니다. AI Pulse가 새로 계산하거나 추정한 수치는 없습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 2. 뭐가 달라졌나 ========== -->
+        <section class="card-block" aria-labelledby="sec-what">
+          <div class="prose">
+            <h2 id="sec-what">뭐가 달라졌나 — 같은 가격에 이만큼 올랐다</h2>
+            <p>가장 큰 변화는 <b>같은 단가에 성능이 한 세대 올라간 것</b>입니다. Anthropic이 공개한 비교표(각 모델의 최고 추론 강도 기준)에서 Opus 5.6은 Opus 5.5보다 거의 모든 지표에서 앞섰고, Sonnet 5.6은 Sonnet 5.5는 물론 직전 Opus 5.5의 코딩 점수도 넘어섰습니다.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">Claude 5.5 세대와 5.6 세대 주요 벤치마크 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">지표</th>
+                    <th scope="col">Opus 5.5</th>
+                    <th scope="col">Opus 5.6</th>
+                    <th scope="col">Sonnet 5.5</th>
+                    <th scope="col">Sonnet 5.6</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">AA Intelligence Index v5.1</th>
+                    <td>55</td>
+                    <td><b>65</b></td>
+                    <td>52</td>
+                    <td><b>59</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FrontierCode 2.0 Main</th>
+                    <td>47.3%</td>
+                    <td><b>57.6%</b></td>
+                    <td>42.2%</td>
+                    <td><b>52.1%</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Terminal-Bench 4.1</th>
+                    <td>69.2%</td>
+                    <td><b>73.0%</b></td>
+                    <td>68.8%</td>
+                    <td>67.9%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Terminal-Bench-Science 0.1</th>
+                    <td>58.7%</td>
+                    <td><b>79.3%</b></td>
+                    <td>59.9%</td>
+                    <td><b>74.9%</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Harvey LAB 2.0 (법률, Elo)</th>
+                    <td>2031</td>
+                    <td><b>2219</b></td>
+                    <td>2029</td>
+                    <td><b>2109</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AutomationBench 1.5</th>
+                    <td>27.0%</td>
+                    <td><b>63.0%</b></td>
+                    <td>35.0%</td>
+                    <td><b>50.0%</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">HealthBench Professional (raw)</th>
+                    <td>71.4%</td>
+                    <td><b>76.7%</b></td>
+                    <td>70.8%</td>
+                    <td><b>76.1%</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RoboDojo Sim (자체 평가)</th>
+                    <td>39.4%</td>
+                    <td><b>82.2%</b></td>
+                    <td>37.6%</td>
+                    <td><b>59.6%</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BenchCAD 2.1 (도구 사용)</th>
+                    <td>65.3%</td>
+                    <td><b>91.4%</b></td>
+                    <td>60.9%</td>
+                    <td><b>82.0%</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CVE Rediscovery (안전장치 끔)</th>
+                    <td>81.2%</td>
+                    <td><b>91.2%</b></td>
+                    <td>82.5%</td>
+                    <td><b>85.6%</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AA-Briefcase (Elo)</th>
+                    <td>1789</td>
+                    <td>1758</td>
+                    <td>1804</td>
+                    <td>1732</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source">출처: Anthropic 「Introducing Claude Opus 5.6 and Claude Sonnet 5.6」(2026.12.21) 비교표 · AA Intelligence Index v5.1(Artificial Analysis, 2026.12.21) · AA-Briefcase(Artificial Analysis)</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 경쟁 모델과 비교 &amp; AA 독립 평가</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <div class="table-scroll">
+                  <table class="compare-table">
+                    <caption class="sr-only">Claude Opus 5.6·Sonnet 5.6과 GPT-6.3 Astra·Gemini 4 Neon 비교</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">지표</th>
+                        <th scope="col">Opus 5.6</th>
+                        <th scope="col">Sonnet 5.6</th>
+                        <th scope="col">GPT-6.3 Astra</th>
+                        <th scope="col">Gemini 4 Neon</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">AA Intelligence Index v5.1</th>
+                        <td><b>65</b></td>
+                        <td>59</td>
+                        <td>61</td>
+                        <td>59</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">FrontierCode 2.0 Main</th>
+                        <td><b>57.6%</b></td>
+                        <td>52.1%</td>
+                        <td>44.1%</td>
+                        <td>46.2%</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Terminal-Bench 4.1</th>
+                        <td><b>73.0%</b></td>
+                        <td>67.9%</td>
+                        <td>67.3%</td>
+                        <td>65.2%</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Terminal-Bench-Science 0.1</th>
+                        <td><b>79.3%</b></td>
+                        <td>74.9%</td>
+                        <td>78.9%</td>
+                        <td>70.5%</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">AutomationBench 1.5</th>
+                        <td>63.0%</td>
+                        <td>50.0%</td>
+                        <td>45.0%</td>
+                        <td><b>71.0%</b></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">HealthBench Professional (raw)</th>
+                        <td><b>76.7%</b></td>
+                        <td>76.1%</td>
+                        <td>72.0%</td>
+                        <td>75.1%</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">AA 작업당 비용</th>
+                        <td>$11.56</td>
+                        <td>$7.89</td>
+                        <td>$8.06</td>
+                        <td><b>$7.52</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Artificial Analysis의 독립 측정에서 Opus 5.6은 Intelligence Index를 구성하는 9개 평가 가운데 <b>3개에서 최고점</b>을 냈습니다 — Terminal-Bench 4.1 <b>73%</b>, FrontierCode-AA 2.0 <b>51%</b>, AutomationBench-AA <b>92%</b>. 반면 Terminal-Bench-Science 0.1(Opus 5.6 77.6% 대 GPT-6.3 Astra 82.9%)과 FrontierPhysics는 GPT-6.3 Astra가 1위를 지켰습니다.</p>
+                <p>AA는 Opus 5.6(xhigh)이 Claude Fable 5.2(max)와 같은 지능(62)을 작업당 약 10% 비용($3.35 대 $32.63)에 냈고, Opus 5.6(high)은 GPT-6.3 Astra 최고점(61)과 같은 점수를 약 3분의 1 비용에 냈다고 밝혔습니다. Sonnet 5.6도 High effort 54점·작업당 $1.40, Low effort 46점·$0.56(2.6분)으로 가성비 구간을 채웁니다.</p>
+                <p>약점도 있습니다. 에이전트 지식 노동(AA-Briefcase)은 두 모델 모두 전작보다 낮아졌고(Opus 5.6 1758 Elo, Sonnet 5.6 1732 Elo), GDP.pdf all-pass는 Opus 5.6 42%(Opus 5.5 39%), Sonnet 5.6 39%(Sonnet 5.5 44%)로 엇갈렸습니다. 대신 사실 회상(AA-Omniscience)은 환각률이 Opus 5.6 31%(Opus 5.5 50%), Sonnet 5.6 35%(Sonnet 5.5 43%)로 크게 낮아지고 정확도는 76%·72%로 올랐습니다.</p>
+                <p class="source">출처: Artificial Analysis 「Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2」(2026.12.21)</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 3. 가격표 ========== -->
+        <section class="card-block" aria-labelledby="sec-price">
+          <div class="prose">
+            <h2 id="sec-price">가격표 — 단가는 5.5 세대와 똑같다</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>Opus 5.6은 100만 토큰당 입력 4달러·출력 20달러, Sonnet 5.6은 2달러·10달러예요. 비싸진 않은 대신, 실제 작업 한 번에 드는 비용은 모델과 추론 강도에 따라 달라져요.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">Claude Opus 5.6과 Sonnet 5.6 가격·스펙 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">항목</th>
+                    <th scope="col">Claude Opus 5.6</th>
+                    <th scope="col">Claude Sonnet 5.6</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">입력 / 출력 (1M 토큰)</th>
+                    <td><b>$4 / $20</b></td>
+                    <td><b>$2 / $10</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">5분 캐시 쓰기</th>
+                    <td>$5</td>
+                    <td>$2.50</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">1시간 캐시 쓰기</th>
+                    <td>$8</td>
+                    <td>$4</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">캐시 읽기</th>
+                    <td>$0.20</td>
+                    <td>$0.10</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">배치 API</th>
+                    <td>입력·출력 50% 할인</td>
+                    <td>입력·출력 50% 할인</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">고속 모드(Fast mode)</th>
+                    <td>$8 / $40, 최대 2.5배속(Google Cloud · Claude Platform 순차)</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">컨텍스트 / 최대 출력</th>
+                    <td>1M / 128K</td>
+                    <td>1M / 128K</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">지식 컷오프</th>
+                    <td>2026.10</td>
+                    <td>2026.10</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">추론 강도(effort)</th>
+                    <td>low · medium · high · xhigh · max (기본 medium)</td>
+                    <td>low · medium · high · xhigh · max (기본 medium)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AA 작업당 비용</th>
+                    <td>$11.56 (max)</td>
+                    <td>$7.89 (max) · $1.40 (high) · $0.56 (low)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source">출처: Claude Platform Docs 「Claude Opus 5.6」「Claude Sonnet 5.6」 개요(2026.12.21) · Anthropic 발표(2026.12.21) · Artificial Analysis(2026.12.21)</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 개발자가 알아둘 점</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <ul>
+                  <li><b>사고(thinking)는 항상 켜짐</b>: 두 모델 모두 적응형 사고가 항상 켜져 있고, 끄도록 요청하면 오류를 반환합니다. 추론 깊이는 effort 단계로 조절합니다. Sonnet 5.5에서 사고를 끄고 쓰던 경우 Low effort로 옮기고 max_tokens를 올리라고 Anthropic은 안내합니다.</li>
+                  <li><b>모델 ID</b>: Claude API <code>claude-opus-5-6</code>, <code>claude-sonnet-5-6</code>. Amazon Bedrock·Google Cloud·Microsoft Foundry에서도 제공됩니다.</li>
+                  <li><b>변경된 동작</b>: 두 모델 모두 구조화 출력(structured outputs)이 스키마 일치를 보장하지 않게 됐고, 사고 요약(thinking summaries)은 스트리밍되지 않습니다.</li>
+                  <li><b>데이터 보존</b>: Opus 5.6은 Claude API에서 영지식 데이터 보존(zero data retention) 자격이 있는 조직이 아니면 30일 보존이 필요하며, 조건을 충족하지 않는 요청은 400 오류를 반환합니다.</li>
+                </ul>
+                <p class="source">출처: Claude 변경 기록(2026.12.21) · Claude Platform Docs 「Claude Opus 5.6」 개요</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 4. 무료로 어디까지 되나 ========== -->
+        <section class="card-block" aria-labelledby="sec-free">
+          <div class="prose">
+            <h2 id="sec-free">무료로 어디까지 되나 — 무료는 Sonnet 5.6, Opus 5.6은 유료</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>claude.ai 무료 플랜은 이제 <b>Sonnet 5.6이 기본 모델</b>이에요. <b>Opus 5.6은 유료 플랜</b>에서 쓸 수 있고, 연말 동안 유료 플랜 사용 한도가 최대 2배로 늘어나요.</p>
+            <ul>
+              <li><b>무료 플랜</b>(claude.ai): <b>Claude Sonnet 5.6이 기본 모델</b>입니다. Anthropic은 “근-최전선(near-frontier) 지능을 모든 Claude 계정에 제공한다”고 설명했습니다.</li>
+              <li><b>유료 플랜</b>: 앱과 Claude Code에서 Opus 5.6·Sonnet 5.6 모두 사용할 수 있습니다. 두 모델은 <b>Claude Duet</b>(일상 업무용 에이전트)에도 순차 적용됩니다.</li>
+              <li><b>연말 혜택(12.21~1.3)</b>: 조건을 갖춘 Pro·Max·Ultra·Team·Enterprise(좌석 기반) 플랜은 1월 3일 오후 4시(미국 태평양시간)까지 사용 한도가 최대 2배. 12월 21일 오전 10시(PT) 이전에 만든 계정에는 12월 24일 밤까지 쓸 수 있는 사용 한도 리셋 1회가 자동 제공됩니다. Max·Ultra 구독자(31일 이상, 웹 결제)에게는 초대 게스트 패스(1개·2개)도 추가됩니다. EU·영국 등 일부 국가는 제외.</li>
+              <li><b>Enterprise</b>: 두 모델 모두 기본 꺼짐 상태이고, 관리자가 Organization settings &gt; Models에서 켤 수 있습니다. 1월 5일에 현재 설정에 따라 Enterprise 접근·기본값이 업데이트되며, 원치 않으면 먼저 옵트아웃할 수 있습니다.</li>
+              <li><b>새 기능</b>: <b>Claude 3D Builds</b>(베타)는 설명만으로 3D 모델을 만들고 정교화해 3D 프린팅용으로 내보내는 새 아티팩트입니다.</li>
+              <li><b>API</b>: 무료 등급은 없고 기존 단가 그대로입니다(Opus $4/$20, Sonnet $2/$10).</li>
+            </ul>
+            <p class="source">출처: Anthropic 「Introducing Claude Opus 5.6 and Claude Sonnet 5.6」(2026.12.21) · Claude 변경 기록(2026.12.21)</p>
+          </div>
+        </section>
+
+        <!-- ========== 5. 안전 분류기 비교 ========== -->
+        <section class="card-block" aria-labelledby="sec-safety">
+          <div class="prose">
+            <h2 id="sec-safety">안전 분류기 비교 — 둘 다 막지만, 막는 범위가 다르다</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>두 모델 모두 생물학·사이버보안·일부 AI 연구·암호학 요청을 분류기가 걸러 이전 모델로 넘겨요. Opus 5.6은 생물학에서 위험 임계선(CB-2)에 처음 도달했고, Sonnet 5.6은 Sonnet 가운데 처음으로 같은 생물학 안전장치가 붙었어요.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">Claude Opus 5.6과 Sonnet 5.6의 안전 분류기 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">분야</th>
+                    <th scope="col">Claude Opus 5.6</th>
+                    <th scope="col">Claude Sonnet 5.6</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">생물학</th>
+                    <td>안전장치 없이는 <b>CB-2 임계선 충족</b>. 차단된 생물학 요청은 <b>Opus 5</b>로 전환</td>
+                    <td>CB-2는 미달이지만 <b>Sonnet 최초로 같은 생물학 안전장치 적용</b>. 차단 요청은 <b>Sonnet 5.5</b>로 전환</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AI 연구 — LLM 사전학습</th>
+                    <td>분류기 적용(세션의 0.1% 미만으로 추정). 차단 요청은 <b>Opus 5.5</b>로 전환. 일반 코딩·전통적 머신러닝·파인튜닝·사전학습과 무관한 AI 안전 연구·강화학습/커널 연구는 대상 아님</td>
+                    <td>분류기 없음(연구 능력이 상대적으로 낮음). 두 모델 모두 훈련 단계에서 사전학습 연구 지식을 제한</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">사이버보안</th>
+                    <td>안전장치 적용</td>
+                    <td>안전장치 적용</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">암호학 · 고급 수학</th>
+                    <td>암호학·정수론·복잡도 이론·양자 알고리즘 등 연구 요청을 <b>Opus 5.5</b>로 전환</td>
+                    <td>같은 분야 연구 요청을 <b>Sonnet 5.5</b>로 전환</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Anthropic은 “안전장치가 지금은 보수적이어서 가치 있는 작업을 막을 수도 있지만, 위험을 줄여 나가면서 점차 좁히는 편이 낫다”며 “더 많은 보호장치를 갖추기 위해 Opus 5.6의 일반 공개를 늦췄다”고 밝혔습니다. 앞서 12월 18일에는 공동 창업자 샘 맥캔들리시가 “다음 Opus 모델부터 LLM 사전학습 연구를 차단한다”는 글을 올렸고, 이 조치를 두고 “합법적 연구와 사업을 해친다”는 비판(클레멍 델랑주 Hugging Face CEO, 일론 머스크 등)도 나왔습니다. Anthropic은 Claude 헌법도 v2로 업데이트했습니다.</p>
+            <p class="source">출처: Anthropic 「Introducing Claude Opus 5.6 and Claude Sonnet 5.6 — Safety」(2026.12.21) · 「Expanding our safeguards on AI research」(2026.12.18) · CNBC(2026.12.21)</p>
+          </div>
+        </section>
+
+        <!-- ========== 6. 누가 어떤 걸 쓰면 좋나 ========== -->
+        <section class="card-block" aria-labelledby="sec-who">
+          <div class="prose">
+            <h2 id="sec-who">누가 어떤 걸 쓰면 좋나</h2>
+            <div class="key-cards">
+              <div class="key-card is-hl">
+                <p class="kc-num">Opus 5.6</p>
+                <p class="kc-src">장시간 자율 코딩 · 지식 노동 · 시각 작업</p>
+                <p class="kc-label">몇 시간씩 이어지는 에이전트 코딩, 대규모 리팩터링, 복잡한 시스템 엔지니어링, 차트·문서·3D·프런트엔드처럼 시각 정보가 많은 작업, 컴퓨터 사용(computer use). 최고 지능이 필요할 때.</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">Sonnet 5.6</p>
+                <p class="kc-src">고볼륨 일상 업무 · 비용 민감 작업</p>
+                <p class="kc-label">버그 수정, 목표가 분명한 코드 생성, 데이터 분석, 콘텐츠 작성, 시각 이해, 에이전트 도구 사용처럼 양이 많은 작업. Anthropic은 기본 설정에서 더 꼼꼼해져 Claude Code 비용이 약 10% 늘 수 있다며, 비용이 민감하면 Low effort를 권합니다.</p>
+              </div>
+            </div>
+            <ul>
+              <li><b>Opus 5.6이 맞는 경우</b>: 어려운 문제를 오래 붙잡고 스스로 검산해야 할 때. Anthropic은 브라우저 안에 Linux 데스크톱을 띄우는 가상 컴퓨터 만들기(10분 제한에서 Opus 5.6은 5번 중 3번 성공, Opus 5.5는 실패), 전동기 겸용 회로기판 설계, 조각 퍼즐 풀기(5번 모두 13~17분에 완료, Opus 5.5는 0번) 같은 테스트를 공개했습니다.</li>
+              <li><b>Sonnet 5.6이 맞는 경우</b>: 같은 일을 대량으로 반복할 때. Anthropic은 540쪽 회사 문서 감사에서 심어둔 오류의 94%를 찾았고(Sonnet 5.5 65%), 1,048개 슬라이드 수정을 모두 맞혔습니다(Sonnet 5.5는 44개 누락).</li>
+              <li><b>비용을 더 줄이려면</b>: Sonnet 5.6 Low effort가 작업당 $0.56으로 46점, High effort $1.40으로 54점입니다. Opus 5.6 xhigh는 Fable 5.2와 같은 지능을 작업당 약 10% 비용에 냅니다.</li>
+              <li><b>다른 선택지</b>: 과학 연구·물리 벤치마크나 속도가 중요하면 GPT-6.3 Astra(작업당 $8.06·16.3분), 초장문·멀티모달·최저 비용이면 Gemini 4 Neon($3/$15). 자세한 비교는 <a href="../models.html">AI 모델 비교</a> 페이지에 있습니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ========== 7. FAQ ========== -->
+        <section class="card-block" aria-labelledby="sec-faq">
+          <div class="prose">
+            <h2 id="sec-faq">자주 묻는 질문</h2>
+          </div>
+          <div class="report-faq">
+            <details>
+              <summary>Claude Opus 5.6과 Sonnet 5.6은 언제, 얼마에 나왔나요?</summary>
+              <p class="faq-a">2026년 12월 21일 공개됐고 가격은 이전 세대와 같습니다. Opus 5.6은 100만 토큰당 입력 $4·출력 $20, Sonnet 5.6은 입력 $2·출력 $10입니다. 5분 캐시 쓰기는 Opus 5.6 $5·Sonnet 5.6 $2.50, 캐시 읽기는 $0.20·$0.10이며 배치 API는 입력·출력 50% 할인입니다. 컨텍스트 100만 토큰, 최대 출력 128K, 지식 컷오프는 2026년 10월입니다.</p>
+            </details>
+            <details>
+              <summary>무료로 어디까지 쓸 수 있나요?</summary>
+              <p class="faq-a">claude.ai 무료 플랜에서는 Claude Sonnet 5.6이 기본 모델로 제공됩니다. Opus 5.6은 유료 플랜에서 쓸 수 있고, 두 모델 모두 유료 플랜 앱과 Claude Code에 순차 적용되며 Claude Duet에도 들어갑니다. 12월 21일부터 1월 3일(미국 태평양시간 오후 4시)까지 조건을 갖춘 Pro·Max·Ultra·Team·Enterprise 유료 플랜은 사용 한도가 최대 2배로 늘어나고, 12월 21일 오전 10시(PT) 이전에 만든 유료 계정에는 12월 24일 밤까지 쓸 수 있는 사용 한도 리셋 1회가 제공됩니다. API에는 무료 등급이 없습니다.</p>
+            </details>
+            <details>
+              <summary>Opus 5.6과 Sonnet 5.6은 성능이 얼마나 차이 나나요?</summary>
+              <p class="faq-a">Artificial Analysis Intelligence Index v5.1에서 Opus 5.6이 65(1위), Sonnet 5.6이 59입니다. Anthropic 비교표에서 FrontierCode 2.0 Main은 57.6% 대 52.1%, Terminal-Bench 4.1은 73.0% 대 67.9%, Terminal-Bench-Science 0.1은 79.3% 대 74.9%, Harvey LAB 2.0은 2219 대 2109 Elo입니다. Sonnet 5.6은 직전 Opus 5.5(AA 55, FrontierCode 47.3%)를 넘어섰고, AA 작업당 비용은 $7.89로 Opus 5.6($11.56)보다 쌉니다.</p>
+            </details>
+            <details>
+              <summary>5.5 세대에서 무엇이 달라졌나요?</summary>
+              <p class="faq-a">Opus 5.6은 FrontierCode 2.0 Main 47.3→57.6%, Terminal-Bench 4.1 69.2→73.0%, Terminal-Bench-Science 0.1 58.7→79.3%, AutomationBench 1.5 27.0→63.0%로 올랐고 AA 지능은 55→65입니다. Sonnet 5.6은 FrontierCode 42.2→52.1%, Terminal-Bench-Science 0.1 59.9→74.9%, AutomationBench 1.5 35.0→50.0%, AA 지능 52→59입니다. 다만 AA-Briefcase는 Opus 5.6 1758 Elo(Opus 5.5 1789), Sonnet 5.6 1732 Elo(Sonnet 5.5 1804)로 전작보다 낮아졌습니다.</p>
+            </details>
+            <details>
+              <summary>안전 분류기는 무엇을 막나요?</summary>
+              <p class="faq-a">두 모델 모두 생물학, 사이버보안, 일부 AI 연구(LLM 사전학습), 암호학·고급 수학 분야에서 위험 요청을 분류기가 걸러 이전 모델로 넘깁니다. Opus 5.6은 생물학에서 위험 임계선(CB-2)에 처음 도달해 생물학 요청이 Opus 5로, Sonnet 5.6의 생물학 요청은 Sonnet 5.5로 넘어갑니다. Opus 5.6의 LLM 사전학습 분류기 요청은 Opus 5.5로 넘어가며, Anthropic은 이 분류기가 전체 세션의 0.1% 미만에서 작동할 것으로 추정합니다. Anthropic은 안전장치를 다듬기 위해 Opus 5.6의 일반 공개를 늦췄다고 밝혔습니다.</p>
+            </details>
+            <details>
+              <summary>지금 사용자에게 가장 큰 변화는 무엇인가요?</summary>
+              <p class="faq-a">claude.ai 무료 사용자의 기본 모델이 Sonnet 5.6으로 바뀐 것과, 같은 가격에 Opus 5.6·Sonnet 5.6이 제공된다는 점입니다. 두 모델은 Claude Duet에 순차 적용되고, 새 아티팩트 Claude 3D Builds(베타)로 3D 모델을 만들어 정교화하고 3D 프린팅용으로 내보낼 수 있습니다. Anthropic은 Claude 헌법도 v2로 업데이트했습니다.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 8. 원 출처 ========== -->
+        <section class="card-block" aria-labelledby="sec-sources">
+          <div class="prose">
+            <h2 id="sec-sources">원 출처 · 원자료</h2>
+            <p>이 페이지의 모든 수치와 날짜는 아래 원 출처에서 확인한 내용입니다. 링크는 2026년 12월 22일 확인 기준입니다.</p>
+            <ul class="source-list">
+              <li>
+                <span class="src-org">Anthropic · 2026.12.21</span>
+                <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a>
+              </li>
+              <li>
+                <span class="src-org">Anthropic · Claude Docs</span>
+                <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview" target="_blank" rel="noopener">Claude Opus 5.6 — Claude Platform Docs</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/overview" target="_blank" rel="noopener">Claude Sonnet 5.6 — Claude Platform Docs</a>
+              </li>
+              <li>
+                <span class="src-org">Anthropic · 2026.12.21</span>
+                <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">Claude Opus 5.6 and Claude Sonnet 5.6 system card</a> · <a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Claude 변경 기록</a>
+              </li>
+              <li>
+                <span class="src-org">Anthropic · 2026.12.18</span>
+                <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Expanding our safeguards on AI research — Sam McCandlish</a> · <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">Updating Claude's constitution</a>
+              </li>
+              <li>
+                <span class="src-org">Artificial Analysis · 2026.12.21</span>
+                <a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2</a>
+              </li>
+              <li>
+                <span class="src-org">Artificial Analysis · 2026.12.18</span>
+                <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1" target="_blank" rel="noopener">Announcing Artificial Analysis Intelligence Index v5.1</a>
+              </li>
+              <li>
+                <span class="src-org">9to5Mac · 2026.12.21</span>
+                <a href="https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/" target="_blank" rel="noopener">Claude Opus 5.6 and Sonnet 5.6 bring coding upgrades</a>
+              </li>
+              <li>
+                <span class="src-org">TechCrunch · 2026.12.21</span>
+                <a href="https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/" target="_blank" rel="noopener">Anthropic releases new Sonnet and Opus models with enhanced 3D skills</a>
+              </li>
+              <li>
+                <span class="src-org">CNBC · 2026.12.21</span>
+                <a href="https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html" target="_blank" rel="noopener">Anthropic Claude Opus 5.6, Sonnet 5.6; OpenAI announces GPT-6.2 Cyber</a>
+              </li>
+              <li>
+                <span class="src-org">Amazon Bedrock · 2026.12.21</span>
+                <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html" target="_blank" rel="noopener">Claude Opus 5.6 모델 카드</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html" target="_blank" rel="noopener">Claude Sonnet 5.6 모델 카드</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ========== 9. 관련 읽을거리 ========== -->
+        <section class="card-block" aria-labelledby="sec-related">
+          <div class="prose">
+            <h2 id="sec-related">관련 읽을거리</h2>
+            <div class="related-grid">
+              <a class="related-link" href="../models.html">
+                <span class="rl-eyebrow">🧠 AI 모델 비교</span>
+                <span class="rl-title">Opus 5.6 · Sonnet 5.6 · GPT-6.3 Astra · Gemini 4 Neon 지표 바꿔 보기 →</span>
+              </a>
+              <a class="related-link" href="../milestones.html">
+                <span class="rl-eyebrow">AI 이정표</span>
+                <span class="rl-title">오늘의 AGI 도달 지수(67.6)와 Claude Opus 5.6·GPT-Ada 타임라인 보기 →</span>
+              </a>
+              <a class="related-link" href="../assistants.html">
+                <span class="rl-eyebrow">🤖 AI 비서 4종</span>
+                <span class="rl-title">클로드 듀엣을 포함한 국내 AI 비서 요금 계산기·후기 보드 →</span>
+              </a>
+              <a class="related-link" href="../quotes.html">
+                <span class="rl-eyebrow">리더들의 한마디</span>
+                <span class="rl-title">샘 올트먼·사티아 나델라 등 AI 리더들의 최신 발언 보기 →</span>
+              </a>
+              <a class="related-link" href="../index.html">
+                <span class="rl-eyebrow">오늘의 AI 여론</span>
+                <span class="rl-title">오늘의 투표에 답하고 AI 여론 피드 보기 →</span>
+              </a>
+            </div>
+            <div class="report-cta">
+              <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+              <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+              <span class="share-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 10. 주간 요약 구독 ========== -->
+        <section class="card-block subscribe-card" id="subscribe" aria-labelledby="subscribe-title">
+          <h2 class="subscribe-title" id="subscribe-title">✉️ 주 1회 요약 구독 · 이번 주 놓치면 아까운 AI 이슈 3개</h2>
+          <p class="subscribe-desc">매주 한 번, 꼭 봐야 할 AI 이슈 3개만 골라 메일로 보내드려요. 이메일 주소만 남겨 주세요.</p>
+          <form class="subscribe-form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="subscribeEmail">이메일 주소</label>
+            <div class="subscribe-row">
+              <input class="field-input subscribe-input" id="subscribeEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: you@example.com)" required>
+              <button class="subscribe-submit" id="subscribeSubmit" type="submit">구독하기</button>
+            </div>
+            <p class="subscribe-feedback" id="subscribeFeedback" role="status" aria-live="polite"></p>
+            <p class="subscribe-note">주간 요약 발송 목적으로만 이메일을 사용하며, 언제든 해지·삭제를 요청할 수 있습니다. <a href="../privacy.html">개인정보처리방침</a></p>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.22 · 수정·정정 요청은 <a href="../about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<script>
+/* Copy-link share buttons: copies the button's data-share-url or the current page URL. */
+(function () {
+  'use strict';
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function feedbackFor(btn) {
+    var box = btn.parentElement;
+    for (var i = 0; i < 3 && box; i++) {
+      var fb = box.querySelector('.share-feedback');
+      if (fb) return fb;
+      box = box.parentElement;
+    }
+    return null;
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.share-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-share-url') || (location.href.split('#')[0]);
+      var fb = feedbackFor(btn);
+      copyText(url).then(function () {
+        if (fb) { fb.textContent = '링크가 복사됐어요'; fb.className = 'share-feedback is-ok'; }
+        btn.classList.add('is-done');
+        window.setTimeout(function () { btn.classList.remove('is-done'); }, 1800);
+      }).catch(function () {
+        if (fb) { fb.textContent = '복사에 실패했어요. 주소창의 링크를 복사해 주세요.'; fb.className = 'share-feedback is-error'; }
+      });
+    });
+  });
+})();
+</script>
+<script>
+/* Weekly email subscription via Supabase REST (publishable apikey only; no Authorization header). */
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://fifakdyoevwbduheaxbt.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_YDXFQx15wJQGPHb1zbkpIQ_Tzj13ze_';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var form = document.getElementById('subscribeForm');
+  if (!form) return;
+  var input = document.getElementById('subscribeEmail');
+  var submitBtn = document.getElementById('subscribeSubmit');
+  var feedback = document.getElementById('subscribeFeedback');
+  var busy = false;
+
+  function setFeedback(text, kind) {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.className = 'subscribe-feedback' + (kind ? ' is-' + kind : '');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var email = (input.value || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) {
+      setFeedback('이메일 주소를 정확히 입력해 주세요. 예: you@example.com', 'error');
+      input.focus();
+      return;
+    }
+    busy = true;
+    submitBtn.disabled = true;
+    setFeedback('구독 신청 중…', '');
+
+    fetch(SUPABASE_URL + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: email })
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 204) {
+        form.reset();
+        setFeedback('구독 신청이 완료됐어요! 매주 엄선한 핵심 이슈만 보내드릴게요.', 'ok');
+        return;
+      }
+      return res.text().then(function (t) {
+        var code = '';
+        try { code = (JSON.parse(t) || {}).code || ''; } catch (e) {}
+        if (res.status === 409 || code === '23505') {
+          setFeedback('이미 구독 신청된 이메일이에요!', 'note');
+        } else if (code === '23514') {
+          setFeedback('이메일 주소 형식을 확인한 뒤 다시 시도해 주세요.', 'error');
+        } else {
+          setFeedback('구독 신청을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+        }
+      });
+    }).catch(function () {
+      setFeedback('네트워크 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+    }).then(function () {
+      busy = false;
+      submitBtn.disabled = false;
+    });
+  });
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
