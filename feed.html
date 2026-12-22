@@ -223,6 +223,11 @@ body .story.featured{background:#14181F radial-gradient(120% 140% at 100% 0%, #2
 .feedback-btn:active{transform:scale(.97);}
 @media (min-width:560px){ .foot{flex-direction:row; align-items:center; justify-content:space-between;} .actions > *{flex:0 0 auto; padding:0 16px;} }
 .foot-note{margin:0; font-size:12.5px; line-height:1.65; color:var(--quiet);}
+
+/* masthead date badge */
+.feed-masthead{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px;}
+.feed-masthead h1{margin:0;}
+.update-badge{display:inline-flex; align-items:center; padding:4px 10px; border-radius:999px; border:1px solid var(--accent-line); background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:700; line-height:1.25; letter-spacing:.005em; white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -254,7 +259,10 @@ body .story.featured{background:#14181F radial-gradient(120% 140% at 100% 0%, #2
   <main>
 
   <header class="masthead">
-    <h1>AI 여론 피드</h1>
+    <div class="feed-masthead">
+      <h1>AI 여론 피드</h1>
+      <time class="update-badge" datetime="2026-12-22">2026.12.22 업데이트</time>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="보기 선택">
