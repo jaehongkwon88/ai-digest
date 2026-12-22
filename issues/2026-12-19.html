@@ -319,11 +319,14 @@
     </div>
     <p class="poll-status" id="pollStatus" role="status" aria-live="polite"></p>
     <div class="poll-results" id="pollResults" aria-live="polite"></div>
-    <div class="poll-share-row">
-      <button class="share-card-btn" type="button" data-share-card>🖼️ 결과 카드 공유</button>
+    <div class="poll-actions" id="pollActions">
+      <p class="poll-actions-hint" id="pollActionsHint" role="status" aria-live="polite" hidden></p>
+      <div class="poll-action-row">
+        <button class="share-card-btn" type="button" data-share-card>🖼️ 결과 카드 공유</button>
+        <button class="poll-opinion-toggle" type="button" id="pollOpinionToggle" aria-expanded="false" aria-controls="pollOpinionForm">💬 한줄 의견 남기기</button>
+      </div>
     </div>
     <div class="poll-opinion" id="pollOpinion">
-      <button class="poll-jump-link poll-opinion-toggle" type="button" id="pollOpinionToggle" aria-expanded="false" aria-controls="pollOpinionForm">💬 이 주제에 한줄 의견 남기기</button>
       <form class="poll-opinion-form" id="pollOpinionForm" novalidate hidden>
         <label class="sr-only" for="pollOpinionBody">한줄 의견</label>
         <div class="poll-opinion-row">
@@ -1780,8 +1783,26 @@
     if (pollStatus) pollStatus.textContent = text;
   }
 
+  var pollActions = document.getElementById('pollActions');
+  var pollActionsHint = document.getElementById('pollActionsHint');
+
+  /* Post-vote action area: reveal the short guidance line and highlight the two
+     touch buttons (결과 카드 공유 · 한줄 의견 남기기) as soon as a vote is stored. */
+  function updatePollActions(voted) {
+    if (pollActions) pollActions.classList.toggle('is-voted', !!voted);
+    if (!pollActionsHint) return;
+    if (voted) {
+      pollActionsHint.textContent = '투표 완료! 결과 카드를 공유하거나 한 줄 의견을 남겨 보세요.';
+      pollActionsHint.hidden = false;
+    } else {
+      pollActionsHint.textContent = '';
+      pollActionsHint.hidden = true;
+    }
+  }
+
   function updatePollStatus() {
     var voted = storedVote();
+    updatePollActions(voted);
     if (pollError) {
       setPollStatus(pollError);
       return;

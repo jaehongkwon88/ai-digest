@@ -335,8 +335,12 @@
         </div>
         <p class="poll-status" id="pollStatus" role="status" aria-live="polite">투표 결과를 불러오는 중…</p>
         <div class="poll-results" id="pollResults" aria-live="polite"></div>
-        <div class="poll-share-row">
-          <button class="share-card-btn" type="button" data-share-card>🖼️ 결과 카드 공유</button>
+        <div class="poll-actions" id="pollActions">
+          <p class="poll-actions-hint" id="pollActionsHint" role="status" aria-live="polite" hidden></p>
+          <div class="poll-action-row">
+            <button class="share-card-btn" type="button" data-share-card>🖼️ 결과 카드 공유</button>
+            <a class="poll-opinion-toggle" href="#commentForm">💬 한줄 의견 남기기</a>
+          </div>
         </div>
       </article>
 
@@ -446,8 +450,26 @@
     if (pollStatus) pollStatus.textContent = text;
   }
 
+  var pollActions = document.getElementById('pollActions');
+  var pollActionsHint = document.getElementById('pollActionsHint');
+
+  /* Post-vote action area: reveal the short guidance line and highlight the two
+     touch buttons (결과 카드 공유 · 한줄 의견 남기기) as soon as a vote is stored. */
+  function updatePollActions(voted) {
+    if (pollActions) pollActions.classList.toggle('is-voted', !!voted);
+    if (!pollActionsHint) return;
+    if (voted) {
+      pollActionsHint.textContent = '투표 완료! 결과 카드를 공유하거나 한 줄 의견을 남겨 보세요.';
+      pollActionsHint.hidden = false;
+    } else {
+      pollActionsHint.textContent = '';
+      pollActionsHint.hidden = true;
+    }
+  }
+
   function updatePollStatus() {
     var voted = storedVote();
+    updatePollActions(voted);
     if (pollError) {
       setPollStatus(pollError);
       return;
