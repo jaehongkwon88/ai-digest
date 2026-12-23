@@ -2,8 +2,8 @@
  *
  * Policy:
  *  - HTML navigations: NETWORK-FIRST so today's news, poll counts and comments are never stale.
- *    When offline, falls back to the last cached copy of the page, then the cached home page,
- *    then a small built-in offline notice.
+ *    When offline, falls back to the last cached copy of the page. Uncached dated issues get
+ *    an offline notice; other pages fall back to cached home, then the offline notice.
  *  - Static same-origin assets (CSS, icons, logos, manifest): stale-while-revalidate
  *    (serve cache instantly, refresh it in the background).
  *  - Scripts and every cross-origin request (Supabase REST for polls/comments, AdSense, GA4)
@@ -97,6 +97,17 @@ self.addEventListener('fetch', function (event) {
       }).catch(function () {
         return caches.match(request).then(function (hit) {
           if (hit) return hit;
+          // Never display today's poll under an uncached historical issue URL.
+          if (/^\/issues\/\d{4}-\d{2}-\d{2}\.html$/.test(url.pathname)) {
+            var notice = OFFLINE_HTML
+              .replace('인터넷에 연결되면 AI Pulse의 오늘의 AI 여론을 다시 불러올 수 있습니다.',
+                '이 날짜의 이슈는 아직 저장되지 않았어요. 인터넷에 연결되면 다시 불러올 수 있습니다.')
+              .replace('href="/"', 'href="' + url.pathname + '"');
+            return new Response(notice, {
+              status: 200,
+              headers: { 'Content-Type': 'text/html; charset=utf-8' }
+            });
+          }
           return caches.match('/').then(function (rootHit) {
             if (rootHit) return rootHit;
             return new Response(OFFLINE_HTML, {
