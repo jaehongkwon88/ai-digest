@@ -11,7 +11,7 @@
  */
 'use strict';
 
-var VERSION = 'aipulse-sw-v10';
+var VERSION = 'aipulse-sw-v11';
 var STATIC_CACHE = VERSION + '-static';
 var HTML_CACHE = VERSION + '-html';
 
