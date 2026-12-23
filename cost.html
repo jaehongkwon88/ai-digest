@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JDTTR4Z5E4');
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>내 사용량으로 AI 요금 계산기 — 작업 한 번에 얼마? | 오늘의 AI 여론</title>
+<meta name="description" content="토큰 단가가 아니라 ‘작업 한 번’에 드는 비용(AA Cost per Task)으로 Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon·Helium, Kimi K3.2 Flash, Mistral 5 Flash·Nano 등 모델 8종의 월 요금을 비교하는 계산기. 월 작업 횟수와 예상 환율(1,450원)을 넣으면 월 비용·무료 범위·숨은 비용(Kimi 작업당 출력 277k 토큰)까지 바로 보여 줍니다.">
+<link rel="canonical" href="https://aipulse.kr/cost.html">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/cost.html">
+<meta property="og:title" content="내 사용량으로 AI 요금 계산기 — 작업 한 번에 얼마? | 오늘의 AI 여론">
+<meta property="og:description" content="토큰 단가가 아니라 ‘작업 한 번’에 드는 비용(AA Cost per Task)으로 Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon·Helium, Kimi K3.2 Flash, Mistral 5 Flash·Nano 등 모델 8종의 월 요금을 비교하는 계산기. 월 작업 횟수와 예상 환율(1,450원)을 넣으면 월 비용·무료 범위·숨은 비용(Kimi 작업당 출력 277k 토큰)까지 바로 보여 줍니다.">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Pulse — 오늘의 AI 여론">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 사용량으로 AI 요금 계산기 — 작업 한 번에 얼마? | 오늘의 AI 여론">
+<meta name="twitter:description" content="토큰 단가가 아니라 ‘작업 한 번’에 드는 비용(AA Cost per Task)으로 Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon·Helium, Kimi K3.2 Flash, Mistral 5 Flash·Nano 등 모델 8종의 월 요금을 비교하는 계산기. 월 작업 횟수와 예상 환율(1,450원)을 넣으면 월 비용·무료 범위·숨은 비용(Kimi 작업당 출력 277k 토큰)까지 바로 보여 줍니다.">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://aipulse.kr/cost.html#page",
+      "url": "https://aipulse.kr/cost.html",
+      "name": "내 사용량으로 AI 요금 계산기 — 작업 한 번에 얼마?",
+      "description": "토큰 단가가 아니라 ‘작업 한 번’에 드는 비용(AA Cost per Task)으로 Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon·Helium, Kimi K3.2 Flash, Mistral 5 Flash·Nano 등 모델 8종의 월 요금을 비교하는 계산기. 월 작업 횟수와 예상 환율(1,450원)을 넣으면 월 비용·무료 범위·숨은 비용(Kimi 작업당 출력 277k 토큰)까지 바로 보여 줍니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "mainEntity": {
+        "@id": "https://aipulse.kr/cost.html#calculator"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/cost.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 여론",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 요금 계산기",
+          "item": "https://aipulse.kr/cost.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://aipulse.kr/cost.html#cost-table",
+      "name": "모델별 AA 지능·단가·작업당 비용",
+      "numberOfItems": 9,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Mistral 5 Nano",
+          "url": "https://aipulse.kr/cost.html#cost-table"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mistral 5 Flash",
+          "url": "https://aipulse.kr/cost.html#cost-table"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kimi K3.2 Flash",
+          "url": "https://aipulse.kr/cost.html#cost-table"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Gemini Helium",
+          "url": "https://aipulse.kr/cost.html#cost-table"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Gemini 4 Neon",
+          "url": "https://aipulse.kr/cost.html#cost-table"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Claude Sonnet 5.6",
+          "url": "https://aipulse.kr/cost.html#cost-table"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "GPT-6.3 Astra",
+          "url": "https://aipulse.kr/cost.html#cost-table"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Claude Opus 5.6",
+          "url": "https://aipulse.kr/cost.html#cost-table"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Claude Fable 5.2",
+          "url": "https://aipulse.kr/cost.html#cost-table"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ===== AI 요금·작업당 비용 계산기 (cost.html) ===== */
+.cost-calc{margin-top:14px; padding:22px 18px 20px;}
+@media (min-width:720px){ .cost-calc{padding:26px 26px 22px;} }
+.cost-controls{display:flex; flex-direction:column; gap:16px; margin-top:16px;}
+.cost-group{min-width:0;}
+.calc-q{margin:0 0 8px; font-size:13.5px; font-weight:800; letter-spacing:-0.005em; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px;}
+.cost-count{display:inline-flex; align-items:center; min-height:26px; padding:0 10px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-size:13px; font-weight:800; white-space:nowrap;}
+.cost-range{display:block; width:100%; height:44px; margin:0; accent-color:var(--accent); cursor:pointer;}
+.cost-range-scale{display:flex; justify-content:space-between; margin:-6px 2px 0; font-size:11px; font-weight:600; color:var(--quiet);}
+.calc-chips{flex-wrap:wrap; overflow:visible; padding:2px 0; -webkit-mask-image:none; mask-image:none;}
+.calc-chips .chip{min-height:44px; padding:0 14px; font-size:13.5px;}
+.cost-guidance{margin:8px 0 0; padding:10px 12px; border-radius:12px; background:var(--fill); border:1px solid var(--line); font-size:12.5px; line-height:1.62;}
+.cost-summary{margin-top:16px; padding:16px 14px 14px; border-radius:16px; background:var(--accent-soft); border:1px solid var(--accent-line);}
+.cost-picked{margin:0; font-size:16.5px; line-height:1.45; font-weight:800; letter-spacing:-0.015em;}
+.cost-picked b{font-weight:800;}
+.cost-highlights{display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-top:10px;}
+@media (min-width:760px){ .cost-highlights{grid-template-columns:repeat(3,minmax(0,1fr));} }
+.cost-hl{display:flex; flex-direction:column; gap:1px; padding:10px 12px; border-radius:12px; background:var(--card); border:1px solid var(--line); min-width:0;}
+.cost-hl-k{font-size:11px; font-weight:800; color:var(--quiet); letter-spacing:.01em;}
+.cost-hl-v{font-size:13.5px; line-height:1.45; font-weight:800;}
+.cost-hl-v small{display:block; font-size:11.5px; font-weight:600; color:var(--quiet);}
+.cost-ref-line{margin:10px 0 0; font-size:12px; line-height:1.55; color:var(--quiet);}
+.cost-ref-line b{color:var(--text); font-weight:700;}
+.cost-list{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-top:12px;}
+@media (min-width:760px){ .cost-list{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.cost-item{display:flex; flex-direction:column; gap:3px; padding:14px 14px 12px; border-radius:16px; background:var(--fill); border:1px solid var(--line); min-width:0;}
+.cost-item.is-top{background:var(--card); border-color:var(--accent-line); box-shadow:0 0 0 1.5px var(--accent-line);}
+.cost-item.is-ref{background:var(--card); border-style:dashed;}
+.cost-item.is-hidden{display:none;}
+.cost-item-head{display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px;}
+.cost-rank{flex:none; display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--bar-muted); color:var(--text); font-size:11px; font-weight:800; white-space:nowrap;}
+.cost-item.is-top .cost-rank{background:var(--accent); color:var(--accent-ink);}
+.cost-name{margin:0; font-size:16px; line-height:1.3; font-weight:800; letter-spacing:-0.015em;}
+.cost-name small{margin-left:4px; font-size:11.5px; font-weight:600; color:var(--quiet); letter-spacing:0;}
+.cost-badge{margin-left:auto; flex:none; display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap; background:var(--card); border:1px solid var(--line); color:var(--quiet);}
+.cost-badge.is-ok{background:color-mix(in srgb, var(--dot-gn) 14%, var(--fill)); border-color:color-mix(in srgb, var(--dot-gn) 40%, var(--line)); color:var(--text);}
+.cost-badge.is-warn{background:color-mix(in srgb, var(--dot-news) 10%, var(--fill)); border-color:color-mix(in srgb, var(--dot-news) 36%, var(--line)); color:var(--text);}
+.cost-badge.is-top{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.cost-monthly{margin:2px 0 0; font-size:14.5px; line-height:1.35; font-weight:800;}
+.cost-monthly b{font-size:19px; letter-spacing:-0.02em;}
+.cost-monthly small{display:block; margin-top:1px; font-size:11.5px; font-weight:600; color:var(--quiet); line-height:1.5;}
+.cost-bar{height:8px; margin-top:6px; border-radius:999px; background:var(--bar-muted); overflow:hidden;}
+.cost-bar span{display:block; height:100%; border-radius:999px; background:var(--accent);}
+.cost-item.is-ref .cost-bar span{background:var(--quiet);}
+.cost-per{margin:6px 0 0; font-size:12.5px; line-height:1.55; font-weight:700;}
+.cost-note-item{margin:3px 0 0; font-size:11.5px; line-height:1.55; color:var(--quiet);}
+.cost-note{margin:14px 0 0; font-size:11.5px; line-height:1.6; color:var(--quiet);}
+.cost-note b{color:var(--text); font-weight:700;}
+.cost-note a{color:var(--text); font-weight:700; text-underline-offset:2px;}
+.cost-section{margin-top:16px; padding:22px 18px 20px;}
+@media (min-width:720px){ .cost-section{padding:26px 26px 22px;} }
+.cost-sec-lead{margin:8px 0 0; font-size:13.5px; line-height:1.66; color:var(--quiet);}
+.cost-sec-lead b{color:var(--text); font-weight:700;}
+.table-scroll{overflow-x:auto; margin-top:14px; -webkit-overflow-scrolling:touch;}
+.compare-table{width:100%; min-width:640px; border-collapse:collapse; font-size:13px; line-height:1.55;}
+.compare-table th, .compare-table td{padding:10px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
+.compare-table thead th{font-size:12px; font-weight:800; color:var(--quiet); white-space:nowrap;}
+.compare-table tbody th{font-weight:700; color:var(--quiet); white-space:nowrap;}
+.compare-table td b{font-weight:700;}
+.compare-table tr.is-ref td{color:var(--quiet);}
+.cost-note-box{margin-top:14px; padding:14px 14px 13px; border-radius:16px; background:var(--fill); border:1px solid var(--line); font-size:13px; line-height:1.66;}
+.cost-note-box .note-label{display:inline-flex; align-items:center; min-height:22px; padding:0 8px; margin-bottom:4px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-size:11px; font-weight:800; letter-spacing:.01em;}
+.cost-note-box b{font-weight:800;}
+.cost-note-box a{color:var(--text); font-weight:700; text-underline-offset:2px;}
+.cost-toc{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+.cost-toc a{display:inline-flex; align-items:center; min-height:44px; padding:0 15px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--text); font-size:13px; font-weight:700; text-decoration:none;}
+.cost-toc a:hover{background:var(--fill); border-color:var(--line-strong);}
+.cost-free-list{display:flex; flex-direction:column; gap:8px; margin:14px 0 0;}
+.cost-free-row{padding:12px 14px; border-radius:14px; background:var(--fill); border:1px solid var(--line); font-size:13px; line-height:1.62;}
+.cost-free-row b{display:block; font-size:14px; font-weight:800;}
+.cost-free-row .cf-k{display:inline-block; margin-top:3px; padding:1px 7px 0; border-radius:999px; background:var(--card); border:1px solid var(--line); font-size:11px; font-weight:800; color:var(--quiet);}
+.cost-src-list{margin:12px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; font-size:12.5px; line-height:1.55;}
+.cost-src-list a{color:var(--text); font-weight:700; text-underline-offset:2px;}
+.cost-foot-note{margin:18px 0 0; font-size:13px; line-height:1.65; color:var(--quiet);}
+.cost-foot-note a{color:var(--text); font-weight:600; text-underline-offset:2px;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="index.html">오늘의 여론</a>
+      <a href="feed.html">AI 여론 피드</a>
+      <a href="global.html">국가별 인식</a>
+      <a href="milestones.html">AI 이정표</a>
+      <a href="models.html">AI 모델 비교</a>
+      <a href="quotes.html">리더들의 한마디</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <header class="page-head">
+      <p class="eyebrow">AI COST PER TASK CALCULATOR · 2026.12.23</p>
+      <h1 class="page-title">내 사용량으로 AI 요금 계산기</h1>
+      <p class="page-lede">AI 요금은 토큰 단가만으로는 알 수 없어요. ‘작업 한 번’에 드는 비용(AA Cost per Task)으로 Claude Opus 5.6·GPT-6.3 Astra·Gemini·Kimi·Mistral 등 모델 8종의 월 요금을 비교해 보세요. 한국 구독형 AI 비서 4종은 <a href="assistants.html" style="color:var(--text);font-weight:700;text-underline-offset:2px;">AI 비서 요금 계산기</a>에서 다뤄요.</p>
+      <p class="page-meta">기준일 2026.12.23 · Artificial Analysis Intelligence Index v5.1 + 공개 단가 · 환율 1달러 = 1,450원 가정 · AI Pulse 편집</p>
+      <nav class="hub-links" aria-label="AI Pulse 기록·도구 4종">
+      <a href="incidents.html">🚨 AI 사고·오작동 기록부</a>
+      <a href="glossary.html">📖 AI 용어·벤치마크 사전</a>
+      <a href="cost.html" aria-current="page">🧮 AI 요금·작업당 비용 계산기</a>
+      <a href="changelog.html">📅 AI 가격·정책 변경 기록부</a>
+    </nav>
+    </header>
+
+    <nav class="cost-toc" aria-label="페이지 내 이동">
+      <a href="#calculator">🧮 월 비용 계산기</a>
+      <a href="#cost-table">📊 모델별 단가·작업당 비용</a>
+      <a href="#effort">🎚️ 추론 강도별 비용</a>
+      <a href="#hidden-cost">🕵️ 숨은 비용</a>
+      <a href="#free">🎁 무료로 어디까지</a>
+    </nav>
+
+    <!-- ===================== 계산기 ===================== -->
+    <section class="card cost-calc" id="calculator" aria-labelledby="calcTitle">
+      <p class="sec-eyebrow">COST PER TASK CALCULATOR</p>
+      <h2 class="sec-title" id="calcTitle">🧮 내 사용량으로 AI 요금 계산기</h2>
+      <p class="sec-sub">월 작업 횟수를 움직이면 모델별 예상 월 비용이 바로 바뀌어요. 계산식은 <b>월 작업 횟수 × 모델별 AA 작업당 비용</b>이고, 달러는 <b>1달러 = 1,450원</b>으로 환산했어요. AA 작업당 비용은 Artificial Analysis가 표준 과제로 잰 값이라, 내 작업 한 번과 똑같지는 않을 수 있어요(미검증).</p>
+
+      <div class="cost-controls">
+        <div class="cost-group">
+          <p class="calc-q" id="q-count">1. 한 달에 몇 번 작업하나요? <span class="cost-count" id="costCountLabel">월 50회</span></p>
+          <input type="range" id="costCount" class="cost-range" min="1" max="1000" step="1" value="50" aria-labelledby="q-count">
+          <div class="cost-range-scale" aria-hidden="true"><span>1회</span><span>500회</span><span>1,000회</span></div>
+          <div class="chips calc-chips" role="group" aria-label="월 작업 횟수 프리셋">
+            <button class="chip" type="button" data-count-preset="10" aria-pressed="false">가벼움 · 10회</button>
+            <button class="chip is-on" type="button" data-count-preset="50" aria-pressed="true">보통 · 50회</button>
+            <button class="chip" type="button" data-count-preset="200" aria-pressed="false">헤비 · 200회</button>
+          </div>
+        </div>
+        <div class="cost-group">
+          <p class="calc-q" id="q-type">2. 주로 어떤 작업인가요?</p>
+          <div class="chips calc-chips" role="group" aria-labelledby="q-type">
+            <button class="chip is-on" type="button" data-task-type="code" aria-pressed="true">💻 코딩·에이전트</button>
+            <button class="chip" type="button" data-task-type="doc" aria-pressed="false">📄 문서 분석·요약</button>
+            <button class="chip" type="button" data-task-type="bulk" aria-pressed="false">🗂️ 대량 분류·추출</button>
+          </div>
+          <p class="cost-guidance" id="costGuidance">코딩·에이전트 — 여러 단계를 거쳐 과제를 끝내는 작업이에요. AA 작업당 비용은 이런 장기 과제를 기준으로 잰 값이라, 가벼운 질문 한 번은 실제로 더 적게 들 수 있어요(미검증).</p>
+        </div>
+      </div>
+
+      <div class="cost-summary" id="costSummary" aria-live="polite">
+        <p class="cost-picked" id="costHeadline">월 50회면 대안 8종 중 가장 싼 Mistral 5 Nano가 42,050원, 가장 비싼 Claude Opus 5.6은 838,100원이에요.</p>
+        <div class="cost-highlights">
+          <div class="cost-hl"><span class="cost-hl-k">대안 8종 중 최저</span><span class="cost-hl-v" id="hlCheap">Mistral 5 Nano · 42,050원<small>AA 33 · 작업당 $0.58</small></span></div>
+          <div class="cost-hl"><span class="cost-hl-k">AA 지능 1위</span><span class="cost-hl-v" id="hlSmart">Claude Opus 5.6 · 838,100원<small>AA 64.8 · 작업당 $11.56</small></span></div>
+          <div class="cost-hl"><span class="cost-hl-k">중급 지능 최저 비용</span><span class="cost-hl-v" id="hlValue">Gemini Helium · 275,500원<small>AA 55(xhigh) · 작업당 $3.80</small></span></div>
+        </div>
+        <p class="cost-ref-line" id="costRefLine">참고 · Claude Fable 5.2(AA 61.6)는 같은 50회에 <b>2,365,675원</b>이에요. GPT-6.3 Astra와 단가($8/$40)는 같지만 작업당 비용이 4배예요.</p>
+      </div>
+
+      <div class="cost-list" id="costList">
+      <article class="cost-item is-top" data-model="mistral-5-nano" data-cpt="0.58" data-alt="1">
+        <div class="cost-item-head"><span class="cost-rank">1</span><h3 class="cost-name">Mistral 5 Nano<small>Mistral (오픈웨이트) · AA 33 (max)</small></h3><span class="cost-badge is-ok">대안 최저 비용</span></div>
+        <p class="cost-monthly">월 약 <b>42,050원</b> <small>$29.00 · 작업당 0.58달러 × 50회</small></p>
+        <div class="cost-bar" aria-hidden="true"><span style="width:1.8%"></span></div>
+        <p class="cost-per">작업당 $0.58 · 입력/출력 $0.105 / $0.30 (1M 토큰) · 컨텍스트 1M</p>
+        <p class="cost-note-item">Mistral · 2026.12.17 프리뷰 · 95B 총·7B 활성 · 캐시 입력 $0.0125</p>
+      </article>
+      <article class="cost-item" data-model="mistral-5-flash" data-cpt="0.99" data-alt="1">
+        <div class="cost-item-head"><span class="cost-rank">2</span><h3 class="cost-name">Mistral 5 Flash<small>Mistral (오픈웨이트) · AA 37 (max)</small></h3><span class="cost-badge ">오픈웨이트</span></div>
+        <p class="cost-monthly">월 약 <b>71,775원</b> <small>$49.50 · 작업당 0.99달러 × 50회</small></p>
+        <div class="cost-bar" aria-hidden="true"><span style="width:3.0%"></span></div>
+        <p class="cost-per">작업당 $0.99 · 입력/출력 $0.21 / $0.60 (1M 토큰) · 컨텍스트 1M</p>
+        <p class="cost-note-item">Mistral · 2026.12.17 프리뷰 · 422B 총·24B 활성 · 캐시 입력 $0.025</p>
+      </article>
+      <article class="cost-item" data-model="kimi-k3-2-flash" data-cpt="1.54" data-alt="1">
+        <div class="cost-item-head"><span class="cost-rank">3</span><h3 class="cost-name">Kimi K3.2 Flash<small>Moonshot (Kimi) · AA 43 (max)</small></h3><span class="cost-badge is-warn">⚠ 과다 출력 주의</span></div>
+        <p class="cost-monthly">월 약 <b>111,650원</b> <small>$77.00 · 작업당 1.54달러 × 50회</small></p>
+        <div class="cost-bar" aria-hidden="true"><span style="width:4.7%"></span></div>
+        <p class="cost-per">작업당 $1.54 · 입력/출력 $0.30 / $1.20 (1M 토큰) · 컨텍스트 1M</p>
+        <p class="cost-note-item">Moonshot · 2026.12.22 · 작업당 출력 277k 토큰 · API·가중치 수주 내 공개</p>
+      </article>
+      <article class="cost-item" data-model="gemini-helium" data-cpt="3.8" data-alt="1">
+        <div class="cost-item-head"><span class="cost-rank">4</span><h3 class="cost-name">Gemini Helium<small>Google · AA 55 (xhigh)</small></h3><span class="cost-badge is-ok">중급 지능 최저 비용</span></div>
+        <p class="cost-monthly">월 약 <b>275,500원</b> <small>$190.00 · 작업당 3.80달러 × 50회</small></p>
+        <div class="cost-bar" aria-hidden="true"><span style="width:11.6%"></span></div>
+        <p class="cost-per">작업당 $3.80 · 입력/출력 $1.50 / $7.50 (1M 토큰) · 컨텍스트 1M</p>
+        <p class="cost-note-item">Google · 2026.12.18 · Claude Opus 5.5와 동급 지능, 작업당 약 1/3 비용</p>
+      </article>
+      <article class="cost-item" data-model="gemini-4-neon" data-cpt="7.52" data-alt="1">
+        <div class="cost-item-head"><span class="cost-rank">5</span><h3 class="cost-name">Gemini 4 Neon<small>Google · AA 59.1</small></h3><span class="cost-badge ">초장문 컨텍스트</span></div>
+        <p class="cost-monthly">월 약 <b>545,200원</b> <small>$376.00 · 작업당 7.52달러 × 50회</small></p>
+        <div class="cost-bar" aria-hidden="true"><span style="width:23.0%"></span></div>
+        <p class="cost-per">작업당 $7.52 · 입력/출력 $3 / $15 (1M 토큰) · 컨텍스트 1,048,576</p>
+        <p class="cost-note-item">Google · 2026.11.18 · 최대 출력 65,536 · 캐시 입력 $0.15 · 배치 $1.50/$7.50</p>
+      </article>
+      <article class="cost-item" data-model="sonnet-5-6" data-cpt="7.89" data-alt="1">
+        <div class="cost-item-head"><span class="cost-rank">6</span><h3 class="cost-name">Claude Sonnet 5.6<small>Anthropic · AA 59.1</small></h3><span class="cost-badge is-ok">무료 기본 모델</span></div>
+        <p class="cost-monthly">월 약 <b>572,025원</b> <small>$394.50 · 작업당 7.89달러 × 50회</small></p>
+        <div class="cost-bar" aria-hidden="true"><span style="width:24.2%"></span></div>
+        <p class="cost-per">작업당 $7.89 · 입력/출력 $2 / $10 (1M 토큰) · 컨텍스트 1M</p>
+        <p class="cost-note-item">Anthropic · 2026.12.21 · claude.ai 무료 플랜 기본 · High $1.40 · Low $0.56</p>
+      </article>
+      <article class="cost-item" data-model="gpt-6-3-astra" data-cpt="8.06" data-alt="1">
+        <div class="cost-item-head"><span class="cost-rank">7</span><h3 class="cost-name">GPT-6.3 Astra<small>OpenAI · AA 61.5</small></h3><span class="cost-badge ">과학·물리 1위</span></div>
+        <p class="cost-monthly">월 약 <b>584,350원</b> <small>$403.00 · 작업당 8.06달러 × 50회</small></p>
+        <div class="cost-bar" aria-hidden="true"><span style="width:24.7%"></span></div>
+        <p class="cost-per">작업당 $8.06 · 입력/출력 $8 / $40 (1M 토큰) · 컨텍스트 1,050,000</p>
+        <p class="cost-note-item">OpenAI · 2026.12.11 · 272K 초과 요청은 $16/$60 · 캐시 입력 $0.40</p>
+      </article>
+      <article class="cost-item" data-model="opus-5-6" data-cpt="11.56" data-alt="1">
+        <div class="cost-item-head"><span class="cost-rank">8</span><h3 class="cost-name">Claude Opus 5.6<small>Anthropic · AA 64.8 (1위)</small></h3><span class="cost-badge is-top">AA 지능 1위</span></div>
+        <p class="cost-monthly">월 약 <b>838,100원</b> <small>$578.00 · 작업당 11.56달러 × 50회</small></p>
+        <div class="cost-bar" aria-hidden="true"><span style="width:35.4%"></span></div>
+        <p class="cost-per">작업당 $11.56 · 입력/출력 $4 / $20 (1M 토큰) · 컨텍스트 1M</p>
+        <p class="cost-note-item">Anthropic · 2026.12.21 · Terminal-Bench 4.1 73.0% · LLM 사전학습 분류기 적용</p>
+      </article>
+      <article class="cost-item is-ref" data-model="fable-5-2" data-cpt="32.63" data-alt="0">
+        <div class="cost-item-head"><span class="cost-rank">참고</span><h3 class="cost-name">Claude Fable 5.2<small>Anthropic · AA 61.6</small></h3><span class="cost-badge is-ref">참고 · 최고 비용</span></div>
+        <p class="cost-monthly">월 약 <b>2,365,675원</b> <small>$1,631.50 · 작업당 32.63달러 × 50회</small></p>
+        <div class="cost-bar" aria-hidden="true"><span style="width:100.0%"></span></div>
+        <p class="cost-per">작업당 $32.63 · 입력/출력 $8 / $40 (1M 토큰) · 컨텍스트 —</p>
+        <p class="cost-note-item">참고 모델 · 2026.11.09 · HLE-Diamond 80.2% 1위 · GPT-6.3 Astra와 단가는 같지만 작업당 4배</p>
+      </article>
+      </div>
+
+      <p class="cost-note"><b>계산 기준:</b> Artificial Analysis Intelligence Index v5.1과 AA 작업당 비용(2026.12.18 개편 · 2026.12.21 Opus 5.6·Sonnet 5.6 반영 · 2026.12.22 Kimi·Mistral 5 반영), 각 개발사 공개 단가를 2026.12.23에 확인해 정리했어요. 단가는 100만 토큰당 미국 달러예요. 환율은 <b>1달러 = 1,450원 가정</b>이라 실제 청구액은 카드사 환율·부가세에 따라 달라요(미검증). 모델 가격·정책은 자주 바뀌니 결제 전에 공식 요금 페이지를 다시 확인하세요. <a href="#cost-table">모델별 단가 표</a>와 <a href="changelog.html">가격·정책 변경 기록부</a>도 함께 보세요.</p>
+    </section>
+
+    <!-- ===================== 단가·작업당 비용 표 ===================== -->
+    <section class="card cost-section" id="cost-table" aria-labelledby="tblTitle">
+      <p class="sec-eyebrow">COST PER TASK · 2026.12.23</p>
+      <h2 class="sec-title" id="tblTitle">📊 모델별 단가와 작업당 비용</h2>
+      <p class="cost-sec-lead"><b>한눈에:</b> 대안 모델 8종은 작업당 $0.58(Mistral 5 Nano)부터 $11.56(Claude Opus 5.6)까지 20배 차이가 나요. 단가가 같아도 작업당 비용이 4배 차이 나는 모델(Fable 5.2 vs GPT-6.3 Astra)도 있어요.</p>
+      <p class="cost-sec-lead">Artificial Analysis Intelligence Index v5.1과 공개 단가를 같은 기준으로 놓았어요. ‘작업당 비용’은 AA가 잰 표준 과제 1회 비용이고, 작업 시간은 AA가 측정한 값이에요. Kimi K3.2 Flash는 AA 페이지에 ‘공개 API 없음’으로 표기돼 작업 시간이 아직 측정되지 않았어요.</p>
+      <p class="cost-sec-lead" style="font-size:12px;">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <caption class="sr-only">모델별 Artificial Analysis 지능 지수, 단가, 작업당 비용 비교</caption>
+          <thead>
+            <tr><th scope="col">모델</th><th scope="col">제공사</th><th scope="col">AA 지능 v5.1</th><th scope="col">입력 / 출력 (1M)</th><th scope="col">작업당 비용</th><th scope="col">컨텍스트</th><th scope="col">메모</th></tr>
+          </thead>
+          <tbody>
+<tr><td><b>Mistral 5 Nano</b></td><td>Mistral (오픈웨이트)</td><td>33 <span style="font-weight:600;color:var(--quiet)">(max)</span></td><td>$0.105 / $0.30</td><td><b>$0.58</b></td><td>1M</td><td>Mistral · 2026.12.17 프리뷰 · 95B 총·7B 활성 · 캐시 입력 $0.0125</td></tr>
+<tr><td><b>Mistral 5 Flash</b></td><td>Mistral (오픈웨이트)</td><td>37 <span style="font-weight:600;color:var(--quiet)">(max)</span></td><td>$0.21 / $0.60</td><td><b>$0.99</b></td><td>1M</td><td>Mistral · 2026.12.17 프리뷰 · 422B 총·24B 활성 · 캐시 입력 $0.025</td></tr>
+<tr><td><b>Kimi K3.2 Flash</b></td><td>Moonshot (Kimi)</td><td>43 <span style="font-weight:600;color:var(--quiet)">(max)</span></td><td>$0.30 / $1.20</td><td><b>$1.54</b></td><td>1M</td><td>Moonshot · 2026.12.22 · 작업당 출력 277k 토큰 · API·가중치 수주 내 공개 · 작업 시간 미측정</td></tr>
+<tr><td><b>Gemini Helium</b></td><td>Google</td><td>55 <span style="font-weight:600;color:var(--quiet)">(xhigh)</span></td><td>$1.50 / $7.50</td><td><b>$3.80</b></td><td>1M</td><td>Google · 2026.12.18 · Claude Opus 5.5와 동급 지능, 작업당 약 1/3 비용</td></tr>
+<tr><td><b>Gemini 4 Neon</b></td><td>Google</td><td>59.1</td><td>$3 / $15</td><td><b>$7.52</b></td><td>1,048,576</td><td>Google · 2026.11.18 · 최대 출력 65,536 · 캐시 입력 $0.15 · 배치 $1.50/$7.50</td></tr>
+<tr><td><b>Claude Sonnet 5.6</b></td><td>Anthropic</td><td>59.1</td><td>$2 / $10</td><td><b>$7.89</b></td><td>1M</td><td>Anthropic · 2026.12.21 · claude.ai 무료 플랜 기본 · High $1.40 · Low $0.56</td></tr>
+<tr><td><b>GPT-6.3 Astra</b></td><td>OpenAI</td><td>61.5</td><td>$8 / $40</td><td><b>$8.06</b></td><td>1,050,000</td><td>OpenAI · 2026.12.11 · 272K 초과 요청은 $16/$60 · 캐시 입력 $0.40 · 작업 시간 16.3분</td></tr>
+<tr><td><b>Claude Opus 5.6</b></td><td>Anthropic</td><td>64.8 <span style="font-weight:600;color:var(--quiet)">(1위)</span></td><td>$4 / $20</td><td><b>$11.56</b></td><td>1M</td><td>Anthropic · 2026.12.21 · Terminal-Bench 4.1 73.0% · LLM 사전학습 분류기 적용 · 작업 시간 26.2분</td></tr>
+<tr class="is-ref"><td><b>Claude Fable 5.2</b></td><td>Anthropic</td><td>61.6</td><td>$8 / $40</td><td><b>$32.63</b></td><td>—</td><td>참고 모델 · 2026.11.09 · HLE-Diamond 80.2% 1위 · GPT-6.3 Astra와 단가는 같지만 작업당 4배</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-line">대안 8종 = Claude Opus 5.6 · GPT-6.3 Astra · Claude Sonnet 5.6 · Gemini 4 Neon · Gemini Helium · Kimi K3.2 Flash · Mistral 5 Flash · Mistral 5 Nano. Claude Fable 5.2·Opus 5.5는 참고 행이에요. Opus 5.6·Sonnet 5.6·Astra·Neon·Helium·Kimi K3.2 Flash·Mistral 5는 각 모델의 최고 추론 강도 설정 값이에요.</p>
+    </section>
+
+    <!-- ===================== 추론 강도별 비용 ===================== -->
+    <section class="card cost-section" id="effort" aria-labelledby="effortTitle">
+      <p class="sec-eyebrow">EFFORT &amp; COST</p>
+      <h2 class="sec-title" id="effortTitle">🎚️ 같은 모델도 ‘얼마나 생각하나’에 따라 가격이 달라요</h2>
+      <p class="cost-sec-lead">추론 강도(effort)를 낮추면 싸고 빠르고, 높이면 비싸고 꼼꼼해져요. Sonnet 5.6은 low $0.56에서 max $7.89까지 14배 차이가 나요. Opus 5.6은 xhigh에서 AA 62점을 작업당 $3.35에 내 Fable 5.2($32.63)의 약 10% 비용으로 같은 지능대를 맞춰요.</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <caption class="sr-only">모델·추론 강도별 AA 지능과 작업당 비용</caption>
+          <thead><tr><th scope="col">모델 · 추론 강도</th><th scope="col">AA 지능 v5.1</th><th scope="col">작업당 비용</th><th scope="col">작업 시간</th></tr></thead>
+          <tbody>
+<tr><td><b>Claude Opus 5.6 · max</b></td><td>64.8</td><td>$11.56</td><td>26.2분</td></tr>
+<tr><td><b>Claude Opus 5.6 · xhigh</b></td><td>62</td><td>$3.35</td><td>—</td></tr>
+<tr><td><b>Claude Fable 5.2 · max</b></td><td>61.6</td><td>$32.63</td><td>—</td></tr>
+<tr><td><b>Claude Sonnet 5.6 · max</b></td><td>59.1</td><td>$7.89</td><td>—</td></tr>
+<tr><td><b>Claude Sonnet 5.6 · high</b></td><td>54</td><td>$1.40</td><td>—</td></tr>
+<tr><td><b>Claude Sonnet 5.6 · low</b></td><td>46</td><td>$0.56</td><td>2.6분</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-line">출처: Artificial Analysis (2026.12.21) · Anthropic Claude 5.6 발표 (2026.12.21) · <a href="reports/claude-opus-5-6-vs-sonnet-5-6-2026.html#sec-price" style="color:var(--text);font-weight:700;text-underline-offset:2px;">Opus 5.6 vs Sonnet 5.6 가격표</a></p>
+    </section>
+
+    <!-- ===================== 숨은 비용 ===================== -->
+    <section class="card cost-section" id="hidden-cost" aria-labelledby="hiddenTitle">
+      <p class="sec-eyebrow">HIDDEN COST</p>
+      <h2 class="sec-title" id="hiddenTitle">🕵️ 단가가 싸도 작업당 비용이 오르는 이유 — Kimi K3.2 Flash</h2>
+      <p class="takeaway"><span class="takeaway-label">한눈에</span>Kimi K3.2 Flash는 입력 단가 $0.30으로 Sonnet 5.6($2)의 6.7분의 1이에요. 그런데 작업당 출력 토큰이 277k라 작업당 비용은 $1.54가 돼요. 같은 지능대의 Sonnet 5.6 Low effort(AA 46점)는 작업당 $0.56이에요.</p>
+      <div class="cost-note-box">
+        <span class="note-label">Kimi K3.2 Flash — 싸지만 말이 많다</span>
+        1M 컨텍스트와 이미지·영상 입력을 지원하고, 가격은 입력 $0.30·출력 $1.20(캐시 입력 $0.006)이에요. AA 지능은 43으로 Kimi K3.1 Pro·MiniMax M4와 동점이지만, 작업당 출력 토큰이 <b>277k</b>로 K3.1 Pro의 약 3.4배라 작업당 비용은 <b>$1.54</b>가 됩니다. 문샷도 “과하게 설명하고 과하게 생각하는 경향”을 알려진 한계로 밝혔어요.
+      </div>
+      <div class="cost-note-box">
+        <span class="note-label">단가가 같아도 4배 차이 — Fable 5.2 vs GPT-6.3 Astra</span>
+        두 모델 모두 입력 $8·출력 $40(1M 토큰당)으로 단가가 같아요. 그런데 AA 작업당 비용은 <b>Claude Fable 5.2 $32.63</b>, <b>GPT-6.3 Astra $8.06</b>이에요. 같은 단가라도 작업 한 번에 쓰는 토큰 양이 다르면 실제 지갑에서 나가는 돈이 4배 차이 난다는 뜻이에요.
+      </div>
+      <div class="cost-note-box">
+        <span class="note-label">같은 지능대 비교 — Kimi K3.2 Flash vs Sonnet 5.6 Low</span>
+        Kimi K3.2 Flash는 AA 43(max)·작업당 $1.54, Claude Sonnet 5.6은 Low effort AA 46·작업당 $0.56·작업 시간 2.6분이에요. Kimi가 3점 낮은 지능인데 작업당 비용은 약 2.7배 비싸요. 단가만 보고 고르면 놓치기 쉬운 부분이에요.
+      </div>
+      <p class="note-line">출처: <a href="https://artificialanalysis.ai/models/kimi-k3-2-flash" target="_blank" rel="noopener" style="color:var(--text);font-weight:700;text-underline-offset:2px;">Artificial Analysis · Kimi K3.2 Flash ↗</a> · <a href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank" rel="noopener" style="color:var(--text);font-weight:700;text-underline-offset:2px;">Kimi 발표 (2026.12.22) ↗</a> · <a href="reports/declaude-anthropic-safeguards-2026.html" style="color:var(--text);font-weight:700;text-underline-offset:2px;">deClaude 사태 총정리 리포트</a></p>
+    </section>
+
+    <!-- ===================== 무료 범위 ===================== -->
+    <section class="card cost-section" id="free" aria-labelledby="freeTitle">
+      <p class="sec-eyebrow">FREE TIER &amp; LIMITS</p>
+      <h2 class="sec-title" id="freeTitle">🎁 무료로 어디까지 되나</h2>
+      <p class="cost-sec-lead"><b>한눈에:</b> claude.ai 무료 플랜은 이제 Sonnet 5.6이 기본이고 Opus 5.6은 유료예요. Anthropic API는 무료 등급이 없어요. 이 페이지에서 확인하지 못한 무료 한도는 ‘미검증’으로 표시했어요.</p>
+      <div class="cost-free-list">
+      <div class="cost-free-row"><b>claude.ai (Claude 앱)</b><span class="cf-k">무료</span> 무료 플랜 기본 모델 Claude Sonnet 5.6 <span class="cf-k">유료·주의</span> Claude Opus 5.6은 유료 플랜. 12.21~1.3 유료 플랜 사용 한도 최대 2배·리셋 1회(일부 국가 제외)</div>
+      <div class="cost-free-row"><b>Claude API (Anthropic)</b><span class="cf-k">무료</span> 무료 등급 없음 <span class="cf-k">유료·주의</span> Opus $4/$20 · Sonnet $2/$10. Opus 5.6은 zero data retention 자격 조직이 아니면 30일 보관 필요(아니면 400 오류)</div>
+      <div class="cost-free-row"><b>GPT-6.3 Astra (OpenAI)</b><span class="cf-k">무료</span> 이 페이지에서 확인 안 됨(미검증) <span class="cf-k">유료·주의</span> $8/$40 · 272K 토큰 초과 요청 $16/$60</div>
+      <div class="cost-free-row"><b>Gemini 4 Neon · Helium (Google)</b><span class="cf-k">무료</span> 이 페이지에서 확인 안 됨(미검증) <span class="cf-k">유료·주의</span> Neon $3/$15 · 캐시 $0.15 · 배치 $1.50/$7.50 / Helium $1.50/$7.50 · 작업당 $3.80</div>
+      <div class="cost-free-row"><b>Kimi K3.2 Flash (Moonshot)</b><span class="cf-k">무료</span> Kimi.ai · Kimi 앱 · Kimi Work · Kimi Code에서 사용 가능 <span class="cf-k">유료·주의</span> API와 가중치는 수주 내 공개 예정. $0.30/$1.20 · 작업당 $1.54</div>
+      <div class="cost-free-row"><b>Mistral 5 Flash · Nano</b><span class="cf-k">무료</span> 오픈웨이트(수정 MIT 라이선스)로 공개 — 가중치를 내려받아 직접 돌릴 수 있음 <span class="cf-k">유료·주의</span> 프리뷰. Flash $0.21/$0.60 · Nano $0.105/$0.30 · 1M 컨텍스트</div>
+      <div class="cost-free-row"><b>GPT-Ada (OpenAI Voyager)</b><span class="cf-k">무료</span> 무료 공개 없음 — 초대받은 기업·연구기관만 <span class="cf-k">유료·주의</span> 가격 미공개 · 안전 등급 사이버보안 Critical</div>
+      <div class="cost-free-row"><b>Muse Glimmer 1.5 (Meta)</b><span class="cf-k">무료</span> 오픈웨이트 Apache 2.0 · 30B <span class="cf-k">유료·주의</span> AA 31(xhigh) · AA-Omniscience 지식 정확도 21%로 낮은 편</div>
+      </div>
+      <p class="note-line">출처: Anthropic Claude 5.6 발표(2026.12.21) · Claude Platform Docs · <a href="reports/claude-opus-5-6-vs-sonnet-5-6-2026.html#sec-free" style="color:var(--text);font-weight:700;text-underline-offset:2px;">Opus 5.6 vs Sonnet 5.6 · 무료로 어디까지 되나</a> · <a href="models.html" style="color:var(--text);font-weight:700;text-underline-offset:2px;">AI 모델 비교</a> · <a href="changelog.html#ch-free-sonnet" style="color:var(--text);font-weight:700;text-underline-offset:2px;">변경 기록 · 무료 기본 모델</a></p>
+      <p class="cost-sec-lead" style="margin-top:14px;">한국에서 쓰는 구독형 AI 비서(피클 · 메타 뮤즈 · 클로드 듀엣 · 챗GPT 닷츠)의 요금은 <a href="assistants.html" style="color:var(--text);font-weight:700;text-underline-offset:2px;">AI 비서 4종 실사용 후기 · 요금 계산기 →</a>에서 비교해요.</p>
+    </section>
+
+    <p class="cost-foot-note">이 계산기는 <a href="models.html">AI 모델 비교</a>와 <a href="reports/declaude-anthropic-safeguards-2026.html">deClaude 사태 총정리 리포트</a>에 실린 공개 수치만 사용해요. 가격·한도·정책을 바꾸는 새 소식은 <a href="changelog.html">AI 가격·정책 변경 기록부</a>에 날짜별로 쌓고, AI 사고는 <a href="incidents.html">AI 사고·오작동 기록부</a>에 모아요. 정정 요청은 <a href="about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="index.html">오늘의 여론</a>
+      <a href="feed.html">AI 여론 피드</a>
+      <a href="global.html">국가별 인식</a>
+      <a href="milestones.html">AI 이정표</a>
+      <a href="models.html">AI 모델 비교</a>
+      <a href="quotes.html">리더들의 한마디</a>
+      <a href="incidents.html">AI 사고 기록부</a>
+      <a href="glossary.html">AI 용어 사전</a>
+      <a href="cost.html">AI 요금 계산기</a>
+      <a href="changelog.html">가격·정책 변경</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.23 · 수정·정정 요청은 <a href="about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+
+
+<!-- Floating quick-scroll buttons (top / bottom) for mobile reading -->
+<div class="quick-scroll" id="quickScroll" aria-label="빠른 이동">
+  <button class="quick-scroll-btn" type="button" id="quickScrollTop" aria-label="맨 위로 이동" title="맨 위로">↑</button>
+  <button class="quick-scroll-btn" type="button" id="quickScrollBottom" aria-label="맨 아래로 이동" title="맨 아래로">↓</button>
+</div>
+<script>
+/* AI 요금 계산기 — 월 작업 횟수 × AA 작업당 비용 */
+(function () {
+  'use strict';
+  var MODELS = [{"id": "opus-5-6", "name": "Claude Opus 5.6", "org": "Anthropic", "aa": "64.8", "aaNote": "1위", "price": "$4 / $20", "cpt": 11.56, "time": "26.2분", "ctx": "1M", "badge": "AA 지능 1위", "badgeClass": "is-top", "note": "Anthropic · 2026.12.21 · Terminal-Bench 4.1 73.0% · LLM 사전학습 분류기 적용", "alt": true}, {"id": "gpt-6-3-astra", "name": "GPT-6.3 Astra", "org": "OpenAI", "aa": "61.5", "aaNote": "", "price": "$8 / $40", "cpt": 8.06, "time": "16.3분", "ctx": "1,050,000", "badge": "과학·물리 1위", "badgeClass": "", "note": "OpenAI · 2026.12.11 · 272K 초과 요청은 $16/$60 · 캐시 입력 $0.40", "alt": true}, {"id": "sonnet-5-6", "name": "Claude Sonnet 5.6", "org": "Anthropic", "aa": "59.1", "aaNote": "", "price": "$2 / $10", "cpt": 7.89, "time": "—", "ctx": "1M", "badge": "무료 기본 모델", "badgeClass": "is-ok", "note": "Anthropic · 2026.12.21 · claude.ai 무료 플랜 기본 · High $1.40 · Low $0.56", "alt": true}, {"id": "gemini-4-neon", "name": "Gemini 4 Neon", "org": "Google", "aa": "59.1", "aaNote": "", "price": "$3 / $15", "cpt": 7.52, "time": "—", "ctx": "1,048,576", "badge": "초장문 컨텍스트", "badgeClass": "", "note": "Google · 2026.11.18 · 최대 출력 65,536 · 캐시 입력 $0.15 · 배치 $1.50/$7.50", "alt": true}, {"id": "gemini-helium", "name": "Gemini Helium", "org": "Google", "aa": "55", "aaNote": "xhigh", "price": "$1.50 / $7.50", "cpt": 3.8, "time": "—", "ctx": "1M", "badge": "중급 지능 최저 비용", "badgeClass": "is-ok", "note": "Google · 2026.12.18 · Claude Opus 5.5와 동급 지능, 작업당 약 1/3 비용", "alt": true}, {"id": "kimi-k3-2-flash", "name": "Kimi K3.2 Flash", "org": "Moonshot (Kimi)", "aa": "43", "aaNote": "max", "price": "$0.30 / $1.20", "cpt": 1.54, "time": "미측정", "ctx": "1M", "badge": "⚠ 과다 출력 주의", "badgeClass": "is-warn", "note": "Moonshot · 2026.12.22 · 작업당 출력 277k 토큰 · API·가중치 수주 내 공개", "alt": true}, {"id": "mistral-5-flash", "name": "Mistral 5 Flash", "org": "Mistral (오픈웨이트)", "aa": "37", "aaNote": "max", "price": "$0.21 / $0.60", "cpt": 0.99, "time": "—", "ctx": "1M", "badge": "오픈웨이트", "badgeClass": "", "note": "Mistral · 2026.12.17 프리뷰 · 422B 총·24B 활성 · 캐시 입력 $0.025", "alt": true}, {"id": "mistral-5-nano", "name": "Mistral 5 Nano", "org": "Mistral (오픈웨이트)", "aa": "33", "aaNote": "max", "price": "$0.105 / $0.30", "cpt": 0.58, "time": "—", "ctx": "1M", "badge": "대안 최저 비용", "badgeClass": "is-ok", "note": "Mistral · 2026.12.17 프리뷰 · 95B 총·7B 활성 · 캐시 입력 $0.0125", "alt": true}, {"id": "fable-5-2", "name": "Claude Fable 5.2", "org": "Anthropic", "aa": "61.6", "aaNote": "", "price": "$8 / $40", "cpt": 32.63, "time": "—", "ctx": "—", "badge": "참고 · 최고 비용", "badgeClass": "is-ref", "note": "참고 모델 · 2026.11.09 · HLE-Diamond 80.2% 1위 · GPT-6.3 Astra와 단가는 같지만 작업당 4배", "alt": false}];
+  var TASK_TYPES = {"code": "코딩·에이전트 — 여러 단계를 거쳐 과제를 끝내는 작업이에요. AA 작업당 비용은 이런 장기 과제를 기준으로 잰 값이라, 가벼운 질문 한 번은 실제로 더 적게 들 수 있어요(미검증).", "doc": "문서 분석·요약 — 짧은 문서 작업은 추론 강도를 낮춰 싸게 돌릴 수 있어요. Sonnet 5.6은 Low effort 작업당 $0.56, High effort $1.40이에요.", "bulk": "대량 분류·추출 — 같은 작업을 많이 돌릴수록 작업당 비용이 낮은 모델이 유리해요. Mistral 5 Nano $0.58 · Mistral 5 Flash $0.99, Gemini Helium $3.80이 저렴한 축이에요."};
+  var RATE = 1450;
+  var slider = document.getElementById('costCount');
+  var label = document.getElementById('costCountLabel');
+  var list = document.getElementById('costList');
+  var headline = document.getElementById('costHeadline');
+  var hlCheap = document.getElementById('hlCheap');
+  var hlSmart = document.getElementById('hlSmart');
+  var hlValue = document.getElementById('hlValue');
+  var refLine = document.getElementById('costRefLine');
+  var guidance = document.getElementById('costGuidance');
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.chip[data-count-preset]'));
+  var typeBtns = Array.prototype.slice.call(document.querySelectorAll('.chip[data-task-type]'));
+  if (!slider || !list) return;
+
+  var state = { count: 50, type: 'code' };
+  var maxC = 0;
+  MODELS.forEach(function (m) { if (m.cpt > maxC) maxC = m.cpt; });
+
+  function won(usd) { return Math.round(usd * RATE).toLocaleString('ko-KR') + '원'; }
+  function usdFmt(usd) { return '$' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function esc(s) { return String(s); }
+
+  function render() {
+    var n = state.count;
+    var sorted = MODELS.slice().sort(function (a, b) { return a.cpt - b.cpt; });
+    var alts = sorted.filter(function (m) { return m.alt; });
+    var rank = 0;
+    var html = '';
+    sorted.forEach(function (m) {
+      var rLabel = m.alt ? String(++rank) : '참고';
+      var usd = m.cpt * n;
+      var w = Math.max(1.5, Math.round((m.cpt / maxC) * 1000) / 10);
+      var cls = 'cost-item' + (m.id === 'mistral-5-nano' ? ' is-top' : '') + (m.alt ? '' : ' is-ref');
+      var aa = m.aa + (m.aaNote ? ' (' + m.aaNote + ')' : '');
+      var time = (m.time && m.time !== '—') ? (' · 작업 시간 ' + m.time) : '';
+      html += '<article class="' + cls + '" data-model="' + m.id + '" data-cpt="' + m.cpt + '" data-alt="' + (m.alt ? '1' : '0') + '">'
+        + '<div class="cost-item-head"><span class="cost-rank">' + rLabel + '</span>'
+        + '<h3 class="cost-name">' + esc(m.name) + '<small>' + esc(m.org) + ' · AA ' + esc(aa) + '</small></h3>'
+        + '<span class="cost-badge ' + m.badgeClass + '">' + esc(m.badge) + '</span></div>'
+        + '<p class="cost-monthly">월 약 <b>' + won(usd) + '</b> <small>' + usdFmt(usd) + ' · 작업당 ' + m.cpt.toFixed(2) + '달러 × ' + n.toLocaleString('ko-KR') + '회</small></p>'
+        + '<div class="cost-bar" aria-hidden="true"><span style="width:' + w + '%"></span></div>'
+        + '<p class="cost-per">작업당 ' + usdFmt(m.cpt) + ' · 입력/출력 ' + esc(m.price) + ' (1M 토큰) · 컨텍스트 ' + esc(m.ctx) + '</p>'
+        + '<p class="cost-note-item">' + esc(m.note) + time + '</p>'
+        + '</article>';
+    });
+    list.innerHTML = html;
+
+    var cheap = alts[0];
+    var priciest = alts[alts.length - 1];
+    var opus = MODELS.filter(function (m) { return m.id === 'opus-5-6'; })[0];
+    var helium = MODELS.filter(function (m) { return m.id === 'gemini-helium'; })[0];
+    var fable = MODELS.filter(function (m) { return m.id === 'fable-5-2'; })[0];
+    headline.textContent = '월 ' + n.toLocaleString('ko-KR') + '회면 대안 8종 중 가장 싼 ' + cheap.name + '가 ' + won(cheap.cpt * n) + ', 가장 비싼 ' + priciest.name + '은 ' + won(priciest.cpt * n) + '이에요.';
+    hlCheap.innerHTML = cheap.name + ' · ' + won(cheap.cpt * n) + '<small>AA ' + cheap.aa + ' · 작업당 ' + usdFmt(cheap.cpt) + '</small>';
+    hlSmart.innerHTML = 'Claude Opus 5.6 · ' + won(opus.cpt * n) + '<small>AA ' + opus.aa + ' · 작업당 ' + usdFmt(opus.cpt) + '</small>';
+    hlValue.innerHTML = helium.name + ' · ' + won(helium.cpt * n) + '<small>AA ' + helium.aa + '(xhigh) · 작업당 ' + usdFmt(helium.cpt) + '</small>';
+    refLine.innerHTML = '참고 · Claude Fable 5.2(AA 61.6)는 같은 ' + n.toLocaleString('ko-KR') + '회에 <b>' + won(fable.cpt * n) + '</b>이에요. GPT-6.3 Astra와 단가($8/$40)는 같지만 작업당 비용이 4배예요.';
+    label.textContent = '월 ' + n.toLocaleString('ko-KR') + '회';
+    presetBtns.forEach(function (b) {
+      var on = Number(b.dataset.countPreset) === n;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function setCount(v, fromSlider) {
+    state.count = Math.max(1, Math.min(1000, Math.round(Number(v) || 1)));
+    if (!fromSlider) slider.value = String(state.count);
+    render();
+  }
+
+  slider.addEventListener('input', function () { setCount(slider.value, true); });
+  presetBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setCount(b.dataset.countPreset, false); });
+  });
+  typeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.type = b.dataset.taskType;
+      typeBtns.forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      guidance.textContent = TASK_TYPES[state.type];
+      if (typeof gtag === 'function') { try { gtag('event', 'cost_calc_type', { task_type: state.type, page_path: location.pathname }); } catch (e) {} }
+    });
+  });
+
+  render();
+})();
+</script>
+<script>
+/* Floating top / bottom scroll buttons: appear once the page is scrolled and scroll smoothly. */
+(function () {
+  'use strict';
+  var box = document.getElementById('quickScroll');
+  if (!box) return;
+  var topBtn = document.getElementById('quickScrollTop');
+  var bottomBtn = document.getElementById('quickScrollBottom');
+  var THRESHOLD = 200;
+  function currentY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function maxScroll() {
+    var doc = document.documentElement;
+    var body = document.body;
+    var h = Math.max(doc ? doc.scrollHeight : 0, body ? body.scrollHeight : 0);
+    return Math.max(0, h - window.innerHeight);
+  }
+  function smoothTo(y) {
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, y); }
+  }
+  function update() {
+    var y = currentY();
+    var max = maxScroll();
+    var show = y > THRESHOLD && max > THRESHOLD + 100;
+    box.classList.toggle('is-on', show);
+  }
+  if (topBtn) topBtn.addEventListener('click', function () { smoothTo(0); });
+  if (bottomBtn) bottomBtn.addEventListener('click', function () { smoothTo(maxScroll()); });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
