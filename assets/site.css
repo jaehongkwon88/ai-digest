@@ -731,6 +731,7 @@ a{color:inherit}
 .top-poll .poll-q{font-size:21px; line-height:1.32; letter-spacing:-0.022em;}
 @media (min-width:720px){ .top-poll .poll-q{font-size:26px;} }
 .poll-jump{margin:0;}
+.poll-history-link{margin:0;}
 .poll-jump-link{
   display:inline-flex; align-items:center; gap:4px; min-height:44px;
   font-size:13px; font-weight:700; color:var(--text);
