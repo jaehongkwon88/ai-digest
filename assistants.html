@@ -775,12 +775,16 @@
       .sort(function (a, b) { return b.score - a.score; });
     var top = ranked[0].id;
     var topCost = COST[top][state.budget];
+    var freeWorkFallback = state.budget === 'free' && state.use === 'work' && top === 'pickle';
 
-    pickedEl.innerHTML = '<span class="calc-picked-label">1순위 추천</span> ' + esc(META[top].name) + ' (' + esc(META[top].en) + ') · ' + esc(topCost.main);
+    pickedEl.innerHTML = '<span class="calc-picked-label">' + (freeWorkFallback ? '문서 위주 무료 대안' : '1순위 추천') + '</span> ' + esc(META[top].name) + ' (' + esc(META[top].en) + ') · ' + esc(topCost.main);
     reasonTopEl.textContent = USE_REASON[top][state.use] + ' ' + LOCAL_REASON[top][state.local];
 
     var useBest = ORDER.slice().sort(function (a, b) { return USE[state.use][b] - USE[state.use][a]; })[0];
-    if (!FIT[useBest][state.budget]) {
+    if (freeWorkFallback) {
+      warnEl.hidden = false;
+      warnEl.textContent = '피클은 한글 문서·미니앱 위주로 쓸 수 있는 무료 대안이에요. 이 비교에서는 회사 메일·캘린더·슬랙 연동과 코딩까지 충족하는 무료 서비스가 확인되지 않았어요. 업무 용도 점수가 가장 높은 클로드 듀엣은 유료 구독이 필요해요.';
+    } else if (!FIT[useBest][state.budget]) {
       var bestName = META[useBest].name;
       var topName = META[top].name;
       warnEl.hidden = false;
@@ -798,7 +802,7 @@
       var badgeCls = fit ? 'is-ok' : 'is-warn';
       return '<article class="calc-item' + (i === 0 ? ' is-top' : '') + '">' +
         '<div class="calc-item-head">' +
-          '<span class="calc-rank">' + (i === 0 ? '1순위 · 최적합' : (i + 1) + '순위') + '</span>' +
+          '<span class="calc-rank">' + (i === 0 ? (freeWorkFallback ? '1순위 · 조건부' : '1순위 · 최적합') : (i + 1) + '순위') + '</span>' +
           '<h3 class="calc-name">' + esc(META[id].name) + '<small>' + esc(META[id].en) + '</small></h3>' +
           '<span class="calc-badge ' + badgeCls + '">' + badge + '</span>' +
         '</div>' +
