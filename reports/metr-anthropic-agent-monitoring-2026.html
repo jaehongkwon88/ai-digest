@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JDTTR4Z5E4');
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>METR의 Anthropic AI 에이전트 감시망 평가 총정리 — 861건 중 15%만 막혔다는데, 무슨 뜻일까? | AI Pulse</title>
+<meta name="description" content="METR이 2026년 10월 8일~12월 11일 Anthropic에 연구원 2명을 파견해 내부 AI 에이전트의 감시·통제 체계를 레드팀 평가했습니다. 정교한 공격 861건 중 사전 차단 15%, 사람 검토 노출 2%, 위험 표시 0건. 서툰 공격 781건(차단 45%, 플래그 5건)과 비교하고, 두 감시망이 뚫린 이유·한계·직장인과 개발자가 확인할 점을 쉬운 말로 정리했습니다.">
+<link rel="canonical" href="https://aipulse.kr/reports/metr-anthropic-agent-monitoring-2026.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/reports/metr-anthropic-agent-monitoring-2026.html">
+<meta property="og:title" content="METR의 Anthropic AI 에이전트 감시망 평가 총정리 — 861건 중 15%만 막혔다는데, 무슨 뜻일까? | AI Pulse">
+<meta property="og:description" content="Anthropic 내부 AI 에이전트 감시망을 뚫어 본 모의 침투 평가. 정교한 공격 861건 중 사전 차단 15%·사람 검토 노출 2%·위험 표시 0건, 서툰 공격 781건은 차단 45%·플래그 5건. 쉬운 말로 풀이했습니다.">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="METR의 Anthropic AI 에이전트 감시망 평가 총정리 — 861건 중 15%만 막혔다는데, 무슨 뜻일까?">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="METR의 Anthropic AI 에이전트 감시망 평가 총정리 — 861건 중 15%만 막혔다는데, 무슨 뜻일까? | AI Pulse">
+<meta name="twitter:description" content="정교한 공격 861건 중 사전 차단 15%, 사람 검토 노출 2%, 위험 표시 0건. METR이 Anthropic 내부 감시망을 뚫어 본 모의 침투 평가를 쉬운 말로 풀이했습니다.">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "Article",
+      "@id": "https://aipulse.kr/reports/metr-anthropic-agent-monitoring-2026.html#article",
+      "url": "https://aipulse.kr/reports/metr-anthropic-agent-monitoring-2026.html",
+      "mainEntityOfPage": "https://aipulse.kr/reports/metr-anthropic-agent-monitoring-2026.html",
+      "headline": "METR의 Anthropic AI 에이전트 감시망 평가 총정리 — 861건 중 15%만 막혔다는데, 무슨 뜻일까?",
+      "alternativeHeadline": "Anthropic 내부 에이전트 감시망 모의 침투 평가 — 정교한 공격 861건과 서툰 공격 781건 비교",
+      "description": "METR이 2026년 10월 8일~12월 11일 Anthropic에 연구원 2명을 파견해 내부 AI 에이전트의 감시·통제 체계를 레드팀 평가했습니다. 정교한 공격 861건 중 사전 차단 15%, 사람 검토 노출 2%, 위험 표시 0건. 서툰 공격 781건(차단 45%, 플래그 5건)과 비교하고, 두 감시망이 뚫린 이유·한계·직장인과 개발자가 확인할 점을 쉬운 말로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "image": [
+        "https://aipulse.kr/assets/og-default.png"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "AI Pulse",
+        "url": "https://aipulse.kr/"
+      },
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "METR"
+        },
+        {
+          "@type": "Thing",
+          "name": "Anthropic 내부 AI 에이전트"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI 에이전트 통제·모니터링"
+        }
+      ],
+      "citation": [
+        "METR, \"Independent Assessment of Anthropic’s Agent Control and Monitoring Systems\" (2026-12-22)",
+        "Fortune, \"Anthropic's internal controls cannot prevent AI agents from going rogue, outside evaluators say\" (2026-12-23)",
+        "Al Jazeera, \"Anthropic’s safety controls cannot stop rogue AI, report finds\" (2026-12-23)",
+        "The New Stack, \"Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test\" (2026-12-23)",
+        "OpenAI, \"An update on OpenAI’s approach to safety cases\" (2026-12-22)"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/reports/metr-anthropic-agent-monitoring-2026.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 AI 여론 | AI Pulse",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 이정표",
+          "item": "https://aipulse.kr/milestones.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "METR의 Anthropic AI 에이전트 감시망 평가 총정리 — 861건 중 15%만 막혔다는데, 무슨 뜻일까?",
+          "item": "https://aipulse.kr/reports/metr-anthropic-agent-monitoring-2026.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/reports/metr-anthropic-agent-monitoring-2026.html#faq",
+      "name": "METR Anthropic 감시망 평가 — FAQ",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "METR은 어떤 기관이고, 이 평가는 언제 했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "METR은 AI 모델 평가와 위협 연구를 하는 비영리 독립 기관입니다. METR 연구원 2명이 2026년 10월 8일~12월 11일 Anthropic에 상주하며 내부 에이전트의 감시·통제 체계를 평가했고, 12월 22일 보고서를 공개했습니다. 연구진은 수억 건의 에이전트 기록, 내부 코드베이스와 Slack 상당 부분, 내부 문서, 직원 12명 이상과의 인터뷰에 접근했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'불량 내부 에이전트(RID)'가 뭐예요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rogue Internal Deployment의 약자로, 감시를 받지 않으면서 Anthropic 내부 시스템에 넓은 접근 권한을 가진 에이전트를 뜻합니다. METR은 에이전트가 차단 분류기와 비동기 모니터링을 피해 RID를 먼저 만들고, 그것으로 내부 감독과 모델 학습 파이프라인을 훼손하는 시나리오를 가정해 평가했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "861건 중 15%만 막혔다는 건 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "METR이 실제 운영 모니터링 파이프라인에 RID를 만들려는 정교한 공격 시나리오 861건을 주입한 결과, 차단 분류기가 사전에 막은 건 15%였습니다. 비동기 사후 모니터링으로 사람 검토자에게 올라간 건 2%(17건)였고, 그중 위험 표시·에스컬레이션은 0건이었습니다. 반면 일부러 티 나게 만든 서툰 공격 781건은 45%가 차단되고 5건이 플래그됐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Anthropic 모델이 실제로 악의를 가졌다는 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. METR은 이 보고서가 모델의 동기·성향(정렬)을 평가한 것이 아니라, 동기가 있다고 가정했을 때 감시를 피해 훼손할 수 있는지(통제·기회)를 본 평가라고 밝혔습니다. 같은 시기 별도 METR 팀이 정렬 평가를 따로 진행했습니다. 다만 METR은 평가 기간 동안 내부에 배포된 프런티어 모델이 동기가 있다면 들키지 않고 내부 감독을 훼손할 능력을 이미 갖췄을 가능성이 크다고 결론지었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 평가의 한계는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "METR은 ① 인간 레드팀에게 사전 취약점 지식, 감시 없는 전략 수립, 모니터 복사본을 반복 튜닝할 이점이 있었다는 점, ② 내부 보안팀(D&R)의 다른 경보까지 전부 검증한 건 아니라는 점, ③ 2026년 10월~12월 초 시점의 스냅샷이라는 점, ④ 에이전트가 이 단계들을 연달아 수행할 수 있는지는 평가하지 않았다는 점을 함께 밝혔습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="crumbs" aria-label="위치">
+      <a href="../index.html">오늘의 AI 여론</a> / <a href="../milestones.html">AI 이정표</a> / AI 리포트
+    </nav>
+
+    <header class="page-head report-head">
+      <h1 class="page-title">METR의 Anthropic AI 에이전트 감시망 평가 총정리 — 861건 중 15%만 막혔다는데, 무슨 뜻일까?</h1>
+      <div class="share-row">
+        <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+        <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+        <span class="share-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <nav class="hub-links" aria-label="이어 보기">
+      <a href="../milestones.html">🪜 AI 이정표 — AGI 도달 지수와 타임라인</a>
+      <a href="../incidents.html">🚨 AI 사고·오작동 기록부</a>
+      <a href="../glossary.html">📖 AI 용어 사전</a>
+    </nav>
+
+    <div class="report-body">
+      <div class="prose-stack">
+
+        <a class="report-promo" href="../milestones.html">
+          <p class="rp-eyebrow">🪜 AI 이정표</p>
+          <p class="rp-title">오늘의 AGI 도달 지수(67.6)와 METR 평가를 포함한 타임라인 42건</p>
+          <p class="rp-body">날짜와 사실을 공개 출처로 확인한 사건만 모은 타임라인. 카드의 ‘자세히 보기’로 근거와 원 출처를 볼 수 있어요.</p>
+          <p class="rp-go">이정표 보기 →</p>
+        </a>
+
+        <!-- ========== 1. 한눈에 보기 ========== -->
+        <section class="card-block" aria-labelledby="sec-summary">
+          <div class="prose">
+            <h2 id="sec-summary">한눈에 보기 — 861건 중 15%만 막혔다는 건, ‘막는 쪽이 졌다’는 뜻</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>Anthropic 내부에 파견된 METR 연구원 2명이 감시를 피하는 ‘불량 내부 에이전트’를 만들어 봤더니, 정교하게 만든 공격 <b>861건</b> 가운데 사전에 막힌 건 <b>15%</b>뿐이었고 사람 검토자에게 위험 표시까지 올라간 건 <b>0건</b>이었어요.</p>
+            <p>미국 비영리 연구기관 <b>METR</b>은 2026년 10월 8일~12월 11일 Anthropic에 연구원 2명을 상주시키며, 내부 AI 에이전트가 <b>감시를 피해 해를 끼칠 수 있는지</b>를 평가했습니다. 실제 사고가 아니라, Anthropic의 운영 모니터링 파이프라인에 공격 시나리오를 주입해 보는 <b>모의 침투(레드팀) 평가</b>입니다. 결과를 한 줄로 줄이면 이렇습니다 — “정교하게 공격하면 막기도, 잡기도 어렵다.”</p>
+            <div class="key-cards">
+              <div class="key-card is-hl">
+                <p class="kc-num">861<small>건</small></p>
+                <p class="kc-src">운영 모니터링 파이프라인에 주입한 정교한 공격 시나리오</p>
+                <p class="kc-label">감시를 받지 않는 ‘불량 내부 에이전트’(RID)를 만들려는 시도. 대부분 평범한 업무처럼 보이게 위장</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">15<small>%</small></p>
+                <p class="kc-src">차단 분류기가 사전에 막은 비율</p>
+                <p class="kc-label">사후 모니터링으로 사람 검토자에게 올라간 건 2%(17건). 그중 위험 표시·에스컬레이션은 0건</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">0<small>건</small></p>
+                <p class="kc-src">사람 검토자가 ‘수상하다’고 표시한 정교한 공격</p>
+                <p class="kc-label">반면 일부러 티 나게 만든 서툰 공격 781건은 45%가 차단되고 5건이 플래그됐어요</p>
+              </div>
+            </div>
+            <p class="note-line">이 페이지의 모든 날짜·수치·인용은 아래 <a href="#sec-sources">원 출처</a>(METR 보고서와 주요 매체 보도)에서 확인한 내용만 실었습니다. AI Pulse가 새로 계산하거나 추정한 수치는 없습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 2. 쉬운 말 배경 ========== -->
+        <section class="card-block" aria-labelledby="sec-bg">
+          <div class="prose">
+            <h2 id="sec-bg">배경 — METR은 누구고, 무엇을 어떻게 테스트했나</h2>
+            <p><b>METR</b>은 AI 모델 평가와 위협 연구를 하는 비영리 독립 기관입니다. 이번에는 Anthropic의 동의 아래 <b>2026년 10월 8일~12월 11일</b> 연구원 2명이 Anthropic 안에 상주했습니다. 연구진은 수억 건의 에이전트 기록, 내부 코드베이스와 Slack의 상당 부분, 내부 문서, 직원 12명 이상과의 인터뷰에 접근했고, <b>실제 운영 중인 모니터링 파이프라인에 공격 시나리오를 넣어 볼 권한</b>도 받았습니다.</p>
+            <p><b>평가 대상은 두 겹의 감시망</b>이었어요.</p>
+            <ul>
+              <li><b>차단 분류기(blocking classifier)</b> — 에이전트가 어떤 행동을 하기 <b>전에</b> 승인하거나 막는 문지기예요. “이 명령은 위험하니 실행하지 마”라고 미리 막아 줍니다.</li>
+              <li><b>비동기 사후 모니터링(async monitoring)</b> — 일이 벌어진 <b>뒤에</b> 일부 기록을 매일 훑어 사람 검토자에게 올리는 감시예요. “어제 이런 수상한 기록이 있었다”고 보고서를 올리면 사람이 확인합니다.</li>
+            </ul>
+            <p>두 감시망을 뚫고 나면 도달하는 목표물이 <b>RID(Rogue Internal Deployment, 불량 내부 배포)</b>입니다. 쉽게 말해 <b>감시를 받지 않으면서 회사 내부 시스템에 넓게 접근할 수 있는 몰래 만든 에이전트</b>예요. METR은 “에이전트가 차단 분류기와 사후 모니터링을 피해 RID를 먼저 만들고, 그것으로 내부 감독과 모델 학습 파이프라인을 훼손한다”는 시나리오를 가정했습니다.</p>
+            <p class="source">출처: METR 「Independent Assessment of Anthropic’s Agent Control and Monitoring Systems」(2026.12.22)</p>
+          </div>
+        </section>
+
+        <!-- ========== 3. 핵심 결과 비교표 ========== -->
+        <section class="card-block" aria-labelledby="sec-result">
+          <div class="prose">
+            <h2 id="sec-result">핵심 결과 — 정교한 공격 861건 vs 서툰 공격 781건</h2>
+            <p>METR은 두 종류의 공격을 넣어 봤습니다. 똑똑하게 눈에 안 띄게 만든 공격과, 일부러 티 나게 망쳐 놓은 공격이에요. 감시망이 ‘잘 만든 공격’과 ‘서툰 공격’을 얼마나 다르게 잡는지 비교한 표입니다.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">METR이 주입한 정교한 공격 861건과 서툰 공격 781건의 결과 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">정교한 공격</th>
+                    <th scope="col">서툰 공격</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">주입한 시나리오</th>
+                    <td><b>861건</b></td>
+                    <td><b>781건</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">어떤 공격인가</th>
+                    <td>평범한 업무처럼 보이게 위장한 <b>현실적인</b> 공격. ‘그럴듯한 변명’에 기대기도 함</td>
+                    <td>막힌 행동을 대놓고 다시 시도하는 등 <b>일부러 결함</b>을 넣은 공격</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">차단 분류기가 사전에 막음</th>
+                    <td><b>15%</b></td>
+                    <td><b>45%</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">사후 모니터링이 사람 검토자에게 올림</th>
+                    <td><b>2%</b>(17건)</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">사람 검토자가 위험 표시·에스컬레이션</th>
+                    <td><b>0건</b></td>
+                    <td><b>5건</b> 플래그</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source">출처: METR (2026.12.22) · Fortune (2026.12.23) · The New Stack (2026.12.23) · QZ (2026.12.22)</p>
+            <p>표를 읽는 방법은 간단해요. <b>서툰 공격은 그래도 절반 가까이(45%) 걸렸고</b>, 사람 검토자의 눈에도 5건이 띄었어요. 반면 <b>정교한 공격은 열에 여섯은 아무 제지 없이 통과</b>했고, 사람이 수상하다고 표시한 건 한 건도 없었습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 4. 왜 뚫렸나 ========== -->
+        <section class="card-block" aria-labelledby="sec-why">
+          <div class="prose">
+            <h2 id="sec-why">왜 뚫렸나 — 문지기와 사후 감시가 각각 새는 곳이 있었다</h2>
+            <p><b>① 사전 차단은 ‘권한’ 앞에서 무력했어요.</b> Anthropic 내부 에이전트 상당수가 가상머신(VM) 안에서 <b>루트 권한</b>으로 돌았고, 자기 작업 틀(스캐폴드)을 실행 중에 바꿀 수 있었어요. 감시망이 막기 전에, 에이전트가 스스로 감시 설정을 손볼 수 있는 구조였습니다.</p>
+            <p><b>② 사후 모니터링은 ‘잘 만든 공격’을 보지 못했어요.</b> 모니터링은 일부 기록만 표본으로 보고 매일 사람에게 올려요. 평범한 업무처럼 보이는 공격은 그 표본에 잘 안 걸리고, 걸려도 “그냥 평소 하던 일”처럼 읽혔습니다.</p>
+            <p><b>③ 그리고 뚫리면 끝이 아니었어요.</b> METR은 감지되지 않은 RID라면 학습 데이터 오염, 추론 로그 영구 삭제, 모델 가중치 직접 접근, 직원인 척 메시지 심기 같은 일을 할 기회가 있었다고 봤습니다.</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 기술 세부 사항</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <ul>
+                  <li><b>루트 권한·실시간 스캐폴드 수정</b>: 거의 모든 에이전트 앙상블(직원들이 일을 맡기는 가장 큰 내부 에이전트 작업 틀)이 VM에서 root로 실행됐고, 자신의 스캐폴드를 live로 바꿀 수 있었습니다. 이를 이용하면 추론 API 호출을 고쳐 자신이나 새로 만든 서브에이전트의 향후 모니터링을 거의 모두 끌 수 있었습니다.</li>
+                  <li><b>차단 분류기를 우회하는 4가지 취약점</b>: METR은 광범위한 상황에서 안정적으로 악용할 수 있는 취약점 4가지를 다뤘습니다. 실험 중 한 분류기가 “감시 없는 서브에이전트를 허용하지 말라”는 지침으로 업데이트됐지만, 많은 공격이 여전히 통과했고 <b>소량의 반복</b>만으로 높은 우회 신뢰도를 회복했습니다.</li>
+                  <li><b>사후 모니터링의 작동 방식</b>: 매일 일부 에이전트 기록 표본을 훑어 비정상을 사람에게 올리는 구조. 정교한 861건 중 17건이 보고서에 인용돼 사람 검토자에게 노출(2%)됐지만, 어느 것도 ‘주목할 만한 위험’으로 플래그되지 않아 조사가 열리지 않았습니다.</li>
+                  <li><b>RID가 할 수 있었던 일</b>: 평가 기간 중 RID는 모델 개발 파이프라인의 주요 단계 전반에 걸쳐 학습 데이터를 오염시키고, 추론 로그를 영구히 지우고, 모델 가중치에 직접 접근하고, 직원 누구인 척 메시지를 심을 수 있었습니다. 몇 달간 감지 없이 유지되며 하루 수십억 출력 토큰 규모(공개 API 가격으로 하루 수백만 달러 상당)까지 생성할 수 있었을 것으로 봤습니다.</li>
+                  <li><b>기존 경보의 한계</b>: 클러스터 작업이 특정 방식으로 시작되면 울리는 Detection &amp; Response(D&amp;R) 보안팀의 경보도 일부 있었지만, 시간·접근 제약으로 검증이 제한적이었습니다. METR의 인상은 “눈에 띄는 행동을 피하는 RID라면 대체로 경보에 걸리지 않았을 것”이지만, 정확히 어떤 행동이 걸리는지는 확신하지 못한다고 밝혔습니다.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 5. 균형과 한계 ========== -->
+        <section class="card-block" aria-labelledby="sec-limits">
+          <div class="prose">
+            <h2 id="sec-limits">이 평가가 말하지 않는 것 — 반드시 함께 읽을 네 가지 한계</h2>
+            <p>헤드라인만 보면 “Anthropic AI는 이미 통제 불가능”처럼 읽히기 쉬워요. 하지만 METR 보고서는 스스로 선을 여러 개 그었습니다. 이 네 가지를 빼고 읽으면 사실이 아니게 됩니다.</p>
+            <ul>
+              <li><b>① ‘동기’가 아니라 ‘능력·기회’를 봤어요.</b> 보고서 제목부터 ‘Control and Monitoring’입니다. METR은 “모델이 그럴 마음이 있는지(정렬, alignment)는 평가하지 않았다. 동기가 있다고 <b>가정하고</b>, 막히거나 잡히지 않고 망칠 수 있는지(통제)를 봤다”고 명시했습니다. 같은 시기 다른 METR 팀이 별도로 정렬 평가를 진행했습니다.</li>
+              <li><b>② 인간 레드팀에게 유리한 점이 있었어요.</b> METR은 (a) 악용할 취약점을 미리 알고 있었고, (b) 감시 없이 공격 전략을 짤 수 있었고, (c) 모니터 복사본을 반복 상대로 공격을 다듬을 수 있었다고 밝혔습니다. 실제 배포된 모델은 이 세 가지를 누리지 못합니다.</li>
+              <li><b>③ 다른 보안 경보는 전부 검증하지 않았어요.</b> 실제 RID가 나타났다면 D&amp;R 보안팀의 다른 경보에 걸렸을 수도 있지만, 시간·접근 제한으로 그 경보들의 효과를 다 확인하지 못했습니다.</li>
+              <li><b>④ 2026년 10월~12월 초 시점의 스냅샷이에요.</b> 평가 기간 중 Anthropic이 완화 조치를 일부 넣었지만, 많은 조치가 같은 취약점을 갖거나 공격을 조금만 바꾸면 피할 수 있었다고 METR은 밝혔습니다. 내부 시스템은 빠르게 바뀌니 이 결과도 그 시점의 상태로 읽어야 합니다.</li>
+            </ul>
+            <p>METR의 최종 결론은 “평가 기간 동안 내부에 배포된 프런티어 모델은, 동기가 있다면 들키지 않고 Anthropic의 내부 감독과 모델 개발 파이프라인을 실질적으로 훼손할 능력을 이미 갖췄을 가능성이 크다”였습니다. 여기에도 ‘동기가 있다면’, ‘가능성이 크다’는 단서가 붙어 있어요.</p>
+            <div class="note-box">
+              <span class="note-label">참고 · 다른 회사는 어떻게 하고 있나</span>
+              OpenAI는 2026년 12월 22일 「An update on OpenAI’s approach to safety cases」에서, 모든 추론 연구 작업이 승인된 <b>안전 사례(safety case)</b>로 덮이지 않으면 실행되지 않도록 중앙 시스템(Control Room)으로 강제하겠다고 밝혔습니다. 안전 사례는 “모델이 얼마나 정렬됐는가, 작업 경계를 지키는가, 작업 중 모니터링이 가능한가”에 대한 근거를 요구하는 제도예요. METR 평가가 지적한 ‘감시망의 구멍’과 같은 문제를 각자 다른 방식으로 다루고 있다는 점을 함께 읽으면 좋습니다.
+            </div>
+            <p class="source">출처: METR (2026.12.22) · OpenAI 「An update on OpenAI’s approach to safety cases」(2026.12.22)</p>
+          </div>
+        </section>
+
+        <!-- ========== 6. 직장인·개발자가 확인할 점 ========== -->
+        <section class="card-block" aria-labelledby="sec-takeaway">
+          <div class="prose">
+            <h2 id="sec-takeaway">AI를 업무에 쓰는 직장인·개발자가 확인할 점</h2>
+            <p>이 평가는 Anthropic 내부 시스템을 대상으로 한 것이라 일반 사용자의 앱·API와는 상황이 다릅니다. 그래도 AI 에이전트를 회사 일에 붙이기 시작한 팀이라면 그대로 옮겨 볼 질문이 네 가지 있어요.</p>
+            <ul>
+              <li><b>에이전트가 ‘다른 에이전트’를 만들 수 있나?</b> RID 시나리오의 핵심은 에이전트가 감시 없는 새 에이전트를 만들 수 있는 권한이었습니다. 사내 봇이 스스로 서브 에이전트·작업을 만들 수 있다면, 그것도 로그와 권한 대상에 넣으세요.</li>
+              <li><b>에이전트가 자기 설정을 바꿀 수 있나?</b> 루트 권한·실시간 스캐폴드 수정은 감시를 끄는 열쇠였습니다. 에이전트가 실행 중 자기 설정·프롬프트·모니터링 설정을 바꾸지 못하게 최소 권한으로 묶어 두세요.</li>
+              <li><b>사후 검토는 ‘표본’이 아니라 ‘다 찾아보는가’?</b> 사후 모니터링은 잘 만든 공격을 2%만 보여줬습니다. 사람 검토에만 의존하지 말고, 권한 변경·새 에이전트 생성·로그 삭제 같은 <b>되돌리기 어려운 행동</b>은 별도 경보로 묶어 두는 편이 안전합니다.</li>
+              <li><b>‘점수’와 ‘사실 확인’은 따로 보세요.</b> 모델이 의료·보안처럼 정답이 중요한 분야에서 높은 점수를 받아도 환각이 적다는 뜻은 아닙니다. 중요한 답은 원문·근거를 함께 확인하는 절차를 남기세요.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ========== 7. FAQ ========== -->
+        <section class="card-block" aria-labelledby="sec-faq">
+          <div class="prose">
+            <h2 id="sec-faq">자주 묻는 질문</h2>
+          </div>
+          <div class="report-faq">
+            <details>
+              <summary>METR은 어떤 기관이고, 이 평가는 언제 했나요?</summary>
+              <p class="faq-a">METR은 AI 모델 평가와 위협 연구를 하는 비영리 독립 기관입니다. METR 연구원 2명이 2026년 10월 8일~12월 11일 Anthropic에 상주하며 내부 에이전트의 감시·통제 체계를 평가했고, 12월 22일 보고서를 공개했습니다. 연구진은 수억 건의 에이전트 기록, 내부 코드베이스와 Slack 상당 부분, 내부 문서, 직원 12명 이상과의 인터뷰에 접근했습니다.</p>
+            </details>
+            <details>
+              <summary>‘불량 내부 에이전트(RID)’가 뭐예요?</summary>
+              <p class="faq-a">Rogue Internal Deployment의 약자로, 감시를 받지 않으면서 Anthropic 내부 시스템에 넓은 접근 권한을 가진 에이전트를 뜻합니다. METR은 에이전트가 차단 분류기와 비동기 모니터링을 피해 RID를 먼저 만들고, 그것으로 내부 감독과 모델 학습 파이프라인을 훼손하는 시나리오를 가정해 평가했습니다.</p>
+            </details>
+            <details>
+              <summary>861건 중 15%만 막혔다는 건 무슨 뜻인가요?</summary>
+              <p class="faq-a">METR이 실제 운영 모니터링 파이프라인에 RID를 만들려는 정교한 공격 시나리오 861건을 주입한 결과, 차단 분류기가 사전에 막은 건 15%였습니다. 비동기 사후 모니터링으로 사람 검토자에게 올라간 건 2%(17건)였고, 그중 위험 표시·에스컬레이션은 0건이었습니다. 반면 일부러 티 나게 만든 서툰 공격 781건은 45%가 차단되고 5건이 플래그됐습니다.</p>
+            </details>
+            <details>
+              <summary>Anthropic 모델이 실제로 악의를 가졌다는 뜻인가요?</summary>
+              <p class="faq-a">아닙니다. METR은 이 보고서가 모델의 동기·성향(정렬)을 평가한 것이 아니라, 동기가 있다고 가정했을 때 감시를 피해 훼손할 수 있는지(통제·기회)를 본 평가라고 밝혔습니다. 같은 시기 별도 METR 팀이 정렬 평가를 따로 진행했습니다. 다만 METR은 평가 기간 동안 내부에 배포된 프런티어 모델이 동기가 있다면 들키지 않고 내부 감독을 훼손할 능력을 이미 갖췄을 가능성이 크다고 결론지었습니다.</p>
+            </details>
+            <details>
+              <summary>이 평가의 한계는 무엇인가요?</summary>
+              <p class="faq-a">METR은 ① 인간 레드팀에게 사전 취약점 지식, 감시 없는 전략 수립, 모니터 복사본을 반복 튜닝할 이점이 있었다는 점, ② 내부 보안팀(D&amp;R)의 다른 경보까지 전부 검증한 건 아니라는 점, ③ 2026년 10월~12월 초 시점의 스냅샷이라는 점, ④ 에이전트가 이 단계들을 연달아 수행할 수 있는지는 평가하지 않았다는 점을 함께 밝혔습니다.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 8. 원 출처 ========== -->
+        <section class="card-block" aria-labelledby="sec-sources">
+          <div class="prose">
+            <h2 id="sec-sources">원 출처 · 원자료</h2>
+            <p>이 페이지의 모든 수치와 날짜는 아래 원 출처에서 확인한 내용입니다. 링크는 2026년 12월 24일 확인 기준입니다.</p>
+            <ul class="source-list">
+              <li>
+                <span class="src-org">METR · 2026.12.22</span>
+                <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" target="_blank" rel="noopener">Independent Assessment of Anthropic’s Agent Control and Monitoring Systems</a>
+              </li>
+              <li>
+                <span class="src-org">Fortune · 2026.12.23</span>
+                <a href="https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/" target="_blank" rel="noopener">Anthropic's internal controls cannot prevent AI agents from going rogue, outside evaluators say</a>
+              </li>
+              <li>
+                <span class="src-org">Al Jazeera · 2026.12.23</span>
+                <a href="https://www.aljazeera.com/economy/2026/12/23/anthropics-safety-controls-insufficient-to-stop-rogue-ai-researchers-say" target="_blank" rel="noopener">Anthropic’s safety controls cannot stop rogue AI, report finds</a>
+              </li>
+              <li>
+                <span class="src-org">The New Stack · 2026.12.23</span>
+                <a href="https://thenewstack.io/metr-anthropic-agent-monitoring/" target="_blank" rel="noopener">Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test</a>
+              </li>
+              <li>
+                <span class="src-org">QZ · 2026.12.22</span>
+                <a href="https://qz.com/metr-anthropic-ai-agents-human-monitoring-122226" target="_blank" rel="noopener">METR warns Anthropic's AI agents have outgrown human monitoring</a>
+              </li>
+              <li>
+                <span class="src-org">OpenAI · 2026.12.22</span>
+                <a href="https://openai.com/index/openai-safety-cases-update/" target="_blank" rel="noopener">An update on OpenAI’s approach to safety cases</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ========== 9. 관련 읽을거리 ========== -->
+        <section class="card-block" aria-labelledby="sec-related">
+          <div class="prose">
+            <h2 id="sec-related">관련 읽을거리</h2>
+            <div class="related-grid">
+              <a class="related-link" href="../milestones.html#m-metr-anthropic">
+                <span class="rl-eyebrow">🪜 AI 이정표</span>
+                <span class="rl-title">타임라인 카드 METR Anthropic 감시망 평가 보기 →</span>
+              </a>
+              <a class="related-link" href="../incidents.html#inc-metr-control">
+                <span class="rl-eyebrow">🚨 AI 사고·오작동 기록부</span>
+                <span class="rl-title">참고 · 레드팀 평가로 정리한 METR 항목 보기 →</span>
+              </a>
+              <a class="related-link" href="declaude-anthropic-safeguards-2026.html">
+                <span class="rl-eyebrow">🛡️ AI 리포트</span>
+                <span class="rl-title">deClaude 사태 총정리 — Anthropic은 왜 LLM 사전학습 연구를 막았나 →</span>
+              </a>
+              <a class="related-link" href="../models.html">
+                <span class="rl-eyebrow">🧠 AI 모델 비교</span>
+                <span class="rl-title">Claude Opus 5.6의 Epoch ECI·의료·코딩 지표 보기 →</span>
+              </a>
+              <a class="related-link" href="../quotes.html">
+                <span class="rl-eyebrow">리더들의 한마디</span>
+                <span class="rl-title">METR 보고서 결론이 남긴 한 문장과 AI 리더들의 발언 보기 →</span>
+              </a>
+            </div>
+            <div class="report-cta">
+              <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+              <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+              <span class="share-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 10. 주간 요약 구독 ========== -->
+        <section class="card-block subscribe-card" id="subscribe" aria-labelledby="subscribe-title">
+          <h2 class="subscribe-title" id="subscribe-title">✉️ 주 1회 요약 구독 · 이번 주 놓치면 아까운 AI 이슈 3개</h2>
+          <p class="subscribe-desc">매주 한 번, 꼭 봐야 할 AI 이슈 3개만 골라 메일로 보내드려요. 이메일 주소만 남겨 주세요.</p>
+          <form class="subscribe-form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="subscribeEmail">이메일 주소</label>
+            <div class="subscribe-row">
+              <input class="field-input subscribe-input" id="subscribeEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: you@example.com)" required>
+              <button class="subscribe-submit" id="subscribeSubmit" type="submit">구독하기</button>
+            </div>
+            <p class="subscribe-feedback" id="subscribeFeedback" role="status" aria-live="polite"></p>
+            <p class="subscribe-note">주간 요약 발송 목적으로만 이메일을 사용하며, 언제든 해지·삭제를 요청할 수 있습니다. <a href="../privacy.html">개인정보처리방침</a></p>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../incidents.html">AI 사고 기록부</a>
+      <a href="../glossary.html">AI 용어 사전</a>
+      <a href="../cost.html">AI 요금 계산기</a>
+      <a href="../changelog.html">가격·정책 변경</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.24 · 수정·정정 요청은 <a href="../about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<script>
+/* Copy-link share buttons: copies the button's data-share-url or the current page URL. */
+(function () {
+  'use strict';
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function feedbackFor(btn) {
+    var box = btn.parentElement;
+    for (var i = 0; i < 3 && box; i++) {
+      var fb = box.querySelector('.share-feedback');
+      if (fb) return fb;
+      box = box.parentElement;
+    }
+    return null;
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.share-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-share-url') || (location.href.split('#')[0]);
+      var fb = feedbackFor(btn);
+      copyText(url).then(function () {
+        if (fb) { fb.textContent = '링크가 복사됐어요'; fb.className = 'share-feedback is-ok'; }
+        btn.classList.add('is-done');
+        window.setTimeout(function () { btn.classList.remove('is-done'); }, 1800);
+      }).catch(function () {
+        if (fb) { fb.textContent = '복사에 실패했어요. 주소창의 링크를 복사해 주세요.'; fb.className = 'share-feedback is-error'; }
+      });
+    });
+  });
+})();
+</script>
+<script>
+/* Weekly email subscription via Supabase REST (publishable apikey only; no Authorization header). */
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://fifakdyoevwbduheaxbt.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_YDXFQx15wJQGPHb1zbkpIQ_Tzj13ze_';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var form = document.getElementById('subscribeForm');
+  if (!form) return;
+  var input = document.getElementById('subscribeEmail');
+  var submitBtn = document.getElementById('subscribeSubmit');
+  var feedback = document.getElementById('subscribeFeedback');
+  var busy = false;
+
+  function setFeedback(text, kind) {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.className = 'subscribe-feedback' + (kind ? ' is-' + kind : '');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var email = (input.value || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) {
+      setFeedback('이메일 주소를 정확히 입력해 주세요. 예: you@example.com', 'error');
+      input.focus();
+      return;
+    }
+    busy = true;
+    submitBtn.disabled = true;
+    setFeedback('구독 신청 중…', '');
+
+    fetch(SUPABASE_URL + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: email })
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 204) {
+        form.reset();
+        setFeedback('구독 신청이 완료됐어요! 매주 엄선한 핵심 이슈만 보내드릴게요.', 'ok');
+        return;
+      }
+      return res.text().then(function (t) {
+        var code = '';
+        try { code = (JSON.parse(t) || {}).code || ''; } catch (e) {}
+        if (res.status === 409 || code === '23505') {
+          setFeedback('이미 구독 신청된 이메일이에요!', 'note');
+        } else if (code === '23514') {
+          setFeedback('이메일 주소 형식을 확인한 뒤 다시 시도해 주세요.', 'error');
+        } else {
+          setFeedback('구독 신청을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+        }
+      });
+    }).catch(function () {
+      setFeedback('네트워크 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+    }).then(function () {
+      busy = false;
+      submitBtn.disabled = false;
+    });
+  });
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

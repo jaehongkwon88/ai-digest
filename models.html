@@ -67,7 +67,7 @@
       "description": "2026년 12월 기준 LLM 엔진, AI 비서 앱, 피지컬 AI를 성능·요금·현장 배치 단계·출처와 함께 비교하는 페이지.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "isPartOf": { "@id": "https://aipulse.kr/#website" },
       "about": [
         { "@type": "Thing", "name": "대규모 언어 모델" },
@@ -341,10 +341,17 @@
         <p class="rp-go">총정리 리포트 읽기 →</p>
       </a>
 
+      <a class="report-promo" href="reports/metr-anthropic-agent-monitoring-2026.html">
+        <p class="rp-eyebrow">🛡️ 12.23 METR 레드팀 평가 심층 정리</p>
+        <p class="rp-title">861건 중 15%만 막혔다는데, 무슨 뜻일까?</p>
+        <p class="rp-body">METR이 Anthropic 내부에 파견돼 감시망을 뚫어 본 모의 침투 평가를 쉬운 말로 풀이 + 정교한 공격 861건과 서툰 공격 781건 비교표</p>
+        <p class="rp-go">리포트 읽기 →</p>
+      </a>
+
       <div class="card sec">
-        <p class="sec-eyebrow">LLM ENGINES · 2026.12.23</p>
+        <p class="sec-eyebrow">LLM ENGINES · 2026.12.24</p>
         <h2 class="sec-title">🧠 2026년 12월 최신 LLM 엔진 4종</h2>
-        <p class="sec-sub">12월 21일 공개된 Anthropic <b>Claude Opus 5.6</b>·<b>Claude Sonnet 5.6</b>, OpenAI <b>GPT-6.3 Astra</b>(12.11 공개), Google <b>Gemini 4 Neon</b>(11.18 공개)을 비교합니다. 지능 지수는 12.18에 개편된 <b>Artificial Analysis Intelligence Index v5.1</b>에 12.21 공개 모델을 반영한 값입니다. 12.22에는 문샷의 저가 모델 <b>Kimi K3.2 Flash</b>와 미스트랄의 과학 연구팀 <b>Mistral Discovery</b>(Mistral 5 Flash·Nano)가 공개돼 아래 참고 모델에 함께 정리했습니다.</p>
+        <p class="sec-sub">12월 21일 공개된 Anthropic <b>Claude Opus 5.6</b>·<b>Claude Sonnet 5.6</b>, OpenAI <b>GPT-6.3 Astra</b>(12.11 공개), Google <b>Gemini 4 Neon</b>(11.18 공개)을 비교합니다. 지능 지수는 12.18에 개편된 <b>Artificial Analysis Intelligence Index v5.1</b>(12.23 v5.1.1로 소폭 조정, 1위 Claude Opus 5.6 65점 유지)에 12.21 공개 모델을 반영한 값입니다. 12.22에는 문샷의 저가 모델 <b>Kimi K3.2 Flash</b>와 미스트랄의 과학 연구팀 <b>Mistral Discovery</b>(Mistral 5 Flash·Nano)가 공개돼 아래 참고 모델에 함께 정리했습니다. 12.23에 공개된 <b>Epoch AI Capabilities Index</b>·의료·코딩 에이전트 독립 지표는 조금 아래 ‘독립 지표’ 카드에 모았습니다.</p>
 
         <div class="model-grid">
           <article class="model-card">
@@ -460,9 +467,9 @@
         <p class="sec-sub">아래 버튼을 눌러 보고 싶은 지표로 바꿀 수 있습니다. <b>가장 진하게 강조된 막대</b>가 해당 지표 1위입니다.</p>
 
         <div class="chart-box">
-          <p class="chart-title" id="llmChartTitle">Artificial Analysis Intelligence Index v5.1 <span>· 높을수록 좋음</span></p>
+          <p class="chart-title" id="llmChartTitle">Artificial Analysis Intelligence Index v5.1.1 <span>· 높을수록 좋음</span></p>
           <div class="metric-chips" role="group" aria-label="막대 차트 지표 선택">
-            <button class="mc is-on" type="button" data-metric="aa" aria-pressed="true">AA 지능 v5.1</button>
+            <button class="mc is-on" type="button" data-metric="aa" aria-pressed="true">AA 지능 v5.1.1</button>
             <button class="mc" type="button" data-metric="fc" aria-pressed="false">FrontierCode 2.0</button>
             <button class="mc" type="button" data-metric="tb" aria-pressed="false">Terminal-Bench 4.1</button>
             <button class="mc" type="button" data-metric="tbs" aria-pressed="false">Terminal-Bench-Science 0.1</button>
@@ -496,13 +503,13 @@
               <div class="bar-track"><div class="bar-fill" style="width:78.7%"></div></div>
             </div>
           </div>
-          <p class="chart-source" id="llmChartSource"><b>출처:</b> Artificial Analysis Intelligence Index v5.1(2026.12.18 개편, 2026.12.21 Opus 5.6·Sonnet 5.6 반영). Opus 5.6·Sonnet 5.6·Fable 5.2는 max, Neon은 xhigh 추론 강도. AA 정수 표기로는 Opus 5.6 65, Fable 5.2 62, Astra 61, Sonnet 5.6 59, Neon 59, Opus 5.5 55입니다.</p>
+          <p class="chart-source" id="llmChartSource"><b>출처:</b> Artificial Analysis Intelligence Index v5.1.1(2026.12.18 v5.1 개편, 2026.12.21 Opus 5.6·Sonnet 5.6 반영, 2026.12.23 v5.1.1 소폭 조정 — 1위 Opus 5.6 65점 유지). Opus 5.6·Sonnet 5.6·Fable 5.2는 max, Neon은 xhigh 추론 강도. AA 정수 표기로는 Opus 5.6 65, Fable 5.2 62, Astra 61, Sonnet 5.6 59, Neon 59, Opus 5.5 55입니다. <a href="https://artificialanalysis.ai/changelog" target="_blank" rel="noopener">AA changelog ↗</a></p>
         </div>
       </div>
 
       <!-- 핵심 지표 비교표 -->
       <div class="card sec">
-        <p class="sec-eyebrow">SCORECARD · 2026.12.23</p>
+        <p class="sec-eyebrow">SCORECARD · 2026.12.24</p>
 
         <details class="more">
           <summary class="more-sum"><span class="more-open">자세히 보기 · 전체 비교표</span><span class="more-close">접기</span></summary>
@@ -535,7 +542,7 @@
                             <td>2026.11.18</td>
                           </tr>
                           <tr>
-                            <th scope="row">AA Intelligence Index v5.1</th>
+                            <th scope="row">AA Intelligence Index v5.1.1</th>
                             <td><b>64.8</b> (65)<span class="sub-val">1위</span></td>
                             <td><b>59.1</b> (59)<span class="sub-val">공동 3위</span></td>
                             <td><b>61.5</b> (61)<span class="sub-val">2위</span></td>
@@ -635,7 +642,85 @@
                         </tbody>
                       </table>
                     </div>
-            <p class="table-foot"><b>읽는 법:</b> AA Intelligence Index v5.1과 AA 작업당 비용은 Artificial Analysis(2026.12.18 개편·2026.12.21 Opus 5.6·Sonnet 5.6 반영) 기준입니다. FrontierCode 2.0 Main·Terminal-Bench 4.1·Terminal-Bench-Science 0.1·Harvey LAB 2.0·AutomationBench 1.5·HealthBench Professional은 Anthropic의 Claude 5.6 발표 비교표(2026.12.21)에 네 모델을 같은 조건으로 실은 값이며, FrontierCode·Terminal-Bench-Science는 Opus 5.6·Sonnet 5.6·Fable 5.2가 각 모델의 Xhigh effort, Neon은 High effort입니다. AA 독립 측정은 다릅니다 — FrontierCode-AA 2.0 Opus 5.6 51%·Fable 5.2 49%, Terminal-Bench-Science 0.1 GPT-6.3 Astra 82.9%·Opus 5.6 77.6%, AutomationBench-AA Opus 5.6 92%·Gemini 4 Neon 89%. AA-Briefcase는 Opus 5.6 1758 Elo(Opus 5.5 1789), Sonnet 5.6 1732 Elo(Sonnet 5.5 1804)로 전작보다 낮아졌습니다. 단가·컨텍스트·지식 컷오프는 각 개발사 공식 문서를 2026.12.22에 확인한 값이고, 순위는 이 표의 네 모델 안에서 매겼습니다.</p>
+            <p class="table-foot"><b>읽는 법:</b> AA Intelligence Index v5.1.1과 AA 작업당 비용은 Artificial Analysis(2026.12.18 v5.1 개편·2026.12.21 Opus 5.6·Sonnet 5.6 반영·2026.12.23 v5.1.1 소폭 조정, 1위 65점 유지) 기준입니다. FrontierCode 2.0 Main·Terminal-Bench 4.1·Terminal-Bench-Science 0.1·Harvey LAB 2.0·AutomationBench 1.5·HealthBench Professional은 Anthropic의 Claude 5.6 발표 비교표(2026.12.21)에 네 모델을 같은 조건으로 실은 값이며, FrontierCode·Terminal-Bench-Science는 Opus 5.6·Sonnet 5.6·Fable 5.2가 각 모델의 Xhigh effort, Neon은 High effort입니다. AA 독립 측정은 다릅니다 — FrontierCode-AA 2.0 Opus 5.6 51%·Fable 5.2 49%, Terminal-Bench-Science 0.1 GPT-6.3 Astra 82.9%·Opus 5.6 77.6%, AutomationBench-AA Opus 5.6 92%·Gemini 4 Neon 89%. AA-Briefcase는 Opus 5.6 1758 Elo(Opus 5.5 1789), Sonnet 5.6 1732 Elo(Sonnet 5.5 1804)로 전작보다 낮아졌습니다. 단가·컨텍스트·지식 컷오프는 각 개발사 공식 문서를 2026.12.22에 확인한 값이고, 순위는 이 표의 네 모델 안에서 매겼습니다.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- 독립 지표 -->
+      <div class="card sec" id="independent-index">
+        <p class="sec-eyebrow">INDEPENDENT INDEXES · 2026.12.24</p>
+        <h2 class="sec-title">🧭 12월 23일 공개된 독립 지표 — 다른 잣대로 본 모델들</h2>
+        <p class="sec-sub">Artificial Analysis 지능 점수 한 곳만 보면 놓치는 차이가 있어요. 같은 날 나온 다른 기관의 독립 지표를 곁들였습니다. 어느 한 점수가 높다고 모든 분야를 이긴다는 뜻은 아니라는 걸 보여줘요.</p>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>Epoch AI는 <b>세 모델이 사실상 동률</b>이라고 봤고, 의료·코딩 에이전트처럼 일이 구체적으로 바뀌면 <b>1위 자리가 달라져요</b>.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <p class="rec-when">Epoch AI Capabilities Index (ECI) · 2026.12.23</p>
+            <p class="rec-pick">177 · 175 · 175</p>
+            <p class="rec-why">GPT-Ada 177, Claude Opus 5.6 175, GPT-6.3 Astra 175로 세 모델의 <b>90% 신뢰구간이 겹쳐요</b> — 이 지표만으로 1위를 가르기 어렵습니다. Claude Sonnet 5.6은 169입니다.</p>
+          </div>
+          <div class="rec-card">
+            <p class="rec-when">AA Healthcare &amp; Medical Index · 2026.12.23</p>
+            <p class="rec-pick">Claude Opus 5.6 · 70점</p>
+            <p class="rec-why">1위(Opus 5.5 대비 +14)로 Gemini 4 Neon 62, GPT-6.3 Astra 58을 앞섭니다. 다만 건강 분야 <b>환각률(AA-Omniscience)은 Gemini 4 Neon 22%가 Opus 5.6 40%보다 낮아요</b> — 답의 점수와 사실 확인은 별개입니다.</p>
+          </div>
+          <div class="rec-card">
+            <p class="rec-when">Agent Arena Coding Index · 2026.12.23</p>
+            <p class="rec-pick">Opus 5.6 (High) · 1,441점</p>
+            <p class="rec-why">2위. 중간 비용 <b>$5.22</b>, 시간 <b>9.8분</b>으로 Opus 5.5 (Max) 1,421점($14.80·37분)보다 싸고 빠릅니다. 1위는 Claude Fable 5.2 (Max) 1,489점입니다.</p>
+          </div>
+        </div>
+        <details class="more">
+          <summary class="more-sum"><span class="more-open">자세히 보기 · 지표별 표와 출처</span><span class="more-close">접기</span></summary>
+          <div class="more-body">
+            <p class="table-hint">← 좌우로 밀어서 전체 표를 볼 수 있어요 →</p>
+            <div class="models-table-wrap">
+              <table class="models-table">
+                <caption class="sr-only">2026년 12월 23일 공개된 독립 지표 세 가지</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">지표</th>
+                    <th scope="col">모델</th>
+                    <th scope="col">점수</th>
+                    <th scope="col">비고</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" rowspan="4">Epoch AI Capabilities Index (ECI)<span class="sub-val">2026.12.23</span></th>
+                    <td>GPT-Ada</td>
+                    <td><b>177</b></td>
+                    <td>90% 신뢰구간이 아래 두 모델과 겹침</td>
+                  </tr>
+                  <tr><td>Claude Opus 5.6</td><td><b>175</b></td><td>90% 신뢰구간 겹침</td></tr>
+                  <tr><td>GPT-6.3 Astra</td><td><b>175</b></td><td>90% 신뢰구간 겹침</td></tr>
+                  <tr><td>Claude Sonnet 5.6</td><td>169</td><td>—</td></tr>
+                  <tr>
+                    <th scope="row" rowspan="3">AA Healthcare &amp; Medical Index<span class="sub-val">2026.12.23</span></th>
+                    <td>Claude Opus 5.6 (Max)</td>
+                    <td><b>70</b></td>
+                    <td>1위 · Opus 5.5 대비 +14</td>
+                  </tr>
+                  <tr><td>Gemini 4 Neon (xhigh)</td><td>62</td><td>건강 AA-Omniscience 환각률 22%</td></tr>
+                  <tr><td>GPT-6.3 Astra (max)</td><td>58</td><td>—</td></tr>
+                  <tr>
+                    <th scope="row" rowspan="3">Agent Arena Coding Index<span class="sub-val">2026.12.23</span></th>
+                    <td>Claude Fable 5.2 (Max)</td>
+                    <td><b>1,489</b></td>
+                    <td>1위</td>
+                  </tr>
+                  <tr><td>Claude Opus 5.6 (High)</td><td>1,441</td><td>2위 · 중간 비용 $5.22 · 9.8분</td></tr>
+                  <tr><td>Claude Opus 5.5 (Max)</td><td>1,421</td><td>$14.80 · 37분</td></tr>
+                  <tr>
+                    <th scope="row">AA Intelligence Index</th>
+                    <td>Claude Opus 5.6 (Max)</td>
+                    <td><b>65</b></td>
+                    <td>v5.1 → v5.1.1(2026.12.23) 소폭 조정, 1위 변동 없음</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-foot"><b>읽는 법:</b> Artificial Analysis는 2026.12.23 Intelligence Index를 v5.1에서 v5.1.1로 소폭 조정했습니다(mini-swe-agent 3.1.0 + 컨텍스트 압축, FrontierPhysics 20시간 타임아웃 포함). 1위 Claude Opus 5.6 (Max) 65점은 그대로입니다. ECI·의료·코딩 지표는 서로 다른 기관·평가 세트에서 나온 값이라 직접 더하거나 순위를 비교하지 마세요. 건강 분야에서 좋은 점수를 받아도 환각이 적다는 뜻은 아닙니다.<br>출처: <a href="https://cryptobriefing.com/claude-opus-5-6-ties-gpt-6-3-astra-eci/" target="_blank" rel="noopener">Crypto Briefing — Claude Opus 5.6 ties GPT-6.3 Astra on ECI (2026.12.23) ↗</a> · <a href="https://news.littlewolflabs.com/posts/2026-12-23-claude-opus-5-6-epoch-arena-benchmarks" target="_blank" rel="noopener">Little Wolf Labs — Claude Opus 5.6 Epoch·Arena benchmarks (2026.12.23) ↗</a> · <a href="https://artificialanalysis.ai/changelog" target="_blank" rel="noopener">Artificial Analysis changelog (v5.1.1) ↗</a></p>
           </div>
         </details>
       </div>
@@ -694,7 +779,8 @@
         <h2 class="sec-title">출처 및 읽는 법</h2>
         <ul class="source-list">
           <li><span class="src-org">Artificial Analysis · 2026.12.21</span><a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2</a> — Opus 5.6 65(1위), Sonnet 5.6 59, 작업당 비용 $11.56·$7.89, Terminal-Bench 4.1 73%, FrontierCode-AA 2.0 51%, AutomationBench-AA 92%, AA-Briefcase 회귀.</li>
-          <li><span class="src-org">Artificial Analysis · 2026.12.18</span><a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1" target="_blank" rel="noopener">Announcing Artificial Analysis Intelligence Index v5.1</a> — v5.1 지수 구성. 지수가 바뀌어 v5.0.2와 직접 비교 불가.</li>
+          <li><span class="src-org">Artificial Analysis · 2026.12.18 · 23</span><a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1" target="_blank" rel="noopener">Announcing Artificial Analysis Intelligence Index v5.1</a> — v5.1 지수 구성. 지수가 바뀌어 v5.0.2와 직접 비교 불가. · <a href="https://artificialanalysis.ai/changelog" target="_blank" rel="noopener">AA changelog</a> — 2026.12.23 v5.1.1 소폭 조정(mini-swe-agent 3.1.0 + 컨텍스트 압축, FrontierPhysics 20시간 타임아웃), 1위 Claude Opus 5.6 (Max) 65 유지.</li>
+          <li><span class="src-org">Crypto Briefing · Little Wolf Labs · 2026.12.23</span><a href="https://cryptobriefing.com/claude-opus-5-6-ties-gpt-6-3-astra-eci/" target="_blank" rel="noopener">Claude Opus 5.6 ties GPT-6.3 Astra on ECI</a> · <a href="https://news.littlewolflabs.com/posts/2026-12-23-claude-opus-5-6-epoch-arena-benchmarks" target="_blank" rel="noopener">Claude Opus 5.6 — Epoch·Arena benchmarks</a> — Epoch AI Capabilities Index(GPT-Ada 177·Opus 5.6 175·GPT-6.3 Astra 175·Sonnet 5.6 169), AA Healthcare &amp; Medical Index(Opus 5.6 70·Gemini 4 Neon 62·GPT-6.3 Astra 58, 건강 AA-Omniscience 환각률 Gemini 4 Neon 22%·Opus 5.6 40%), Agent Arena Coding Index(Fable 5.2 Max 1,489·Opus 5.6 High 1,441·$5.22·9.8분·Opus 5.5 Max 1,421·$14.80·37분).</li>
           <li><span class="src-org">Artificial Analysis · 2026.12.18</span><a href="https://artificialanalysis.ai/articles/gemini-helium" target="_blank" rel="noopener">Google's new Gemini Helium matches Claude Opus 5.5 at about a third of its Cost per Task</a> · <a href="https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5" target="_blank" rel="noopener">Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters</a></li>
           <li><span class="src-org">Anthropic · 2026.12.21</span><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a> · <a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Claude 변경 기록</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview" target="_blank" rel="noopener">Opus 5.6 문서</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/overview" target="_blank" rel="noopener">Sonnet 5.6 문서</a> — 단가·1M/128K·지식 컷오프 2026.10·무료 플랜 기본 모델·안전장치.</li>
           <li><span class="src-org">Anthropic · 2026.12.21</span><a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">Claude Opus 5.6 and Claude Sonnet 5.6 system card</a> · <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Expanding our safeguards on AI research (2026.12.18)</a></li>
@@ -1121,7 +1207,7 @@
     <section class="panel" id="view-phys" role="tabpanel" aria-labelledby="tab-phys" hidden>
 
       <div class="card sec">
-        <p class="sec-eyebrow">PHYSICAL AI · 2026.12.23</p>
+        <p class="sec-eyebrow">PHYSICAL AI · 2026.12.24</p>
         <h2 class="sec-title">🦾 피지컬 AI 5종</h2>
         <p class="sec-sub">2026년 12월 현재 실제 공장·물류 현장에서 측정된 성과까지 공개된 <b>휴머노이드 로봇 3종</b>(테슬라 옵티머스, 피규어 03, 보스턴 다이내믹스 아틀라스)과, 여러 로봇에 얹어 쓰는 <b>로봇 파운데이션 모델 2종</b>(엔비디아 Isaac GR00T 2, 피지컬 인텔리전스 π1)을 비교합니다. 모든 수치는 회사 발표·공개 문서·보도 기준입니다.</p>
 
@@ -1406,7 +1492,7 @@
       </div>
     </section>
 
-    <p class="quote-note" style="margin:18px 0 0; font-size:13px; line-height:1.65; color:var(--quiet);">기준일 2026.12.23 · 수정·정정 요청은 <a href="about.html" style="color:var(--text); font-weight:600; text-underline-offset:2px;">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+    <p class="quote-note" style="margin:18px 0 0; font-size:13px; line-height:1.65; color:var(--quiet);">기준일 2026.12.24 · 수정·정정 요청은 <a href="about.html" style="color:var(--text); font-weight:600; text-underline-offset:2px;">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
   </main>
 
   <footer class="site-footer">
@@ -1513,12 +1599,12 @@
 
   var METRICS = {
     aa: {
-      title: 'Artificial Analysis Intelligence Index v5.1',
+      title: 'Artificial Analysis Intelligence Index v5.1.1',
       hint: '높을수록 좋음',
       max: 70,
       higherBetter: true,
       fmt: function (v) { return v.toFixed(1); },
-      source: '<b>출처:</b> Artificial Analysis Intelligence Index v5.1(2026.12.18 개편, 2026.12.21 Opus 5.6·Sonnet 5.6 반영). Opus 5.6·Sonnet 5.6·Fable 5.2는 max, Neon은 xhigh 추론 강도. AA 정수 표기로는 Opus 5.6 65, Fable 5.2 62, Astra 61, Sonnet 5.6 59, Neon 59, Opus 5.5 55입니다.',
+      source: '<b>출처:</b> Artificial Analysis Intelligence Index v5.1.1(2026.12.18 v5.1 개편, 2026.12.21 Opus 5.6·Sonnet 5.6 반영, 2026.12.23 v5.1.1 소폭 조정 — 1위 65점 유지). Opus 5.6·Sonnet 5.6·Fable 5.2는 max, Neon은 xhigh 추론 강도. AA 정수 표기로는 Opus 5.6 65, Fable 5.2 62, Astra 61, Sonnet 5.6 59, Neon 59, Opus 5.5 55입니다.',
       rows: [
         { name: 'Claude Opus 5.6', v: 64.8 },
         { name: 'Claude Fable 5.2', v: 61.6 },
