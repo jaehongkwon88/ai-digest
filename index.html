@@ -381,15 +381,21 @@
   var pollBtns = Array.prototype.slice.call(document.querySelectorAll('.poll-btn'));
   var pollStatus = document.getElementById('pollStatus');
   var pollResults = document.getElementById('pollResults');
-  var pollBusy = false;
+  // Shared within this document only, keyed by the exact versioned poll key.
+  var pollSessions = window.__aiPulsePollSessions || (window.__aiPulsePollSessions = Object.create(null));
+  var pollSession = pollSessions[POLL_KEY] || (pollSessions[POLL_KEY] = { busy: false, vote: null });
+  function notifyPollState() {
+    window.dispatchEvent(new CustomEvent('aipulse:poll-state', { detail: { key: POLL_KEY, source: 'inline' } }));
+  }
   var pollCounts = null;
   var pollError = '';
 
   function storedVote() {
     try {
       var v = localStorage.getItem(POLL_KEY);
-      return (v && POLL_LABELS[v]) ? v : null;
-    } catch (e) { return null; }
+      if (v && Object.prototype.hasOwnProperty.call(POLL_LABELS, v)) return v;
+    } catch (e) {}
+    return pollSession.vote;
   }
 
   function setPollStatus(text) {
@@ -416,6 +422,10 @@
   function updatePollStatus() {
     var voted = storedVote();
     updatePollActions(voted);
+    if (pollSession.busy) {
+      setPollStatus('투표를 저장하는 중…');
+      return;
+    }
     if (pollError) {
       setPollStatus(pollError);
       return;
@@ -432,7 +442,7 @@
     pollBtns.forEach(function (b) {
       var on = b.dataset.poll === voted;
       b.setAttribute('aria-checked', on ? 'true' : 'false');
-      b.disabled = !!voted || pollBusy;
+      b.disabled = !!voted || pollSession.busy;
     });
   }
 
@@ -501,9 +511,10 @@
   }
 
   function submitVote(choice) {
-    if (pollBusy || storedVote()) return;
+    if (pollSession.busy || storedVote()) return;
     if (!POLL_LABELS[choice]) return;
-    pollBusy = true;
+    pollSession.busy = true;
+    notifyPollState();
     pollError = '';
     renderPollButtons();
     setPollStatus('투표를 저장하는 중…');
@@ -513,10 +524,12 @@
       body: JSON.stringify({ page_slug: POLL_SLUG, choice: choice })
     }).then(function () {
       try { localStorage.setItem(POLL_KEY, choice); } catch (e) {}
+      pollSession.vote = choice;
       if (typeof gtag === 'function') {
         try { gtag('event', 'poll_vote', { page_slug: POLL_SLUG, choice: choice }); } catch (e) {}
       }
-      pollBusy = false;
+      pollSession.busy = false;
+      notifyPollState();
       renderPollButtons();
       updatePollStatus();
       return loadPoll().then(function () {
@@ -525,7 +538,8 @@
         }
       });
     }).catch(function () {
-      pollBusy = false;
+      pollSession.busy = false;
+      notifyPollState();
       renderPollButtons();
       pollError = '투표를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.';
       updatePollStatus();
@@ -534,6 +548,21 @@
 
   pollBtns.forEach(function (b) {
     b.addEventListener('click', function () { submitVote(b.dataset.poll); });
+  });
+  function syncPollState() {
+    pollError = '';
+    renderPollButtons();
+    updatePollStatus();
+    if (storedVote()) loadPoll();
+  }
+  window.addEventListener('aipulse:poll-state', function (e) {
+    if (e.detail && e.detail.key === POLL_KEY && e.detail.source !== 'inline') syncPollState();
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key === POLL_KEY) {
+      pollSession.vote = null;
+      syncPollState();
+    }
   });
   renderPollButtons();
   updatePollStatus();

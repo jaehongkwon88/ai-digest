@@ -94,11 +94,16 @@
     }
 
     /* ---------------- state ---------------- */
+    // Share pending and saved selections only with the exact same poll in this document.
+    var pollSessions = window.__aiPulsePollSessions || (window.__aiPulsePollSessions = Object.create(null));
+    var pollSession = pollSessions[storageKey] || (pollSessions[storageKey] = { busy: false, vote: null });
+    function notifyPollState() {
+      window.dispatchEvent(new CustomEvent('aipulse:poll-state', { detail: { key: storageKey, source: 'float' } }));
+    }
     var voted = readVote();
     var dismissed = readDismissed();
     var counts = null;
     var errorText = '';
-    var busy = false;
     var loadingCounts = false;
     var sheetOpen = false;
     var lastFocus = null;
@@ -110,8 +115,9 @@
     function readVote() {
       try {
         var v = localStorage.getItem(storageKey);
-        return (v && Object.prototype.hasOwnProperty.call(labels, v)) ? v : null;
-      } catch (e) { return null; }
+        if (v && Object.prototype.hasOwnProperty.call(labels, v)) return v;
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(labels, pollSession.vote) ? pollSession.vote : null;
     }
 
     function readDismissed() {
@@ -277,7 +283,7 @@
         var k = order[n];
         var on = k === voted;
         b.setAttribute('aria-checked', on ? 'true' : 'false');
-        b.disabled = !!voted || busy;
+        b.disabled = !!voted || pollSession.busy;
         b.classList.toggle('is-chosen', on);
         if (voted && counts) {
           var c = counts[k] || 0;
@@ -293,7 +299,7 @@
         statusEl.classList.add('is-error');
       } else {
         statusEl.classList.remove('is-error');
-        if (busy) statusEl.textContent = '투표를 저장하는 중…';
+        if (pollSession.busy) statusEl.textContent = '투표를 저장하는 중…';
         else if (voted) statusEl.textContent = '내 선택: ' + labels[voted] + (counts ? ' · 총 ' + total + '표' : '');
         else if (loadingCounts) statusEl.textContent = '집계를 불러오는 중…';
         else statusEl.textContent = '';
@@ -302,61 +308,6 @@
       renderResults();
       cta.textContent = voted ? '결과 보기' : '투표하기';
       mainBtn.setAttribute('aria-label', '오늘의 투표: ' + poll.question + (voted ? ' — 결과 보기' : ' — 투표하기'));
-    }
-
-    /* Vote cast in the sheet on a page that also renders today's inline #daily-poll (index.html,
-       issues/{today}.html): bring that card's buttons/status/results in line without a reload.
-       Only touches the page whose inline poll question is the same as today's poll. */
-    function syncInlinePoll() {
-      var title = document.getElementById('poll-title');
-      if (!title || title.textContent.trim() !== String(poll.question).trim()) return;
-      var inlineBtns = document.querySelectorAll('.poll-btn[data-poll]');
-      if (!inlineBtns.length) return;
-      var n;
-      for (n = 0; n < inlineBtns.length; n++) {
-        var b = inlineBtns[n];
-        var on = b.getAttribute('data-poll') === voted;
-        b.setAttribute('aria-checked', on ? 'true' : 'false');
-        b.disabled = !!voted;
-      }
-      var inlineStatus = document.getElementById('pollStatus');
-      if (inlineStatus && voted) inlineStatus.textContent = '내 선택: ' + labels[voted];
-      var actions = document.getElementById('pollActions');
-      var hint = document.getElementById('pollActionsHint');
-      if (actions) actions.classList.toggle('is-voted', !!voted);
-      if (hint && voted) {
-        hint.textContent = '투표 완료! 결과 카드를 공유하거나 한 줄 의견을 남겨 보세요.';
-        hint.hidden = false;
-      }
-      var results = document.getElementById('pollResults');
-      if (!results || !counts) return;
-      while (results.firstChild) results.removeChild(results.firstChild);
-      var total = totalCount();
-      var collecting = total < POLL_MIN_VOTES;
-      results.classList.toggle('is-collecting', collecting);
-      if (collecting || total < POLL_LOW_SAMPLE) {
-        var note = make('p', collecting ? 'poll-collecting' : 'poll-low-sample');
-        note.textContent = '현재 ' + total + '표 · ' + (collecting ? '집계 중' : '초반 집계');
-        results.appendChild(note);
-      }
-      for (n = 0; n < order.length; n++) {
-        var k = order[n];
-        var count = counts[k] || 0;
-        var pct = total ? Math.round((count / total) * 100) : 0;
-        var row = make('div', 'poll-row');
-        var lab = make('span', 'poll-row-label');
-        lab.textContent = labels[k];
-        var track = make('span', 'poll-track');
-        var fill = make('span', 'poll-fill');
-        fill.style.width = pct + '%';
-        track.appendChild(fill);
-        var val = make('span', 'poll-row-val');
-        val.textContent = collecting ? (count + '표') : (count + '표 · ' + pct + '%');
-        row.appendChild(lab);
-        row.appendChild(track);
-        row.appendChild(val);
-        results.appendChild(row);
-      }
     }
 
     /* ---------------- Supabase (index.html #daily-poll 과 동일) ---------------- */
@@ -380,7 +331,6 @@
         loadingCounts = false;
         errorText = '';
         render();
-        syncInlinePoll();
       }).catch(function () {
         loadingCounts = false;
         errorText = '투표 결과를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
@@ -389,9 +339,12 @@
     }
 
     function submitVote(key) {
-      if (busy || voted) return;
+      voted = readVote();
+      render();
+      if (pollSession.busy || voted) return;
       if (!Object.prototype.hasOwnProperty.call(labels, key)) return;
-      busy = true;
+      pollSession.busy = true;
+      notifyPollState();
       errorText = '';
       render();
       fetchJson(SUPABASE_URL + '/rest/v1/poll_votes', {
@@ -401,13 +354,15 @@
       }).then(function () {
         try { localStorage.setItem(storageKey, key); } catch (e) {}
         voted = key;
-        busy = false;
+        pollSession.vote = key;
+        pollSession.busy = false;
+        notifyPollState();
         track('poll_float_vote', { page_slug: slug, choice: key });
         render();
-        syncInlinePoll();
         return loadCounts();
       }).catch(function () {
-        busy = false;
+        pollSession.busy = false;
+        notifyPollState();
         errorText = '투표를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.';
         render();
       });
@@ -415,12 +370,13 @@
 
     /* ---------------- bottom sheet open / close ---------------- */
     function focusFirst() {
-      var target = (!voted && optBtns.length) ? optBtns[0] : sheet;
+      var target = (!voted && !pollSession.busy && optBtns.length) ? optBtns[0] : sheet;
       try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) {} }
     }
 
     function openSheet() {
       if (sheetOpen) return;
+      voted = readVote();
       sheetOpen = true;
       lastFocus = document.activeElement;
       errorText = '';
@@ -525,12 +481,21 @@
       }
     }
 
-    /* keep in sync if the vote is cast in another tab (e.g. on index.html #daily-poll) */
+    /* Same-document notifications and storage events from other tabs. */
+    function syncPollState() {
+      var previous = voted;
+      voted = readVote();
+      errorText = '';
+      render();
+      if (sheetOpen && voted && (voted !== previous || !counts)) loadCounts();
+    }
+    window.addEventListener('aipulse:poll-state', function (e) {
+      if (e.detail && e.detail.key === storageKey && e.detail.source !== 'float') syncPollState();
+    });
     window.addEventListener('storage', function (e) {
       if (e.key === storageKey) {
-        voted = readVote();
-        render();
-        if (sheetOpen && voted && !counts) loadCounts();
+        pollSession.vote = null;
+        syncPollState();
       }
     });
 
