@@ -1,0 +1,13 @@
+{
+  "slug": "2026-12-25",
+  "localStorageKey": "aid_poll_2026-12-25",
+  "question": "AI의 정교한 공격 861건 중 15%만 막혔다는데… 실무 에이전트 도입, 지금 괜찮을까?",
+  "shortQuestion": "실무 에이전트 도입, 지금 괜찮을까?",
+  "options": [
+    { "key": "expect", "label": "당장 도입 가능" },
+    { "key": "caution", "label": "사람 승인·감시 필수" },
+    { "key": "worry", "label": "아직 위험하다" }
+  ],
+  "issueUrl": "index.html#daily-poll",
+  "updatedAt": "2026-12-25"
+}

@@ -11,12 +11,14 @@
  */
 'use strict';
 
-var VERSION = 'aipulse-sw-v12';
+var VERSION = 'aipulse-sw-v13';
 var STATIC_CACHE = VERSION + '-static';
 var HTML_CACHE = VERSION + '-html';
 
 var PRECACHE = [
   '/assets/site.css',
+  '/assets/poll-float.js',
+  '/assets/today-poll.json',
   '/assets/logo.svg',
   '/assets/logo-lockup.svg',
   '/assets/icon-192.png',
@@ -85,6 +87,25 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(request.url); } catch (e) { return; }
   // Cross-origin (Supabase polls/comments, AdSense, GA4): never intercepted.
   if (url.origin !== self.location.origin) return;
+
+  // today-poll.json drives the site-wide floating poll bar and changes every morning at 06:00:
+  // network-first so the latest poll always shows, with the last cached copy as an offline fallback.
+  if (url.pathname === '/assets/today-poll.json') {
+    event.respondWith(
+      fetch(request).then(function (response) {
+        if (response && response.ok && response.type === 'basic') {
+          var pollCopy = response.clone();
+          caches.open(STATIC_CACHE).then(function (cache) { cache.put(request, pollCopy); });
+        }
+        return response;
+      }).catch(function () {
+        return caches.match(request).then(function (hit) {
+          return hit || new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+        });
+      })
+    );
+    return;
+  }
 
   if (isHtmlRequest(request, url)) {
     event.respondWith(
