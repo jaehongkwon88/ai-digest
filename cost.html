@@ -11,8 +11,11 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-JDTTR4Z5E4');
+  // GA4 only fires on the production host — blocks local/test/mirror traffic (e.g. github.io preview paths) from polluting reports.
+  if (location.hostname === 'aipulse.kr' || location.hostname === 'www.aipulse.kr') {
+    gtag('js', new Date());
+    gtag('config', 'G-JDTTR4Z5E4');
+  }
 </script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">

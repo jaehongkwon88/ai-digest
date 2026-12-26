@@ -9,8 +9,11 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-JDTTR4Z5E4');
+  // GA4 only fires on the production host — blocks local/test/mirror traffic (e.g. github.io preview paths) from polluting reports.
+  if (location.hostname === 'aipulse.kr' || location.hostname === 'www.aipulse.kr') {
+    gtag('js', new Date());
+    gtag('config', 'G-JDTTR4Z5E4');
+  }
 </script>
 <meta name="google-adsense-account" content="ca-pub-5236160629249194">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
