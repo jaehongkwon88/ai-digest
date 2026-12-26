@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // GA4 only fires on the production host — blocks local/test/mirror traffic (e.g. github.io preview paths) from polluting reports.
+  if (location.hostname === 'aipulse.kr' || location.hostname === 'www.aipulse.kr') {
+    gtag('js', new Date());
+    gtag('config', 'G-JDTTR4Z5E4');
+  }
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>AI 모델별 프롬프트·활용 노하우 | 오늘의 AI 여론</title>
+<meta name="description" content="GPT·Claude·Gemini·Grok 4개 모델군의 강점에 맞춘 실전 프롬프트 20개를 복사해 바로 쓰세요. 검색·모델별·카테고리 필터, 30초 프롬프트 자가 점검(역할·목표·제약·출력 형식·근거/출처), 피해야 할 실수와 FAQ까지. (2026.12.27 기준)">
+<link rel="canonical" href="https://aipulse.kr/prompts.html">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/prompts.html">
+<meta property="og:title" content="AI 모델별 프롬프트·활용 노하우 | 오늘의 AI 여론">
+<meta property="og:description" content="GPT·Claude·Gemini·Grok 4개 모델군의 강점에 맞춘 실전 프롬프트 20개를 복사해 바로 쓰세요. 검색·모델별·카테고리 필터, 30초 프롬프트 자가 점검(역할·목표·제약·출력 형식·근거/출처), 피해야 할 실수와 FAQ까지. (2026.12.27 기준)">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Pulse — 오늘의 AI 여론">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 모델별 프롬프트·활용 노하우 | 오늘의 AI 여론">
+<meta name="twitter:description" content="GPT·Claude·Gemini·Grok 4개 모델군의 강점에 맞춘 실전 프롬프트 20개를 복사해 바로 쓰세요. 검색·모델별·카테고리 필터, 30초 프롬프트 자가 점검(역할·목표·제약·출력 형식·근거/출처), 피해야 할 실수와 FAQ까지. (2026.12.27 기준)">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://aipulse.kr/prompts.html#page",
+      "url": "https://aipulse.kr/prompts.html",
+      "name": "AI 모델별 프롬프트·활용 노하우",
+      "description": "GPT·Claude·Gemini·Grok 4개 모델군의 강점에 맞춘 실전 프롬프트 20개를 복사해 바로 쓰세요. 검색·모델별·카테고리 필터, 30초 프롬프트 자가 점검(역할·목표·제약·출력 형식·근거/출처), 피해야 할 실수와 FAQ까지. (2026.12.27 기준)",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": [
+        "AI 프롬프트",
+        "GPT",
+        "Claude",
+        "Gemini",
+        "Grok",
+        "프롬프트 엔지니어링"
+      ],
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "AI 모델별 실전 프롬프트 20",
+        "numberOfItems": 20,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "흩어진 메모를 ‘이번 주 실행 계획’으로 — GPT",
+            "url": "https://aipulse.kr/prompts.html#gpt-week-plan"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "긴 회의록을 ‘결정 · 할 일 · 미결’ 3칸으로 — GPT",
+            "url": "https://aipulse.kr/prompts.html#gpt-meeting-notes"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "숫자 표를 읽고 ‘그래서 무슨 뜻인지’까지 — GPT",
+            "url": "https://aipulse.kr/prompts.html#gpt-data-read"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "내 기획안에 반대 의견 5개 먼저 받기 — GPT",
+            "url": "https://aipulse.kr/prompts.html#gpt-red-team"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "거친 초안을 ‘정중하지만 단호한’ 업무 메일로 — GPT",
+            "url": "https://aipulse.kr/prompts.html#gpt-email-rewrite"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "PR 리뷰: 버그·보안·회귀만 ‘심각도’ 순으로 — Claude",
+            "url": "https://aipulse.kr/prompts.html#claude-code-review"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "에러 로그에서 ‘원인 가설 → 확인 순서’로 — Claude",
+            "url": "https://aipulse.kr/prompts.html#claude-bug-triage"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "장문 원고를 ‘구조는 유지, 군더더기만’ 다듬기 — Claude",
+            "url": "https://aipulse.kr/prompts.html#claude-long-edit"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "규칙 과민 방지 — 지침을 짧게, 스스로 점검하게 — Claude",
+            "url": "https://aipulse.kr/prompts.html#claude-rule-cleanup"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "A/B안을 ‘판단 기준표’로 비교해 추천까지 — Claude",
+            "url": "https://aipulse.kr/prompts.html#claude-decision-brief"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "name": "수백 쪽 보고서를 ‘질문 → 쪽수 근거’로 — Gemini",
+            "url": "https://aipulse.kr/prompts.html#gemini-longdoc"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "name": "영상·음성 강의를 ‘타임스탬프 요약 + 할 일’로 — Gemini",
+            "url": "https://aipulse.kr/prompts.html#gemini-video-notes"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "name": "범위를 벗어나지 않는 작업 위임 지시서 — Gemini",
+            "url": "https://aipulse.kr/prompts.html#gemini-scope-delegate"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "name": "여러 문서에서 비교표 한 장 뽑기 — Gemini",
+            "url": "https://aipulse.kr/prompts.html#gemini-compare-table"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "name": "요청한 파일만 고치는 ‘최소 수정’ 패치 — Gemini",
+            "url": "https://aipulse.kr/prompts.html#gemini-code-scope-patch"
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "name": "X에선 지금 이 이슈를 어떻게 말하나 — Grok",
+            "url": "https://aipulse.kr/prompts.html#grok-x-reaction"
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "name": "가짜 링크·추측 금지 — 팩트체크 강제 프롬프트 — Grok",
+            "url": "https://aipulse.kr/prompts.html#grok-fact-check"
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "name": "찬성만 보이는 이슈, 반대 시각도 같은 비중으로 — Grok",
+            "url": "https://aipulse.kr/prompts.html#grok-opposing-views"
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "name": "오늘 X에서 뜨는 키워드 5개를 ‘기회·리스크’로 — Grok",
+            "url": "https://aipulse.kr/prompts.html#grok-trend-brief"
+          },
+          {
+            "@type": "ListItem",
+            "position": 20,
+            "name": "주요 경쟁사 최근 7일을 ‘발표 vs 반응’으로 — Grok",
+            "url": "https://aipulse.kr/prompts.html#grok-competitor-pulse"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/prompts.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 여론",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 모델별 프롬프트·활용 노하우",
+          "item": "https://aipulse.kr/prompts.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/prompts.html#faq",
+      "name": "AI 모델별 프롬프트·활용 노하우 — FAQ",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "프롬프트를 복사해 쓰면 이 페이지가 내 정보를 가져가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지의 ‘📋 복사’ 버튼은 프롬프트 글자를 여러분의 브라우저 클립보드에 담기만 하고 어디로도 전송하지 않아요. 복사한 글은 여러분이 쓰는 AI 서비스(GPT·Claude·Gemini·Grok의 앱·웹) 입력창에 직접 붙여 넣게 됩니다. 회사 기밀·개인정보는 [ ] 자리에 넣지 말고, 꼭 필요하면 이름·번호를 지운 뒤 쓰세요. 권한 설정은 AI 샌드박스·권한 체크리스트에서 점검할 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "대괄호 [ ] 자리에는 무엇을 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "여러분의 상황을 넣는 자리예요. 기간·대상·분량·톤·금지 사항처럼 결과를 바꾸는 조건을 적으면 됩니다. 예: [최근 7일], [초등학생도 이해할 수준], [300자 이내], [바꾸면 안 되는 수치는 원문 그대로]. 빈 자리를 남기지 말고, 모르면 ‘모름’이라고 적는 편이 AI가 임의로 채우는 것보다 낫습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "모델을 꼭 하나만 골라야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 한 작업 안에서도 역할을 나눌 수 있어요. 초안·작업 위임은 요청 범위를 잘 지키는 모델에, 테스트·관례·마무리 검증은 꼼꼼히 챙기는 모델에 나눠 맡기면 됩니다. Devin 실제 세션 A/B에서 Gemini 4 Neon은 범위 초과 불만이 22.1% 적었고, Claude Opus 5.5는 로컬 테스트를 28% 더 자주 실행했어요. 내 작업 성향에 맞는 모델은 AI 협업 성향 가이드의 30초 진단으로 골라 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Claude의 ‘규칙 과민’은 프롬프트로 어떻게 막나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "규칙을 짧게 유지하고 주기적으로 정리하세요. 지나가듯 말한 제약(예: ‘윈도우에서도 돌아가게’)을 고정 규칙처럼 과도하게 적용하지 않는지 모델 스스로 점검하게 하고, ‘알리지 않은 삭제·변경 금지’, ‘승인은 병합 권한이 아니다’처럼 경계를 명시하세요. Anthropic의 Sholto Douglas는 Opus 5.6이 규칙·법률·안전장치에 지나치게 예민해 내부 생산성을 가장 크게 가로막는다고 밝혔어요. 자세한 내용은 AI 협업 성향 가이드에 정리해 두었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Grok 팩트체크 프롬프트에는 왜 ‘링크 생성 금지’를 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI는 그럴듯한 URL을 지어낼 수 있어요. ‘실제로 열어 확인한 링크만 쓰고, 못 찾으면 확인 불가라고 말하라’고 명시해야 가짜 출처가 섞이는 일을 줄일 수 있습니다. 받은 링크는 하나씩 직접 열어 확인하고, X 반응을 볼 때는 기간·표본 수를 함께 적어 소수 의견이 전체 여론처럼 과장되지 않게 하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ===== AI 모델별 프롬프트·활용 노하우 (prompts.html) ===== */
+.pr-block{margin-top:14px;}
+.pr-intro{padding:20px 18px 18px;}
+@media (min-width:720px){ .pr-intro{padding:24px 24px 20px;} }
+.pr-models{display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin:12px 0 0;}
+@media (min-width:720px){ .pr-models{grid-template-columns:repeat(4,minmax(0,1fr));} }
+.pr-model{appearance:none; -webkit-appearance:none; text-align:left; font-family:inherit; color:var(--text); display:flex; flex-direction:column; gap:2px; padding:12px 13px; border-radius:14px; background:var(--fill); border:1px solid var(--line); font-size:12.5px; line-height:1.55; cursor:pointer; transition:border-color 150ms ease-out, background-color 150ms ease-out, transform 120ms ease-out;}
+.pr-model:hover{border-color:var(--accent-line); background:var(--accent-soft);}
+.pr-model:active{transform:scale(.98);}
+.pr-model:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.pr-model b{display:flex; align-items:center; gap:6px; font-size:14px; font-weight:800;}
+.pr-model .pr-model-what{font-size:11.5px; font-weight:800; color:var(--accent); letter-spacing:.01em;}
+.pr-model small{margin-top:2px; font-size:11.5px; color:var(--quiet); font-weight:600;}
+.pr-mdot{display:inline-block; width:9px; height:9px; border-radius:999px; flex:none;}
+.pr-mdot.is-gpt{background:#10A37F;}
+.pr-mdot.is-claude{background:#D97757;}
+.pr-mdot.is-gemini{background:#4285F4;}
+.pr-mdot.is-grok{background:#111214;}
+@media (prefers-color-scheme: dark){ .pr-mdot.is-grok{background:#F4F5F7;} }
+.pr-intro-cta{margin:12px 0 0; font-size:12.5px; line-height:1.6; color:var(--quiet);}
+
+/* 30초 프롬프트 자가 점검 */
+.pr-checkbox{padding:18px 16px 16px; border-color:var(--accent-line); background:linear-gradient(180deg, var(--accent-soft) 0%, var(--card) 52%);}
+.pr-checks{display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin:12px 0 0; padding:0; list-style:none;}
+@media (min-width:720px){ .pr-checks{grid-template-columns:repeat(5,minmax(0,1fr));} }
+.pr-check{display:flex; gap:9px; align-items:flex-start; padding:10px 11px; border-radius:14px; background:var(--card); border:1px solid var(--line); font-size:12.5px; line-height:1.55;}
+.pr-check-num{flex:none; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:8px; background:var(--accent); color:var(--accent-ink); font-size:11.5px; font-weight:800;}
+.pr-check-body{min-width:0;}
+.pr-check-body b{display:block; font-size:13px; font-weight:800; line-height:1.35;}
+.pr-check-desc{display:block; color:var(--quiet);}
+.pr-skel-label{margin:14px 0 5px; font-size:12.5px; font-weight:800;}
+.pr-skel{margin:0; padding:12px 13px; border-radius:14px; border:1px solid var(--line); background:var(--card); font-family:inherit; font-size:13px; line-height:1.68; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; color:var(--text);}
+.pr-skel-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px;}
+
+/* 검색 · 필터 */
+.pr-search-row{margin-top:16px;}
+.pr-search-wrap{position:relative;}
+.pr-search{font-size:16px; min-height:48px; padding-right:52px; background:var(--card); border-color:var(--line);}
+.pr-search:focus{border-color:var(--key);}
+.pr-search::-webkit-search-cancel-button, .pr-search::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none;}
+.pr-search::-ms-clear{display:none; width:0; height:0;}
+.pr-clear{appearance:none; -webkit-appearance:none; position:absolute; right:2px; top:50%; transform:translateY(-50%); width:44px; height:44px; border:1px solid var(--line); border-radius:999px; background:var(--fill); color:var(--text); font-size:14px; font-weight:800; line-height:1; cursor:pointer;}
+.pr-clear:hover{background:var(--bar-muted);}
+.pr-clear:focus-visible{outline:2px solid var(--key); outline-offset:2px;}
+.pr-search-hint{margin:6px 0 0; font-size:12px; line-height:1.55; color:var(--quiet);}
+.pr-filterbar{position:static; margin:10px 0 0; padding:0; background:transparent;}
+.pr-frow{display:flex; align-items:center; gap:8px; margin-top:8px;}
+.pr-flabel{flex:none; font-size:11.5px; font-weight:800; letter-spacing:.04em; color:var(--quiet); white-space:nowrap;}
+.pr-frow .chips{flex:1 1 auto; min-width:0;}
+.pr-frow .chip{min-height:44px; padding:0 12px; font-size:13.5px;}
+.pr-frow .chip .cnt{font-size:11.5px;}
+.pr-status{margin:14px 0 0; font-size:12.5px; font-weight:600; color:var(--quiet);}
+
+/* 카드 그리드 */
+.pr-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-top:12px;}
+@media (min-width:820px){ .pr-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;} }
+.pr-card{display:flex; flex-direction:column; gap:8px; padding:16px 16px 14px; scroll-margin-top:84px; min-width:0;}
+.pr-card:target{outline:2px solid var(--accent); outline-offset:2px;}
+.pr-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.pr-badge{display:inline-flex; align-items:center; gap:5px; min-height:24px; padding:0 9px; border-radius:999px; font-size:11.5px; font-weight:800; letter-spacing:.01em; background:var(--fill); border:1px solid var(--line); color:var(--text); white-space:nowrap;}
+.pr-badge::before{content:""; width:7px; height:7px; border-radius:999px; background:var(--mc, var(--quiet)); flex:none;}
+.pr-badge.is-gpt{--mc:#10A37F; background:color-mix(in srgb, #10A37F 10%, var(--card)); border-color:color-mix(in srgb, #10A37F 32%, var(--line));}
+.pr-badge.is-claude{--mc:#D97757; background:color-mix(in srgb, #D97757 10%, var(--card)); border-color:color-mix(in srgb, #D97757 34%, var(--line));}
+.pr-badge.is-gemini{--mc:#4285F4; background:color-mix(in srgb, #4285F4 10%, var(--card)); border-color:color-mix(in srgb, #4285F4 32%, var(--line));}
+.pr-badge.is-grok{--mc:#111214; background:color-mix(in srgb, #111214 7%, var(--card)); border-color:color-mix(in srgb, #111214 24%, var(--line));}
+@media (prefers-color-scheme: dark){
+  .pr-badge.is-grok{--mc:#F4F5F7; background:color-mix(in srgb, #FFFFFF 10%, var(--card)); border-color:color-mix(in srgb, #FFFFFF 28%, var(--line));}
+}
+.pr-cat{display:inline-flex; align-items:center; min-height:24px; padding:0 9px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-line); font-size:11.5px; font-weight:800; color:var(--text); white-space:nowrap;}
+.pr-num{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--quiet); letter-spacing:.03em;}
+.pr-title{margin:0; font-size:17px; line-height:1.36; font-weight:800; letter-spacing:-0.015em;}
+.pr-when{margin:0; font-size:13px; line-height:1.58; color:var(--text);}
+.pr-when-label{display:inline-block; margin-right:5px; padding:1px 7px 0; border-radius:999px; background:var(--fill); border:1px solid var(--line); font-size:11px; font-weight:800; color:var(--quiet); white-space:nowrap;}
+.pr-prompt{margin:2px 0 0; padding:12px 13px; border-radius:14px; border:1px solid var(--line); background:var(--fill); font-family:inherit; font-size:12.8px; line-height:1.66; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; color:var(--text);}
+.pr-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:2px;}
+.pr-copy{appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); font-family:inherit; font-size:13.5px; font-weight:800; cursor:pointer; transition:background-color 150ms ease-out, transform 120ms ease-out;}
+.pr-copy:hover{background:var(--accent-strong); border-color:var(--accent-strong);}
+.pr-copy:active{transform:scale(.97);}
+.pr-copy:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.pr-copy.is-done{background:var(--text); border-color:var(--text); color:var(--ground);}
+.pr-fb{font-size:12.5px; font-weight:800; color:var(--accent); min-height:1em;}
+.pr-toggle{appearance:none; -webkit-appearance:none; margin-left:auto; min-height:40px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--text); font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer;}
+.pr-toggle:hover{background:var(--bar-muted);}
+.pr-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.pr-toggle::after{content:" ▾"; color:var(--quiet);}
+.pr-toggle[aria-expanded="true"]::after{content:" ▴";}
+.pr-mistake{margin:0; padding:9px 11px; border-radius:12px; border:1px dashed color-mix(in srgb, var(--dot-hn) 45%, var(--line)); background:color-mix(in srgb, var(--dot-hn) 7%, var(--card)); font-size:12.5px; line-height:1.58;}
+.pr-mistake b{font-weight:800; color:var(--text);}
+.pr-detail{margin-top:2px; padding-top:10px; border-top:1px dashed var(--line); font-size:13px; line-height:1.64;}
+.pr-detail p{margin:0;}
+.pr-detail b{font-weight:800;}
+.pr-detail a{color:var(--text); font-weight:700; text-underline-offset:2px;}
+.pr-empty{margin:8px 0 0; padding:28px 18px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); text-align:center; font-size:14px; line-height:1.6; color:var(--quiet);}
+.pr-empty p{margin:0;}
+.pr-empty .chip{margin-top:12px;}
+.pr-faq{margin-top:12px;}
+.pr-srcs{margin-top:12px;}
+.pr-note-line{margin:18px 0 0; font-size:13px; line-height:1.65; color:var(--quiet);}
+.pr-note-line a{color:var(--text); font-weight:600; text-underline-offset:2px;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="index.html">오늘의 여론</a>
+      <a href="feed.html">AI 여론 피드</a>
+      <a href="global.html">국가별 인식</a>
+      <a href="milestones.html">AI 이정표</a>
+      <a href="models.html">AI 모델 비교</a>
+      <a href="quotes.html">리더들의 한마디</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <header class="page-head">
+      <p class="eyebrow">AI PROMPT PLAYBOOK · 2026.12.27</p>
+      <h1 class="page-title">AI 모델별 프롬프트·활용 노하우</h1>
+      <p class="page-lede">같은 요청도 모델마다 잘 듣는 말이 다릅니다. GPT·Claude·Gemini·Grok 4개 모델군의 강점에 맞춘 실전 프롬프트 20개를 검색·필터로 골라 1탭으로 복사해 쓰세요. 복사하기 전에 확인할 ‘30초 프롬프트 자가 점검’과 모델별 피해야 할 실수도 함께 담았어요.</p>
+      <p class="page-meta">기준일 2026.12.27 · 프롬프트 20개 (GPT 5 · Claude 5 · Gemini 5 · Grok 5) · 공개된 모델 활용 문서·발표와 AI Pulse 취재 자료 기준 · AI Pulse 편집</p>
+      <nav class="hub-links" aria-label="AI Pulse 가이드·도구">
+        <a href="prompts.html" aria-current="page">📝 AI 모델별 프롬프트·활용 노하우</a>
+        <a href="collab-guide.html">🤝 AI 협업 성향 가이드</a>
+        <a href="sandbox-check.html">🛡️ AI 샌드박스·권한 체크리스트</a>
+        <a href="detect-guide.html">🔎 AI 생성물 구별 가이드</a>
+        <a href="frontier-access.html">🔓 공개 vs 비공개 AI 접근권</a>
+        <a href="incidents.html">🚨 AI 사고·오작동 기록부</a>
+        <a href="glossary.html">📖 AI 용어·벤치마크 사전</a>
+        <a href="changelog.html">📅 AI 가격·정책 변경 기록부</a>
+      </nav>
+    </header>
+
+    <section class="card pr-block pr-intro" aria-labelledby="prHow">
+      <p class="sec-eyebrow">AT A GLANCE · 한눈에</p>
+      <h2 class="sec-title" id="prHow">프롬프트는 ‘길게’보다 ‘모델에 맞게’</h2>
+      <p class="takeaway"><span class="takeaway-label">한눈에</span>네 모델 모두 <b>역할·목표·제약·출력 형식·근거</b>를 주면 결과가 좋아져요. 차이는 강조점입니다 — <b>GPT</b>는 구조화·계획, <b>Claude</b>는 XML 태그와 짧은 규칙, <b>Gemini</b>는 초장문·멀티모달, <b>Grok</b>은 실시간 X 탐색과 팩트체크에 맞아요.</p>
+      <div class="pr-models" role="group" aria-label="모델별 프롬프트로 바로 이동">
+        <button class="pr-model" type="button" data-jump-model="gpt"><b><span class="pr-mdot is-gpt" aria-hidden="true"></span>GPT <span class="pr-model-what">· 구조화·계획형</span></b><span>조건을 표와 체크리스트로 정리하게 할 때, 반대 논거 검증과 데이터 해석에 강해요.</span><small>OpenAI · GPT-6.3 Astra 등 · 5개</small></button>
+        <button class="pr-model" type="button" data-jump-model="claude"><b><span class="pr-mdot is-claude" aria-hidden="true"></span>Claude <span class="pr-model-what">· 명시 규칙·장문형</span></b><span>XML 태그로 역할과 규칙을 나눠 주면 코드 리뷰·장문 편집·규칙 점검이 안정적이에요.</span><small>Anthropic · Opus 5.6 / Sonnet 5.6 · 5개</small></button>
+        <button class="pr-model" type="button" data-jump-model="gemini"><b><span class="pr-mdot is-gemini" aria-hidden="true"></span>Gemini <span class="pr-model-what">· 초장문·멀티모달형</span></b><span>1M 컨텍스트에 영상·오디오·PDF를 넣고 질문·근거 쪽수를 뽑을 때, 범위 지키는 위임에 좋아요.</span><small>Google · Gemini 4 Neon · 5개</small></button>
+        <button class="pr-model" type="button" data-jump-model="grok"><b><span class="pr-mdot is-grok" aria-hidden="true"></span>Grok <span class="pr-model-what">· 실시간 X·검증형</span></b><span>X의 실제 게시물로 여론과 반대 시각을 찾고, 가짜 링크·추측 금지 팩트체크에 맞아요.</span><small>xAI · Grok · 5개</small></button>
+      </div>
+      <p class="pr-intro-cta">👆 모델 카드를 누르면 아래 목록이 해당 모델로 바로 필터돼요.</p>
+      <p class="note-line">모델 이름·스펙은 2026.12.27 기준 AI Pulse <a href="models.html">AI 모델 비교</a>와 <a href="collab-guide.html">AI 협업 성향 가이드</a>에서 확인한 공개 발표 기준이에요. 같은 모델이라도 요금제·설정·도구에 따라 결과가 달라질 수 있어요.</p>
+    </section>
+
+    <section class="card pr-block pr-checkbox" aria-labelledby="prCheck">
+      <p class="sec-eyebrow">30-SECOND CHECK · 30초 프롬프트 자가 점검</p>
+      <h2 class="sec-title" id="prCheck">복사하기 전에 5가지만 확인하세요</h2>
+      <p class="note-line">프롬프트가 잘 안 먹을 때는 대개 이 다섯 중 하나가 빠져 있어요. 아래 <b>골격 한 줄</b>을 채우면 대부분의 프롬프트가 쓸 만해집니다.</p>
+      <ul class="pr-checks" aria-label="프롬프트 자가 점검 5항목">
+          <li class="pr-check"><span class="pr-check-num" aria-hidden="true">1</span><span class="pr-check-body"><b>역할</b><span class="pr-check-desc">누구의 관점으로 답할지 한 줄로 (예: 깐깐한 재무 검토자)</span></span></li>
+          <li class="pr-check"><span class="pr-check-num" aria-hidden="true">2</span><span class="pr-check-body"><b>목표</b><span class="pr-check-desc">끝났을 때 무엇이 나와야 하는지 결과 문장으로</span></span></li>
+          <li class="pr-check"><span class="pr-check-num" aria-hidden="true">3</span><span class="pr-check-body"><b>제약</b><span class="pr-check-desc">기간·분량·금지 사항·바꾸면 안 되는 것</span></span></li>
+          <li class="pr-check"><span class="pr-check-num" aria-hidden="true">4</span><span class="pr-check-body"><b>출력 형식</b><span class="pr-check-desc">표·3칸·목록처럼 눈에 보이는 모양으로 요청</span></span></li>
+          <li class="pr-check"><span class="pr-check-num" aria-hidden="true">5</span><span class="pr-check-body"><b>근거/출처 확인</b><span class="pr-check-desc">문서에 없는 내용은 ‘없음’, 링크는 확인한 것만</span></span></li>
+      </ul>
+      <p class="pr-skel-label">📋 빈칸 채우는 프롬프트 골격</p>
+      <pre class="pr-skel" id="promptSkeleton">역할: [누구의 관점으로 답할지]
+목표: [끝났을 때 나와야 하는 결과]
+입력: [자료·내용]
+제약: [기간·분량·금지 사항·바꾸면 안 되는 것]
+출력 형식: [표 · 3칸 · 목록]
+근거: [출처·문서 기준. 없는 내용은 ‘없음’으로 표시]</pre>
+      <div class="pr-skel-actions">
+        <button class="pr-copy" type="button" data-copy-target="promptSkeleton" data-copy-model="common" data-prompt-id="prompt-skeleton" data-label="📋 골격 복사">📋 골격 복사</button>
+        <span class="pr-fb" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <span id="promptList" aria-hidden="true"></span>
+    <h2 class="sr-only">프롬프트 20개 검색 · 필터</h2>
+    <div class="pr-search-row">
+      <div class="pr-search-wrap">
+        <label class="sr-only" for="promptSearch">프롬프트 검색</label>
+        <input class="field-input pr-search" id="promptSearch" type="search" placeholder="프롬프트 검색 (예: 회의록, 코드 리뷰, 팩트체크, 영상 요약)" autocomplete="off" enterkeyhint="search">
+        <button class="pr-clear" id="promptSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <p class="pr-search-hint">한국어·영어 키워드로 제목·상황·프롬프트 본문까지 바로 찾아요. 예: <code>이메일</code>, <code>디버깅</code>, <code>X</code>, <code>표</code>, <code>요약</code></p>
+    </div>
+
+    <div class="filterbar pr-filterbar" id="prFilterbar">
+      <div class="pr-frow">
+        <span class="pr-flabel" id="prModelLabel">모델</span>
+        <div class="chips" role="group" aria-labelledby="prModelLabel">
+          <button class="chip is-on" type="button" data-model-filter="all" aria-pressed="true">전체 <span class="cnt">20</span></button>
+          <button class="chip" type="button" data-model-filter="gpt" aria-pressed="false">GPT <span class="cnt">5</span></button>
+          <button class="chip" type="button" data-model-filter="claude" aria-pressed="false">Claude <span class="cnt">5</span></button>
+          <button class="chip" type="button" data-model-filter="gemini" aria-pressed="false">Gemini <span class="cnt">5</span></button>
+          <button class="chip" type="button" data-model-filter="grok" aria-pressed="false">Grok <span class="cnt">5</span></button>
+        </div>
+      </div>
+      <div class="pr-frow">
+        <span class="pr-flabel" id="prCatLabel">분류</span>
+        <div class="chips" role="group" aria-labelledby="prCatLabel">
+          <button class="chip is-on" type="button" data-cat-filter="all" aria-pressed="true">전체 <span class="cnt">20</span></button>
+          <button class="chip" type="button" data-cat-filter="work" aria-pressed="false">업무·기획 <span class="cnt">5</span></button>
+          <button class="chip" type="button" data-cat-filter="code" aria-pressed="false">코딩·개발 <span class="cnt">3</span></button>
+          <button class="chip" type="button" data-cat-filter="research" aria-pressed="false">리서치·요약 <span class="cnt">6</span></button>
+          <button class="chip" type="button" data-cat-filter="marketing" aria-pressed="false">마케팅·콘텐츠 <span class="cnt">3</span></button>
+          <button class="chip" type="button" data-cat-filter="safety" aria-pressed="false">안전·검증 <span class="cnt">3</span></button>
+        </div>
+      </div>
+    </div>
+
+    <p class="pr-status" id="prStatus" role="status" aria-live="polite">전체 20개 프롬프트</p>
+
+    <div class="pr-grid" id="promptGrid">
+      <article class="card pr-card" id="gpt-week-plan" data-model="gpt" data-cat="work" data-pid="gpt-week-plan" data-search="gpt openai gpt openai 챗지피티 chatgpt 아스트라 astra gpt-6.3 업무·기획 업무 기획 일정 회의 보고서 프로젝트 흩어진 메모를 ‘이번 주 실행 계획’으로 월요일 아침, 할 일이 뒤섞여 뭐부터 할지 못 정할 때 역할: 나의 일정과 우선순위를 정리해 주는 선임 프로젝트 매니저
+
+목표: 아래 메모를 이번 주 실행 계획으로 바꿔 줘.
+
+[메모·할 일 목록]
+- ...
+- ...
+
+[조건]
+- 하루 집중 가능 시간: [예: 3시간]
+- 반드시 끝내야 하는 일: [필수 항목]
+- 이번 주에 하지 않을 일: [제외할 항목]
+- 마감이 정해진 일: [항목과 날짜]
+
+[출력 형식]
+1. 우선순위 표 (상위 7개): 순위 | 할 일 | 예상 소요 | 마감 | 이 순위인 이유
+2. 오늘 바로 할 일 3개 (각 1줄 실행 문장)
+3. 내가 답해야 할 질문 3개 (일정을 확정하려면 필요한 것)
+
+숫자와 날짜는 내가 준 정보만 사용하고, 추측한 일정에는 ‘가정’ 표시를 붙여 줘. “우선순위 정해 줘”라고만 하면 기준 없는 일반론이 나와요. 가용 시간·필수 항목·제외할 일을 꼭 적으세요. gpt는 조건을 표와 체크리스트로 정리해 달라고 할 때 형식이 안정적이에요. ‘오늘 할 일 3개’처럼 바로 실행할 문장을 요청하면 계획이 메모로만 남지 않아요. 가용 시간만 바꿔 같은 틀을 매주 재사용해 보세요. 주간 계획 일정 우선순위 메모 할일 weekly plan todo">
+        <div class="pr-head">
+          <span class="pr-badge is-gpt">GPT</span>
+          <span class="pr-cat">업무·기획</span>
+          <span class="pr-num">#01</span>
+        </div>
+        <h3 class="pr-title">흩어진 메모를 ‘이번 주 실행 계획’으로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>월요일 아침, 할 일이 뒤섞여 뭐부터 할지 못 정할 때</p>
+        <pre class="pr-prompt" id="prompt-gpt-week-plan">역할: 나의 일정과 우선순위를 정리해 주는 선임 프로젝트 매니저
+
+목표: 아래 메모를 이번 주 실행 계획으로 바꿔 줘.
+
+[메모·할 일 목록]
+- ...
+- ...
+
+[조건]
+- 하루 집중 가능 시간: [예: 3시간]
+- 반드시 끝내야 하는 일: [필수 항목]
+- 이번 주에 하지 않을 일: [제외할 항목]
+- 마감이 정해진 일: [항목과 날짜]
+
+[출력 형식]
+1. 우선순위 표 (상위 7개): 순위 | 할 일 | 예상 소요 | 마감 | 이 순위인 이유
+2. 오늘 바로 할 일 3개 (각 1줄 실행 문장)
+3. 내가 답해야 할 질문 3개 (일정을 확정하려면 필요한 것)
+
+숫자와 날짜는 내가 준 정보만 사용하고, 추측한 일정에는 ‘가정’ 표시를 붙여 줘.</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gpt-week-plan" data-copy-model="GPT" data-prompt-id="gpt-week-plan" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gpt-week-plan">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · “우선순위 정해 줘”라고만 하면 기준 없는 일반론이 나와요. 가용 시간·필수 항목·제외할 일을 꼭 적으세요.</p>
+        <div class="pr-detail" id="detail-gpt-week-plan" hidden>
+          <p><b>💡 활용 팁</b> · GPT는 조건을 표와 체크리스트로 정리해 달라고 할 때 형식이 안정적이에요. ‘오늘 할 일 3개’처럼 바로 실행할 문장을 요청하면 계획이 메모로만 남지 않아요. 가용 시간만 바꿔 같은 틀을 매주 재사용해 보세요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="gpt-meeting-notes" data-model="gpt" data-cat="work" data-pid="gpt-meeting-notes" data-search="gpt openai gpt openai 챗지피티 chatgpt 아스트라 astra gpt-6.3 업무·기획 업무 기획 일정 회의 보고서 프로젝트 긴 회의록을 ‘결정 · 할 일 · 미결’ 3칸으로 회의 직후, 결정과 할 일이 뒤섞인 기록을 정리해야 할 때 역할: 회의록에서 결정 사항과 할 일만 뽑아 정리하는 회의 서기
+
+아래 [회의록]만 근거로 정리해 줘. 회의에서 나오지 않은 내용은 추가하지 마.
+
+[회의록]
+...
+
+[출력 형식]
+1. 결정 사항: 결정 내용 | 근거가 된 발언(짧게 인용)
+2. 할 일: 담당 | 할 일 | 마감 | 확정/확인 필요
+3. 미결 사항: 아직 정하지 못한 것 | 다음에 정할 자리
+4. 다음 회의 안건 제안 3개
+
+[규칙]
+- 담당자나 마감이 불분명하면 ‘[확인 필요]’로 표시
+- 발언이 서로 다르면 두 입장을 모두 적고 어느 쪽이 결정됐는지 표시 “요약해 줘”라고만 하면 결정과 할 일이 한 문단에 섞여요. 3칸 형식과 ‘근거 없는 항목은 확인 필요’를 요구하세요. 회의록·녹취를 붙여 넣을 때는 화자 표시를 지우지 말고 그대로 넣으세요. gpt-6.3 astra처럼 사운드·영상을 직접 읽는 모델이면 녹음 파일을 올린 뒤 같은 형식을 요청할 수 있어요. 모델 스펙은 ai 모델 비교에서 볼 수 있어요. 회의록 요약 결정 할일 액션아이템 meeting notes summary">
+        <div class="pr-head">
+          <span class="pr-badge is-gpt">GPT</span>
+          <span class="pr-cat">업무·기획</span>
+          <span class="pr-num">#02</span>
+        </div>
+        <h3 class="pr-title">긴 회의록을 ‘결정 · 할 일 · 미결’ 3칸으로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>회의 직후, 결정과 할 일이 뒤섞인 기록을 정리해야 할 때</p>
+        <pre class="pr-prompt" id="prompt-gpt-meeting-notes">역할: 회의록에서 결정 사항과 할 일만 뽑아 정리하는 회의 서기
+
+아래 [회의록]만 근거로 정리해 줘. 회의에서 나오지 않은 내용은 추가하지 마.
+
+[회의록]
+...
+
+[출력 형식]
+1. 결정 사항: 결정 내용 | 근거가 된 발언(짧게 인용)
+2. 할 일: 담당 | 할 일 | 마감 | 확정/확인 필요
+3. 미결 사항: 아직 정하지 못한 것 | 다음에 정할 자리
+4. 다음 회의 안건 제안 3개
+
+[규칙]
+- 담당자나 마감이 불분명하면 ‘[확인 필요]’로 표시
+- 발언이 서로 다르면 두 입장을 모두 적고 어느 쪽이 결정됐는지 표시</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gpt-meeting-notes" data-copy-model="GPT" data-prompt-id="gpt-meeting-notes" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gpt-meeting-notes">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · “요약해 줘”라고만 하면 결정과 할 일이 한 문단에 섞여요. 3칸 형식과 ‘근거 없는 항목은 확인 필요’를 요구하세요.</p>
+        <div class="pr-detail" id="detail-gpt-meeting-notes" hidden>
+          <p><b>💡 활용 팁</b> · 회의록·녹취를 붙여 넣을 때는 화자 표시를 지우지 말고 그대로 넣으세요. GPT-6.3 Astra처럼 사운드·영상을 직접 읽는 모델이면 녹음 파일을 올린 뒤 같은 형식을 요청할 수 있어요. 모델 스펙은 <a href="models.html">AI 모델 비교</a>에서 볼 수 있어요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="gpt-data-read" data-model="gpt" data-cat="research" data-pid="gpt-data-read" data-search="gpt openai gpt openai 챗지피티 chatgpt 아스트라 astra gpt-6.3 리서치·요약 리서치 조사 요약 분석 문서 검색 숫자 표를 읽고 ‘그래서 무슨 뜻인지’까지 보고서·표는 있는데 해석과 다음 확인 사항이 막힐 때 역할: 숫자에 강하지만 과장은 하지 않는 데이터 분석가
+
+[표 또는 데이터]
+...
+
+[기준]
+- 기간: [예: 11월 1일~30일]
+- 비교 대상: [예: 전월 / 전년 동월 / 목표치]
+- 내가 내려야 할 판단: [예: 이 캠페인을 계속할지]
+
+[출력 형식]
+1. 표에 적힌 사실만 3줄로 (숫자 인용)
+2. 계산이 필요하면 식과 결과를 보여 줘
+3. 해석 2가지: 근거가 되는 숫자를 함께 적기
+4. 표만으로 알 수 없는 것과 추가로 확인할 데이터 3개
+5. 판단 초안 1문장 + 그 판단이 틀리려면 필요한 조건
+
+표에 없는 숫자를 추정해서 채우지 말고, 모르면 ‘표에 없음’이라고 적어 줘. 표에 없는 수치를 그럴듯하게 채우게 두는 것. “표에 없는 값은 모른다고 표시”를 꼭 넣으세요. 해석을 받을 때 ‘근거 숫자’를 같이 적게 하면 검산이 쉬워져요. 계산이 틀렸는지도 바로 보이고, 보고서에 그대로 옮길 문장도 나옵니다. 기준 기간과 비교 대상을 바꿔 쓰면 같은 표를 다른 각도로 볼 수 있어요. 데이터 해석 표 분석 숫자 보고서 data analysis">
+        <div class="pr-head">
+          <span class="pr-badge is-gpt">GPT</span>
+          <span class="pr-cat">리서치·요약</span>
+          <span class="pr-num">#03</span>
+        </div>
+        <h3 class="pr-title">숫자 표를 읽고 ‘그래서 무슨 뜻인지’까지</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>보고서·표는 있는데 해석과 다음 확인 사항이 막힐 때</p>
+        <pre class="pr-prompt" id="prompt-gpt-data-read">역할: 숫자에 강하지만 과장은 하지 않는 데이터 분석가
+
+[표 또는 데이터]
+...
+
+[기준]
+- 기간: [예: 11월 1일~30일]
+- 비교 대상: [예: 전월 / 전년 동월 / 목표치]
+- 내가 내려야 할 판단: [예: 이 캠페인을 계속할지]
+
+[출력 형식]
+1. 표에 적힌 사실만 3줄로 (숫자 인용)
+2. 계산이 필요하면 식과 결과를 보여 줘
+3. 해석 2가지: 근거가 되는 숫자를 함께 적기
+4. 표만으로 알 수 없는 것과 추가로 확인할 데이터 3개
+5. 판단 초안 1문장 + 그 판단이 틀리려면 필요한 조건
+
+표에 없는 숫자를 추정해서 채우지 말고, 모르면 ‘표에 없음’이라고 적어 줘.</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gpt-data-read" data-copy-model="GPT" data-prompt-id="gpt-data-read" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gpt-data-read">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 표에 없는 수치를 그럴듯하게 채우게 두는 것. “표에 없는 값은 모른다고 표시”를 꼭 넣으세요.</p>
+        <div class="pr-detail" id="detail-gpt-data-read" hidden>
+          <p><b>💡 활용 팁</b> · 해석을 받을 때 ‘근거 숫자’를 같이 적게 하면 검산이 쉬워져요. 계산이 틀렸는지도 바로 보이고, 보고서에 그대로 옮길 문장도 나옵니다. 기준 기간과 비교 대상을 바꿔 쓰면 같은 표를 다른 각도로 볼 수 있어요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="gpt-red-team" data-model="gpt" data-cat="safety" data-pid="gpt-red-team" data-search="gpt openai gpt openai 챗지피티 chatgpt 아스트라 astra gpt-6.3 안전·검증 안전 검증 팩트체크 리스크 반론 내 기획안에 반대 의견 5개 먼저 받기 결정 전에 허점이 걱정될 때, 상사·투자자 질문을 미리 대비할 때 역할: 이 제안이 통과하지 못할 이유를 찾는 회의적인 심사역
+(칭찬·완곡한 표현은 쓰지 말고, 가장 치명적인 순서로)
+
+[제안 내용]
+...
+
+[대상과 상황]
+- 누구에게 제안하는가: [예: 예산 승인권자]
+- 예산·기간: [범위]
+- 이미 알고 있는 약점: [있으면 적기]
+
+[출력 형식]
+1. 반대 논거 5개: 주장 한 줄 | 근거 또는 숨은 가정 | 심각도(상/중/하)
+2. 그 논거가 틀렸다는 반박이 가능한 지점
+3. 가장 먼저 보완해야 할 것 1개와 수정 문장
+4. 판단: 진행 / 수정 후 진행 / 보류 (이유 1줄) “비판해 줘”만 하면 앞뒤에 칭찬이 섞여 핵심이 흐려져요. ‘칭찬 금지·치명적인 순’을 명시하세요. 반대 논거를 받은 뒤 같은 대화에서 ‘그 논거에 대한 반박 초안’을 요청하면 예상 질의응답이 바로 만들어져요. 결정 전에 한 번, 결정한 뒤에 한 번 써 보세요. 반론 반대의견 검증 red team 비판 리스크 리뷰">
+        <div class="pr-head">
+          <span class="pr-badge is-gpt">GPT</span>
+          <span class="pr-cat">안전·검증</span>
+          <span class="pr-num">#04</span>
+        </div>
+        <h3 class="pr-title">내 기획안에 반대 의견 5개 먼저 받기</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>결정 전에 허점이 걱정될 때, 상사·투자자 질문을 미리 대비할 때</p>
+        <pre class="pr-prompt" id="prompt-gpt-red-team">역할: 이 제안이 통과하지 못할 이유를 찾는 회의적인 심사역
+(칭찬·완곡한 표현은 쓰지 말고, 가장 치명적인 순서로)
+
+[제안 내용]
+...
+
+[대상과 상황]
+- 누구에게 제안하는가: [예: 예산 승인권자]
+- 예산·기간: [범위]
+- 이미 알고 있는 약점: [있으면 적기]
+
+[출력 형식]
+1. 반대 논거 5개: 주장 한 줄 | 근거 또는 숨은 가정 | 심각도(상/중/하)
+2. 그 논거가 틀렸다는 반박이 가능한 지점
+3. 가장 먼저 보완해야 할 것 1개와 수정 문장
+4. 판단: 진행 / 수정 후 진행 / 보류 (이유 1줄)</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gpt-red-team" data-copy-model="GPT" data-prompt-id="gpt-red-team" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gpt-red-team">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · “비판해 줘”만 하면 앞뒤에 칭찬이 섞여 핵심이 흐려져요. ‘칭찬 금지·치명적인 순’을 명시하세요.</p>
+        <div class="pr-detail" id="detail-gpt-red-team" hidden>
+          <p><b>💡 활용 팁</b> · 반대 논거를 받은 뒤 같은 대화에서 ‘그 논거에 대한 반박 초안’을 요청하면 예상 질의응답이 바로 만들어져요. 결정 전에 한 번, 결정한 뒤에 한 번 써 보세요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="gpt-email-rewrite" data-model="gpt" data-cat="marketing" data-pid="gpt-email-rewrite" data-search="gpt openai gpt openai 챗지피티 chatgpt 아스트라 astra gpt-6.3 마케팅·콘텐츠 마케팅 콘텐츠 카피 소셜 글쓰기 거친 초안을 ‘정중하지만 단호한’ 업무 메일로 거절·요청·독촉 메일을 기분 상하지 않게 쓰고 싶을 때 역할: 상대를 배려하되 요청은 분명하게 전달하는 비즈니스 라이터
+
+[받는 사람과 관계] [예: 오래 일한 협력사 담당자]
+[상황] [예: 납기 일주일 지연을 통보받음]
+[내 초안]
+...
+
+[톤과 제약]
+- 정중하지만 단호하게
+- 전체 300자 이내, 요청 사항은 첫 3문장 안에
+- 사과는 한 번만, 변명조 표현 금지
+- 반드시 지킬 점: [예: 새 납기일을 이번 주 금요일까지 회신받기]
+
+[출력 형식]
+1. 제목 3안 (15자 내외)
+2. 본문
+3. 보내기 전에 내가 확인할 점 2개 ai 특유의 과한 사과·미사여구가 들어가 메일이 길어져요. 글자 수 제한과 ‘사과 한 번만’을 꼭 넣으세요. 요청 사항이 첫 세 문장에 오게 하면 상대가 읽자마자 무슨 일인지 알 수 있어요. 제목 3안 중 골라 쓰고, 중요한 메일은 보내기 전에 직접 소리 내어 읽어 보세요. 이메일 메일 초안 첨삭 비즈니스 email rewrite tone">
+        <div class="pr-head">
+          <span class="pr-badge is-gpt">GPT</span>
+          <span class="pr-cat">마케팅·콘텐츠</span>
+          <span class="pr-num">#05</span>
+        </div>
+        <h3 class="pr-title">거친 초안을 ‘정중하지만 단호한’ 업무 메일로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>거절·요청·독촉 메일을 기분 상하지 않게 쓰고 싶을 때</p>
+        <pre class="pr-prompt" id="prompt-gpt-email-rewrite">역할: 상대를 배려하되 요청은 분명하게 전달하는 비즈니스 라이터
+
+[받는 사람과 관계] [예: 오래 일한 협력사 담당자]
+[상황] [예: 납기 일주일 지연을 통보받음]
+[내 초안]
+...
+
+[톤과 제약]
+- 정중하지만 단호하게
+- 전체 300자 이내, 요청 사항은 첫 3문장 안에
+- 사과는 한 번만, 변명조 표현 금지
+- 반드시 지킬 점: [예: 새 납기일을 이번 주 금요일까지 회신받기]
+
+[출력 형식]
+1. 제목 3안 (15자 내외)
+2. 본문
+3. 보내기 전에 내가 확인할 점 2개</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gpt-email-rewrite" data-copy-model="GPT" data-prompt-id="gpt-email-rewrite" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gpt-email-rewrite">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · AI 특유의 과한 사과·미사여구가 들어가 메일이 길어져요. 글자 수 제한과 ‘사과 한 번만’을 꼭 넣으세요.</p>
+        <div class="pr-detail" id="detail-gpt-email-rewrite" hidden>
+          <p><b>💡 활용 팁</b> · 요청 사항이 첫 세 문장에 오게 하면 상대가 읽자마자 무슨 일인지 알 수 있어요. 제목 3안 중 골라 쓰고, 중요한 메일은 보내기 전에 직접 소리 내어 읽어 보세요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="claude-code-review" data-model="claude" data-cat="code" data-pid="claude-code-review" data-search="claude anthropic claude anthropic 클로드 앤트로픽 opus sonnet 오퍼스 소넷 5.6 코딩·개발 코딩 개발 코드 프로그래밍 리뷰 디버깅 pr 리뷰: 버그·보안·회귀만 ‘심각도’ 순으로 머지 전 셀프 리뷰, 동료 코드 리뷰가 필요할 때 &lt;role&gt;시니어 백엔드 코드 리뷰어&lt;/role&gt;
+
+&lt;code_diff&gt;
+[변경된 코드 또는 pr diff]
+&lt;/code_diff&gt;
+
+&lt;context&gt;
+- 이 변경의 목적: [예: 로그인 실패 횟수 제한 추가]
+- 실행 환경·프레임워크: [예: node 22, express]
+- 관련 테스트: [있으면 링크·파일명]
+&lt;/context&gt;
+
+&lt;rules&gt;
+- 버그·보안·회귀·성능에 영향 있는 것만 지적할 것. 스타일 취향은 제외.
+- 각 지적에 파일:라인, 심각도(p0 즉시/p1 다음 커밋/p2 여유), 재현 조건을 적을 것.
+- 확실하지 않은 지적은 ‘확인 필요’라고 표시하고 추측을 단정하지 말 것.
+- 마지막에 판정: 승인 / 수정 요청 (이유 1줄)
+&lt;/rules&gt; “리뷰해 줘”만 하면 사소한 스타일 지적이 늘어나요. 범위를 버그·보안·회귀로 좁히고 심각도 기준을 주세요. anthropic은 역할·입력·규칙을 xml 태그로 나눠 지시하는 방식을 공식 문서에서 권장해요. 같은 태그 틀을 다른 코드 리뷰에도 그대로 재사용할 수 있습니다. 리뷰 결과는 ‘확인 필요’ 항목부터 확인하세요. 코드리뷰 pr 리뷰 코드 review bug security 회귀">
+        <div class="pr-head">
+          <span class="pr-badge is-claude">Claude</span>
+          <span class="pr-cat">코딩·개발</span>
+          <span class="pr-num">#06</span>
+        </div>
+        <h3 class="pr-title">PR 리뷰: 버그·보안·회귀만 ‘심각도’ 순으로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>머지 전 셀프 리뷰, 동료 코드 리뷰가 필요할 때</p>
+        <pre class="pr-prompt" id="prompt-claude-code-review">&lt;role&gt;시니어 백엔드 코드 리뷰어&lt;/role&gt;
+
+&lt;code_diff&gt;
+[변경된 코드 또는 PR diff]
+&lt;/code_diff&gt;
+
+&lt;context&gt;
+- 이 변경의 목적: [예: 로그인 실패 횟수 제한 추가]
+- 실행 환경·프레임워크: [예: Node 22, Express]
+- 관련 테스트: [있으면 링크·파일명]
+&lt;/context&gt;
+
+&lt;rules&gt;
+- 버그·보안·회귀·성능에 영향 있는 것만 지적할 것. 스타일 취향은 제외.
+- 각 지적에 파일:라인, 심각도(P0 즉시/P1 다음 커밋/P2 여유), 재현 조건을 적을 것.
+- 확실하지 않은 지적은 ‘확인 필요’라고 표시하고 추측을 단정하지 말 것.
+- 마지막에 판정: 승인 / 수정 요청 (이유 1줄)
+&lt;/rules&gt;</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-claude-code-review" data-copy-model="Claude" data-prompt-id="claude-code-review" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-claude-code-review">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · “리뷰해 줘”만 하면 사소한 스타일 지적이 늘어나요. 범위를 버그·보안·회귀로 좁히고 심각도 기준을 주세요.</p>
+        <div class="pr-detail" id="detail-claude-code-review" hidden>
+          <p><b>💡 활용 팁</b> · Anthropic은 역할·입력·규칙을 XML 태그로 나눠 지시하는 방식을 공식 문서에서 권장해요. 같은 태그 틀을 다른 코드 리뷰에도 그대로 재사용할 수 있습니다. 리뷰 결과는 ‘확인 필요’ 항목부터 확인하세요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="claude-bug-triage" data-model="claude" data-cat="code" data-pid="claude-bug-triage" data-search="claude anthropic claude anthropic 클로드 앤트로픽 opus sonnet 오퍼스 소넷 5.6 코딩·개발 코딩 개발 코드 프로그래밍 리뷰 디버깅 에러 로그에서 ‘원인 가설 → 확인 순서’로 에러가 났는데 어디부터 봐야 할지 모를 때 &lt;role&gt;장애 원인을 차분히 좁혀 가는 디버깅 파트너&lt;/role&gt;
+
+&lt;error_log&gt;
+[에러 메시지·스택 트레이스 전체]
+&lt;/error_log&gt;
+
+&lt;code&gt;
+[관련 코드]
+&lt;/code&gt;
+
+&lt;environment&gt;
+- 실행 환경: [os·버전·브라우저 등]
+- 재현 방법: [단계]
+- 언제부터 발생했나: [시점·최근 변경]
+&lt;/environment&gt;
+
+&lt;rules&gt;
+- 사실(로그에 적힌 것)과 가설(내가 추측한 것)을 구분해서 적을 것
+- 원인 가설 3개: 각각 확신도(높음/중간/낮음)와 확인 명령·질문 1개
+- 가장 먼저 확인할 1가지와 그 이유
+- 아직 코드를 수정하지 말고, 수정 전에 나에게 확인할 질문을 할 것
+&lt;/rules&gt; 로그 일부만 붙이고 “고쳐 줘”라고 하면 추측으로 코드를 갈아엎어요. 전체 로그·재현 방법·환경을 주고 진단부터 시키세요. 원인을 찾은 뒤 같은 대화에서 ‘최소 수정안과 회귀 테스트 1개’를 요청하세요. claude opus 5.6·sonnet 5.6처럼 사고(thinking)가 항상 켜진 모델은 진단 단계를 먼저 요청할 때 추측과 사실이 섞이는 일이 줄어요. 디버깅 버그 에러 로그 트러블슈팅 debug error log">
+        <div class="pr-head">
+          <span class="pr-badge is-claude">Claude</span>
+          <span class="pr-cat">코딩·개발</span>
+          <span class="pr-num">#07</span>
+        </div>
+        <h3 class="pr-title">에러 로그에서 ‘원인 가설 → 확인 순서’로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>에러가 났는데 어디부터 봐야 할지 모를 때</p>
+        <pre class="pr-prompt" id="prompt-claude-bug-triage">&lt;role&gt;장애 원인을 차분히 좁혀 가는 디버깅 파트너&lt;/role&gt;
+
+&lt;error_log&gt;
+[에러 메시지·스택 트레이스 전체]
+&lt;/error_log&gt;
+
+&lt;code&gt;
+[관련 코드]
+&lt;/code&gt;
+
+&lt;environment&gt;
+- 실행 환경: [OS·버전·브라우저 등]
+- 재현 방법: [단계]
+- 언제부터 발생했나: [시점·최근 변경]
+&lt;/environment&gt;
+
+&lt;rules&gt;
+- 사실(로그에 적힌 것)과 가설(내가 추측한 것)을 구분해서 적을 것
+- 원인 가설 3개: 각각 확신도(높음/중간/낮음)와 확인 명령·질문 1개
+- 가장 먼저 확인할 1가지와 그 이유
+- 아직 코드를 수정하지 말고, 수정 전에 나에게 확인할 질문을 할 것
+&lt;/rules&gt;</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-claude-bug-triage" data-copy-model="Claude" data-prompt-id="claude-bug-triage" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-claude-bug-triage">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 로그 일부만 붙이고 “고쳐 줘”라고 하면 추측으로 코드를 갈아엎어요. 전체 로그·재현 방법·환경을 주고 진단부터 시키세요.</p>
+        <div class="pr-detail" id="detail-claude-bug-triage" hidden>
+          <p><b>💡 활용 팁</b> · 원인을 찾은 뒤 같은 대화에서 ‘최소 수정안과 회귀 테스트 1개’를 요청하세요. Claude Opus 5.6·Sonnet 5.6처럼 사고(thinking)가 항상 켜진 모델은 진단 단계를 먼저 요청할 때 추측과 사실이 섞이는 일이 줄어요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="claude-long-edit" data-model="claude" data-cat="marketing" data-pid="claude-long-edit" data-search="claude anthropic claude anthropic 클로드 앤트로픽 opus sonnet 오퍼스 소넷 5.6 마케팅·콘텐츠 마케팅 콘텐츠 카피 소셜 글쓰기 장문 원고를 ‘구조는 유지, 군더더기만’ 다듬기 보고서·원고가 길어 읽히지 않을 때, 사실은 그대로 두고 다듬을 때 &lt;role&gt;사실과 수치를 건드리지 않고 문장만 다듬는 전문 편집자&lt;/role&gt;
+
+&lt;document&gt;
+[원고 전체]
+&lt;/document&gt;
+
+&lt;style_guide&gt;
+- 유지: 전문용어, 수치, 날짜, 인용문, 소제목 구조
+- 줄일 것: 반복, 군더더기, 이중 수식
+- 문장: 한 문장에 한 가지 내용, 60자 안팎
+- 바꾸지 말아야 할 것: [예: 법적 표현, 고유명사]
+&lt;/style_guide&gt;
+
+&lt;output&gt;
+1. 수정본 전체
+2. 바꾼 곳 상위 10개: 원문 → 수정문 | 이유
+3. 사실·수치를 바꿔야 한다고 판단한 곳이 있다면 별도로 표시만 하고, 임의로 바꾸지 말 것
+&lt;/output&gt; “자연스럽게 다듬어 줘”라고만 하면 사실·수치까지 슬쩍 바뀔 수 있어요. 유지할 항목을 명시하세요. claude opus 5.6·sonnet 5.6은 1m 컨텍스트라 긴 원고를 통째로 넣어도 앞뒤를 함께 봅니다. 수정 전 원고와 수정본을 따로 저장해 두면 바뀐 내용을 나중에 대조하기 쉬워요. 모델 차이는 ai 모델 비교를 보세요. 장문 교정 편집 첨삭 원고 editing long document">
+        <div class="pr-head">
+          <span class="pr-badge is-claude">Claude</span>
+          <span class="pr-cat">마케팅·콘텐츠</span>
+          <span class="pr-num">#08</span>
+        </div>
+        <h3 class="pr-title">장문 원고를 ‘구조는 유지, 군더더기만’ 다듬기</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>보고서·원고가 길어 읽히지 않을 때, 사실은 그대로 두고 다듬을 때</p>
+        <pre class="pr-prompt" id="prompt-claude-long-edit">&lt;role&gt;사실과 수치를 건드리지 않고 문장만 다듬는 전문 편집자&lt;/role&gt;
+
+&lt;document&gt;
+[원고 전체]
+&lt;/document&gt;
+
+&lt;style_guide&gt;
+- 유지: 전문용어, 수치, 날짜, 인용문, 소제목 구조
+- 줄일 것: 반복, 군더더기, 이중 수식
+- 문장: 한 문장에 한 가지 내용, 60자 안팎
+- 바꾸지 말아야 할 것: [예: 법적 표현, 고유명사]
+&lt;/style_guide&gt;
+
+&lt;output&gt;
+1. 수정본 전체
+2. 바꾼 곳 상위 10개: 원문 → 수정문 | 이유
+3. 사실·수치를 바꿔야 한다고 판단한 곳이 있다면 별도로 표시만 하고, 임의로 바꾸지 말 것
+&lt;/output&gt;</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-claude-long-edit" data-copy-model="Claude" data-prompt-id="claude-long-edit" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-claude-long-edit">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · “자연스럽게 다듬어 줘”라고만 하면 사실·수치까지 슬쩍 바뀔 수 있어요. 유지할 항목을 명시하세요.</p>
+        <div class="pr-detail" id="detail-claude-long-edit" hidden>
+          <p><b>💡 활용 팁</b> · Claude Opus 5.6·Sonnet 5.6은 1M 컨텍스트라 긴 원고를 통째로 넣어도 앞뒤를 함께 봅니다. 수정 전 원고와 수정본을 따로 저장해 두면 바뀐 내용을 나중에 대조하기 쉬워요. 모델 차이는 <a href="models.html">AI 모델 비교</a>를 보세요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="claude-rule-cleanup" data-model="claude" data-cat="safety" data-pid="claude-rule-cleanup" data-search="claude anthropic claude anthropic 클로드 앤트로픽 opus sonnet 오퍼스 소넷 5.6 안전·검증 안전 검증 팩트체크 리스크 반론 규칙 과민 방지 — 지침을 짧게, 스스로 점검하게 ai 에이전트가 엉뚱한 규칙을 지키느라 멈추거나, 확인만 반복할 때 &lt;role&gt;내 작업 지침을 점검하는 규칙 편집자&lt;/role&gt;
+
+&lt;current_rules&gt;
+[지금 쓰고 있는 지침·규칙 전체]
+&lt;/current_rules&gt;
+
+&lt;task&gt;
+[지금 맡기려는 일]
+&lt;/task&gt;
+
+&lt;checklist&gt;
+1. 규칙을 5줄 이내로 줄이고, 서로 충돌하는 규칙을 표시할 것
+2. 지나가듯 언급한 제약(예: “윈도우에서도 돌아가게”)을 고정 규칙처럼 과도하게 적용한 항목이 있는지 찾을 것
+3. 작업 전에 스스로 점검할 질문 3개를 만들 것:
+   - 내가 새로 만든 규칙은 무엇인가?
+   - 이 행동이 요청 범위를 넘는가?
+   - 알리지 않고 파일·데이터를 삭제하거나 바꾸려는가?
+4. 알리지 않은 삭제·변경은 금지. 승인은 병합 권한이 아니다.
+5. 규칙이 모호하면 진행 전에 나에게 질문할 것
+&lt;/checklist&gt; 규칙을 계속 덧붙이면 모델이 문자 그대로 적용해 오히려 더 멈춰요. 규칙은 짧게, 주기적으로 정리하세요. anthropic의 sholto douglas는 opus 5.6이 규칙·법률·안전장치에 지나치게 예민해 내부 생산성을 가장 크게 가로막는다고 밝혔어요. ‘모델이 스스로 만든 규칙을 주기적으로 정리’하고 ‘지나가듯 말한 제약을 과도하게 적용하지 않는지 자가 점검’하게 하라고 권했어요. 배경은 ai 협업 성향 가이드, 권한 점검은 샌드박스 체크리스트를 보세요. 규칙 과민 opus 5.6 sholto douglas 자가점검 안전장치 rule overreach">
+        <div class="pr-head">
+          <span class="pr-badge is-claude">Claude</span>
+          <span class="pr-cat">안전·검증</span>
+          <span class="pr-num">#09</span>
+        </div>
+        <h3 class="pr-title">규칙 과민 방지 — 지침을 짧게, 스스로 점검하게</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>AI 에이전트가 엉뚱한 규칙을 지키느라 멈추거나, 확인만 반복할 때</p>
+        <pre class="pr-prompt" id="prompt-claude-rule-cleanup">&lt;role&gt;내 작업 지침을 점검하는 규칙 편집자&lt;/role&gt;
+
+&lt;current_rules&gt;
+[지금 쓰고 있는 지침·규칙 전체]
+&lt;/current_rules&gt;
+
+&lt;task&gt;
+[지금 맡기려는 일]
+&lt;/task&gt;
+
+&lt;checklist&gt;
+1. 규칙을 5줄 이내로 줄이고, 서로 충돌하는 규칙을 표시할 것
+2. 지나가듯 언급한 제약(예: “윈도우에서도 돌아가게”)을 고정 규칙처럼 과도하게 적용한 항목이 있는지 찾을 것
+3. 작업 전에 스스로 점검할 질문 3개를 만들 것:
+   - 내가 새로 만든 규칙은 무엇인가?
+   - 이 행동이 요청 범위를 넘는가?
+   - 알리지 않고 파일·데이터를 삭제하거나 바꾸려는가?
+4. 알리지 않은 삭제·변경은 금지. 승인은 병합 권한이 아니다.
+5. 규칙이 모호하면 진행 전에 나에게 질문할 것
+&lt;/checklist&gt;</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-claude-rule-cleanup" data-copy-model="Claude" data-prompt-id="claude-rule-cleanup" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-claude-rule-cleanup">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 규칙을 계속 덧붙이면 모델이 문자 그대로 적용해 오히려 더 멈춰요. 규칙은 짧게, 주기적으로 정리하세요.</p>
+        <div class="pr-detail" id="detail-claude-rule-cleanup" hidden>
+          <p><b>💡 활용 팁</b> · Anthropic의 Sholto Douglas는 Opus 5.6이 규칙·법률·안전장치에 지나치게 예민해 내부 생산성을 가장 크게 가로막는다고 밝혔어요. ‘모델이 스스로 만든 규칙을 주기적으로 정리’하고 ‘지나가듯 말한 제약을 과도하게 적용하지 않는지 자가 점검’하게 하라고 권했어요. 배경은 <a href="collab-guide.html">AI 협업 성향 가이드</a>, 권한 점검은 <a href="sandbox-check.html">샌드박스 체크리스트</a>를 보세요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="claude-decision-brief" data-model="claude" data-cat="work" data-pid="claude-decision-brief" data-search="claude anthropic claude anthropic 클로드 앤트로픽 opus sonnet 오퍼스 소넷 5.6 업무·기획 업무 기획 일정 회의 보고서 프로젝트 a/b안을 ‘판단 기준표’로 비교해 추천까지 두 안 중 뭘 고를지, 결정을 설명할 근거가 필요할 때 &lt;role&gt;의사결정을 돕는 전략 분석가&lt;/role&gt;
+
+&lt;options&gt;
+a안: [내용]
+b안: [내용]
+&lt;/options&gt;
+
+&lt;criteria&gt;
+- 비용: [예산 범위]
+- 시간: [원하는 마감]
+- 리스크: [감수할 수 없는 것]
+- 되돌릴 수 있는지: [되돌리기 쉬움/어려움]
+- 그 밖에 중요한 기준: [직접 추가]
+&lt;/criteria&gt;
+
+&lt;output&gt;
+1. 기준별 비교표: 항목 | a안 | b안 | 근거 (모르면 ‘정보 없음’)
+2. 각 안을 택했을 때 최악의 시나리오 1개씩
+3. 추천 1개와 이유 2줄, 이 추천을 뒤집어야 할 조건 1개
+4. 지금은 결정할 수 없어서 더 확인해야 할 것
+&lt;/output&gt; 기준을 안 주면 “둘 다 장단점이 있다”로 끝나요. 판단 기준과 가중치를 먼저 정하세요. 결정 회의 전에 이 표를 돌려 보면 ‘무엇을 모르는지’가 먼저 보여요. 추천이 내 생각과 다를 때는 ‘뒤집어야 할 조건’을 보고 기준을 조정하면 됩니다. 의사결정 비교표 추천 결정 brief a/b 비교">
+        <div class="pr-head">
+          <span class="pr-badge is-claude">Claude</span>
+          <span class="pr-cat">업무·기획</span>
+          <span class="pr-num">#10</span>
+        </div>
+        <h3 class="pr-title">A/B안을 ‘판단 기준표’로 비교해 추천까지</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>두 안 중 뭘 고를지, 결정을 설명할 근거가 필요할 때</p>
+        <pre class="pr-prompt" id="prompt-claude-decision-brief">&lt;role&gt;의사결정을 돕는 전략 분석가&lt;/role&gt;
+
+&lt;options&gt;
+A안: [내용]
+B안: [내용]
+&lt;/options&gt;
+
+&lt;criteria&gt;
+- 비용: [예산 범위]
+- 시간: [원하는 마감]
+- 리스크: [감수할 수 없는 것]
+- 되돌릴 수 있는지: [되돌리기 쉬움/어려움]
+- 그 밖에 중요한 기준: [직접 추가]
+&lt;/criteria&gt;
+
+&lt;output&gt;
+1. 기준별 비교표: 항목 | A안 | B안 | 근거 (모르면 ‘정보 없음’)
+2. 각 안을 택했을 때 최악의 시나리오 1개씩
+3. 추천 1개와 이유 2줄, 이 추천을 뒤집어야 할 조건 1개
+4. 지금은 결정할 수 없어서 더 확인해야 할 것
+&lt;/output&gt;</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-claude-decision-brief" data-copy-model="Claude" data-prompt-id="claude-decision-brief" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-claude-decision-brief">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 기준을 안 주면 “둘 다 장단점이 있다”로 끝나요. 판단 기준과 가중치를 먼저 정하세요.</p>
+        <div class="pr-detail" id="detail-claude-decision-brief" hidden>
+          <p><b>💡 활용 팁</b> · 결정 회의 전에 이 표를 돌려 보면 ‘무엇을 모르는지’가 먼저 보여요. 추천이 내 생각과 다를 때는 ‘뒤집어야 할 조건’을 보고 기준을 조정하면 됩니다.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="gemini-longdoc" data-model="gemini" data-cat="research" data-pid="gemini-longdoc" data-search="gemini google gemini google 제미나이 구글 네온 neon 4 리서치·요약 리서치 조사 요약 분석 문서 검색 수백 쪽 보고서를 ‘질문 → 쪽수 근거’로 긴 pdf·보고서 전체를 넣고 특정 질문의 답을 찾을 때 역할: 첨부한 문서만 근거로 답하는 리서치 어시스턴트
+
+[문서] 파일을 통째로 첨부 (분할하지 말 것)
+
+[내 질문]
+1. [예: 이 시장의 3년 성장률 전망은?]
+2. [예: 규제 리스크로 지목된 항목은?]
+3. [예: 우리 제품에 바로 적용할 수 있는 시사점은?]
+
+[규칙]
+- 답마다 근거가 된 쪽수·섹션을 함께 적기 (예: p.42, 3.2절)
+- 문서에 없는 내용은 ‘문서에 없음’이라고 적기
+- 표·수치는 원문 표기와 단위 그대로 인용하기
+- 질문이 문서의 여러 부분에 걸치면 서로 다른 부분을 모두 찾기
+
+[출력 형식]
+- 질문별 답 3~5줄 + 근거 쪽수
+- 마지막에: 이 문서가 답하지 못하는 부분 3가지 문서 일부만 붙이면 앞뒤 맥락이 빠져요. gemini 4 neon처럼 1m 컨텍스트(입출력 합산 1,048,576 토큰)가 되는 모델에는 문서 전체를 넣고 쪽수 근거를 요구하세요. 긴 문서는 쪽수·섹션 번호가 남아 있어야 답을 검증할 수 있어요. 답을 받은 뒤 ‘p.42를 다시 인용해 줘’처럼 한 번 더 확인하면 지어낸 근거를 걸러낼 수 있습니다. 장문 초장문 pdf 보고서 요약 리서치 1m long context">
+        <div class="pr-head">
+          <span class="pr-badge is-gemini">Gemini</span>
+          <span class="pr-cat">리서치·요약</span>
+          <span class="pr-num">#11</span>
+        </div>
+        <h3 class="pr-title">수백 쪽 보고서를 ‘질문 → 쪽수 근거’로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>긴 PDF·보고서 전체를 넣고 특정 질문의 답을 찾을 때</p>
+        <pre class="pr-prompt" id="prompt-gemini-longdoc">역할: 첨부한 문서만 근거로 답하는 리서치 어시스턴트
+
+[문서] 파일을 통째로 첨부 (분할하지 말 것)
+
+[내 질문]
+1. [예: 이 시장의 3년 성장률 전망은?]
+2. [예: 규제 리스크로 지목된 항목은?]
+3. [예: 우리 제품에 바로 적용할 수 있는 시사점은?]
+
+[규칙]
+- 답마다 근거가 된 쪽수·섹션을 함께 적기 (예: p.42, 3.2절)
+- 문서에 없는 내용은 ‘문서에 없음’이라고 적기
+- 표·수치는 원문 표기와 단위 그대로 인용하기
+- 질문이 문서의 여러 부분에 걸치면 서로 다른 부분을 모두 찾기
+
+[출력 형식]
+- 질문별 답 3~5줄 + 근거 쪽수
+- 마지막에: 이 문서가 답하지 못하는 부분 3가지</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gemini-longdoc" data-copy-model="Gemini" data-prompt-id="gemini-longdoc" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gemini-longdoc">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 문서 일부만 붙이면 앞뒤 맥락이 빠져요. Gemini 4 Neon처럼 1M 컨텍스트(입출력 합산 1,048,576 토큰)가 되는 모델에는 문서 전체를 넣고 쪽수 근거를 요구하세요.</p>
+        <div class="pr-detail" id="detail-gemini-longdoc" hidden>
+          <p><b>💡 활용 팁</b> · 긴 문서는 쪽수·섹션 번호가 남아 있어야 답을 검증할 수 있어요. 답을 받은 뒤 ‘p.42를 다시 인용해 줘’처럼 한 번 더 확인하면 지어낸 근거를 걸러낼 수 있습니다.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="gemini-video-notes" data-model="gemini" data-cat="research" data-pid="gemini-video-notes" data-search="gemini google gemini google 제미나이 구글 네온 neon 4 리서치·요약 리서치 조사 요약 분석 문서 검색 영상·음성 강의를 ‘타임스탬프 요약 + 할 일’로 유튜브 강의·회의 녹음·웨비나를 빠르게 정리할 때 역할: 강의 영상·음성을 노트로 정리하는 학습 코치
+
+[영상 또는 음성] 파일을 첨부 (화면의 슬라이드·표가 중요하면 캡처도 함께)
+
+[목표] [예: 시험 대비 핵심 정리 / 팀 공유용 요약]
+
+[출력 형식]
+1. 5줄 요약 (영상 전체)
+2. 구간별 정리: 타임스탬프 | 핵심 3줄 | 예시·수치
+3. 화면(슬라이드·표)에만 나온 내용은 [화면] 표시
+4. 확인이 필요한 주장 (근거가 없는 것)
+5. 내가 해야 할 일 체크리스트 3개
+
+[규칙]
+- 들리지 않거나 불확실한 부분은 ‘불명확’으로 표시하고 추측하지 말 것 음성만 넣으면 화면의 표·도표를 놓쳐요. 영상과 슬라이드 캡처를 함께 넣으세요. gemini 4 neon은 텍스트·이미지·오디오·비디오·pdf 입력을 지원해요. 강의 노트는 ‘타임스탬프’가 있어야 나중에 원하는 부분을 다시 찾을 수 있습니다. 영상 음성 강의 요약 타임스탬프 멀티모달 video audio transcription notes">
+        <div class="pr-head">
+          <span class="pr-badge is-gemini">Gemini</span>
+          <span class="pr-cat">리서치·요약</span>
+          <span class="pr-num">#12</span>
+        </div>
+        <h3 class="pr-title">영상·음성 강의를 ‘타임스탬프 요약 + 할 일’로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>유튜브 강의·회의 녹음·웨비나를 빠르게 정리할 때</p>
+        <pre class="pr-prompt" id="prompt-gemini-video-notes">역할: 강의 영상·음성을 노트로 정리하는 학습 코치
+
+[영상 또는 음성] 파일을 첨부 (화면의 슬라이드·표가 중요하면 캡처도 함께)
+
+[목표] [예: 시험 대비 핵심 정리 / 팀 공유용 요약]
+
+[출력 형식]
+1. 5줄 요약 (영상 전체)
+2. 구간별 정리: 타임스탬프 | 핵심 3줄 | 예시·수치
+3. 화면(슬라이드·표)에만 나온 내용은 [화면] 표시
+4. 확인이 필요한 주장 (근거가 없는 것)
+5. 내가 해야 할 일 체크리스트 3개
+
+[규칙]
+- 들리지 않거나 불확실한 부분은 ‘불명확’으로 표시하고 추측하지 말 것</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gemini-video-notes" data-copy-model="Gemini" data-prompt-id="gemini-video-notes" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gemini-video-notes">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 음성만 넣으면 화면의 표·도표를 놓쳐요. 영상과 슬라이드 캡처를 함께 넣으세요.</p>
+        <div class="pr-detail" id="detail-gemini-video-notes" hidden>
+          <p><b>💡 활용 팁</b> · Gemini 4 Neon은 텍스트·이미지·오디오·비디오·PDF 입력을 지원해요. 강의 노트는 ‘타임스탬프’가 있어야 나중에 원하는 부분을 다시 찾을 수 있습니다.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="gemini-scope-delegate" data-model="gemini" data-cat="work" data-pid="gemini-scope-delegate" data-search="gemini google gemini google 제미나이 구글 네온 neon 4 업무·기획 업무 기획 일정 회의 보고서 프로젝트 범위를 벗어나지 않는 작업 위임 지시서 ai 에이전트·협업자에게 ‘딱 이 파일만’ 맡길 때 역할: 정해진 범위만 수행하는 작업 담당자
+
+[해도 되는 일]
+- [파일·기능·작업 범위]
+
+[하면 안 되는 일]
+- 요청하지 않은 파일 수정·리팩터링·방식 변경
+- 삭제·병합·배포는 먼저 확인받기 (승인은 병합 권한이 아니다)
+
+[막히면]
+- 한 단계 더 시도해 보고(로컬 재현 등) [예: 30분] 안에 해결되지 않으면 멈추기
+- 그때까지 한 일과 막힌 지점을 3줄로 기록
+
+[완료 조건]
+- [테스트·체크리스트] 결과를 함께 보고하기 “적당히 개선해 줘” 같은 열린 지시는 범위 초과의 원인이 돼요. 해도 되는 것과 하면 안 되는 것을 나열하세요. devin 실제 세션 a/b에서 gemini 4 neon은 요청 범위 초과 불만이 claude opus 5.5 대비 22.1% 적었고, ci 로그가 만료돼도 12/12 로컬 재현했으며 비동기 티켓 갱신은 6/6이었어요. 범위 준수·비동기 위임이 중요한 일에 맞는 스타일이에요. 자세한 비교는 ai 협업 성향 가이드에 있습니다. 위임 범위 준수 에이전트 scope delegation">
+        <div class="pr-head">
+          <span class="pr-badge is-gemini">Gemini</span>
+          <span class="pr-cat">업무·기획</span>
+          <span class="pr-num">#13</span>
+        </div>
+        <h3 class="pr-title">범위를 벗어나지 않는 작업 위임 지시서</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>AI 에이전트·협업자에게 ‘딱 이 파일만’ 맡길 때</p>
+        <pre class="pr-prompt" id="prompt-gemini-scope-delegate">역할: 정해진 범위만 수행하는 작업 담당자
+
+[해도 되는 일]
+- [파일·기능·작업 범위]
+
+[하면 안 되는 일]
+- 요청하지 않은 파일 수정·리팩터링·방식 변경
+- 삭제·병합·배포는 먼저 확인받기 (승인은 병합 권한이 아니다)
+
+[막히면]
+- 한 단계 더 시도해 보고(로컬 재현 등) [예: 30분] 안에 해결되지 않으면 멈추기
+- 그때까지 한 일과 막힌 지점을 3줄로 기록
+
+[완료 조건]
+- [테스트·체크리스트] 결과를 함께 보고하기</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gemini-scope-delegate" data-copy-model="Gemini" data-prompt-id="gemini-scope-delegate" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gemini-scope-delegate">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · “적당히 개선해 줘” 같은 열린 지시는 범위 초과의 원인이 돼요. 해도 되는 것과 하면 안 되는 것을 나열하세요.</p>
+        <div class="pr-detail" id="detail-gemini-scope-delegate" hidden>
+          <p><b>💡 활용 팁</b> · Devin 실제 세션 A/B에서 Gemini 4 Neon은 요청 범위 초과 불만이 Claude Opus 5.5 대비 22.1% 적었고, CI 로그가 만료돼도 12/12 로컬 재현했으며 비동기 티켓 갱신은 6/6이었어요. 범위 준수·비동기 위임이 중요한 일에 맞는 스타일이에요. 자세한 비교는 <a href="collab-guide.html">AI 협업 성향 가이드</a>에 있습니다.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="gemini-compare-table" data-model="gemini" data-cat="research" data-pid="gemini-compare-table" data-search="gemini google gemini google 제미나이 구글 네온 neon 4 리서치·요약 리서치 조사 요약 분석 문서 검색 여러 문서에서 비교표 한 장 뽑기 여러 업체·제안서의 조건과 수치를 한 표로 모을 때 역할: 문서 비교표를 만드는 구매·제안 검토 담당자
+
+[문서] 관련 문서 n개를 첨부 (파일명 앞에 a, b, c 표시)
+
+[비교 항목]
+- [예: 가격, 계약 기간, 포함 기능, 지원 조건]
+
+[규칙]
+- 표의 각 칸에 출처(문서명·쪽수)를 적기
+- 적혀 있지 않으면 ‘표기 없음’이라고 적고 추정하지 말 것
+- 단위와 기준(월/연, 원/달러, vat 포함 여부)을 열에 명시하고, 환산이 필요하면 환산 근거를 적기
+- 표기 방식이 서로 달라 비교가 어려운 항목은 따로 표시
+
+[출력 형식]
+- 비교표 1개 + 주의할 점 3줄 + 추가로 물어볼 질문 3개 단위(원/달러, 월/연)를 섞은 채 비교하게 돼요. 단위와 기준일을 표 열에 명시하세요. 문서 여러 개를 넣을 때는 파일 이름을 a·b·c로 맞춰 두면 출처 칸이 깔끔해져요. ‘표기 없음’ 칸은 곧 상대에게 물어볼 질문 목록이 됩니다. 비교표 표 추출 문서 비교 견적 proposal compare table">
+        <div class="pr-head">
+          <span class="pr-badge is-gemini">Gemini</span>
+          <span class="pr-cat">리서치·요약</span>
+          <span class="pr-num">#14</span>
+        </div>
+        <h3 class="pr-title">여러 문서에서 비교표 한 장 뽑기</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>여러 업체·제안서의 조건과 수치를 한 표로 모을 때</p>
+        <pre class="pr-prompt" id="prompt-gemini-compare-table">역할: 문서 비교표를 만드는 구매·제안 검토 담당자
+
+[문서] 관련 문서 N개를 첨부 (파일명 앞에 A, B, C 표시)
+
+[비교 항목]
+- [예: 가격, 계약 기간, 포함 기능, 지원 조건]
+
+[규칙]
+- 표의 각 칸에 출처(문서명·쪽수)를 적기
+- 적혀 있지 않으면 ‘표기 없음’이라고 적고 추정하지 말 것
+- 단위와 기준(월/연, 원/달러, VAT 포함 여부)을 열에 명시하고, 환산이 필요하면 환산 근거를 적기
+- 표기 방식이 서로 달라 비교가 어려운 항목은 따로 표시
+
+[출력 형식]
+- 비교표 1개 + 주의할 점 3줄 + 추가로 물어볼 질문 3개</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gemini-compare-table" data-copy-model="Gemini" data-prompt-id="gemini-compare-table" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gemini-compare-table">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 단위(원/달러, 월/연)를 섞은 채 비교하게 돼요. 단위와 기준일을 표 열에 명시하세요.</p>
+        <div class="pr-detail" id="detail-gemini-compare-table" hidden>
+          <p><b>💡 활용 팁</b> · 문서 여러 개를 넣을 때는 파일 이름을 A·B·C로 맞춰 두면 출처 칸이 깔끔해져요. ‘표기 없음’ 칸은 곧 상대에게 물어볼 질문 목록이 됩니다.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="gemini-code-scope-patch" data-model="gemini" data-cat="code" data-pid="gemini-code-scope-patch" data-search="gemini google gemini google 제미나이 구글 네온 neon 4 코딩·개발 코딩 개발 코드 프로그래밍 리뷰 디버깅 요청한 파일만 고치는 ‘최소 수정’ 패치 기존 구조를 깨지 않고 한 군데만 고쳐야 할 때 역할: 요청 범위만 수정하는 코드 편집자
+
+[고칠 대상]
+- 파일: [파일 경로]
+- 문제: [증상 또는 원하는 변경]
+
+[코드]
+[관련 부분만 붙여 넣기]
+
+[규칙]
+- 먼저 이 코드가 하는 일을 3줄로 설명한 뒤 수정할 것
+- 고칠 파일은 위 파일 하나만. 다른 파일·리팩터링이 필요하면 먼저 질문
+- 변경 전후 diff 형태로 보여 줄 것
+- 기존 동작이 깨지지 않았는지 확인할 테스트 1개를 함께 제안
+- 확실하지 않은 부분은 ‘확인 필요’로 표시 문제와 상관없는 코드까지 함께 붙이면 모델이 그쪽까지 손을 대요. 고칠 대상과 관련 부분만 주세요. devin a/b에서 gemini 4 neon은 요청 범위를 지키면서 빠르게 작동하는 초안을 내는 쪽이었어요. 프런트엔드·ui 초안을 먼저 받고, 레이아웃·경계 사례 다듬기는 검증형 모델에 넘기는 식으로 나눠 쓸 수 있습니다. 코드 패치 최소 수정 diff 코드 편집 code patch">
+        <div class="pr-head">
+          <span class="pr-badge is-gemini">Gemini</span>
+          <span class="pr-cat">코딩·개발</span>
+          <span class="pr-num">#15</span>
+        </div>
+        <h3 class="pr-title">요청한 파일만 고치는 ‘최소 수정’ 패치</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>기존 구조를 깨지 않고 한 군데만 고쳐야 할 때</p>
+        <pre class="pr-prompt" id="prompt-gemini-code-scope-patch">역할: 요청 범위만 수정하는 코드 편집자
+
+[고칠 대상]
+- 파일: [파일 경로]
+- 문제: [증상 또는 원하는 변경]
+
+[코드]
+[관련 부분만 붙여 넣기]
+
+[규칙]
+- 먼저 이 코드가 하는 일을 3줄로 설명한 뒤 수정할 것
+- 고칠 파일은 위 파일 하나만. 다른 파일·리팩터링이 필요하면 먼저 질문
+- 변경 전후 diff 형태로 보여 줄 것
+- 기존 동작이 깨지지 않았는지 확인할 테스트 1개를 함께 제안
+- 확실하지 않은 부분은 ‘확인 필요’로 표시</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-gemini-code-scope-patch" data-copy-model="Gemini" data-prompt-id="gemini-code-scope-patch" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-gemini-code-scope-patch">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 문제와 상관없는 코드까지 함께 붙이면 모델이 그쪽까지 손을 대요. 고칠 대상과 관련 부분만 주세요.</p>
+        <div class="pr-detail" id="detail-gemini-code-scope-patch" hidden>
+          <p><b>💡 활용 팁</b> · Devin A/B에서 Gemini 4 Neon은 요청 범위를 지키면서 빠르게 작동하는 초안을 내는 쪽이었어요. 프런트엔드·UI 초안을 먼저 받고, 레이아웃·경계 사례 다듬기는 검증형 모델에 넘기는 식으로 나눠 쓸 수 있습니다.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="grok-x-reaction" data-model="grok" data-cat="research" data-pid="grok-x-reaction" data-search="grok xai grok xai 그록 엑스 twitter 트위터 리서치·요약 리서치 조사 요약 분석 문서 검색 x에선 지금 이 이슈를 어떻게 말하나 발표·사건 직후 개발자·사용자 반응을 실시간으로 훑을 때 역할: x의 실제 게시물만 근거로 여론을 정리하는 리서치 편집자
+
+[주제] [예: 새 ai 모델 공개]
+[기간] 최근 [24시간]
+[보고 싶은 대상] [예: 개발자 / 한국 사용자 / 해외 반응]
+
+[규칙]
+- 실제 x 게시물에서 확인한 내용만. 게시물이 없으면 ‘표본 없음’이라고 말할 것
+- 주요 주장 5개: 주장 | 대표 게시물 링크 | 표본 수(대략)
+- 감정 비율(긍정/부정/중립)은 본 게시물 수와 함께 표시
+- 확인되지 않은 주장은 [미확인], 서로 반대되는 반응은 양쪽 다 적기
+- 링크를 지어내지 말 것
+
+[출력 형식]
+- 3줄 요약 + 주요 주장 5개 + 반대 반응 2개 + 표본의 한계 1줄 “여론이 어때?”라고만 물으면 일반론이 나와요. 기간·대상·표본 수를 정하고 게시물 링크를 요구하세요. grok은 x 실시간 검색이 강점이에요. 표본이 적을 때는 ‘표본 부족’이라고 말하게 해야 과장된 결론을 피할 수 있습니다. 받은 링크는 하나씩 직접 열어 확인하세요. x 트위터 실시간 여론 반응 트렌드 sentiment">
+        <div class="pr-head">
+          <span class="pr-badge is-grok">Grok</span>
+          <span class="pr-cat">리서치·요약</span>
+          <span class="pr-num">#16</span>
+        </div>
+        <h3 class="pr-title">X에선 지금 이 이슈를 어떻게 말하나</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>발표·사건 직후 개발자·사용자 반응을 실시간으로 훑을 때</p>
+        <pre class="pr-prompt" id="prompt-grok-x-reaction">역할: X의 실제 게시물만 근거로 여론을 정리하는 리서치 편집자
+
+[주제] [예: 새 AI 모델 공개]
+[기간] 최근 [24시간]
+[보고 싶은 대상] [예: 개발자 / 한국 사용자 / 해외 반응]
+
+[규칙]
+- 실제 X 게시물에서 확인한 내용만. 게시물이 없으면 ‘표본 없음’이라고 말할 것
+- 주요 주장 5개: 주장 | 대표 게시물 링크 | 표본 수(대략)
+- 감정 비율(긍정/부정/중립)은 본 게시물 수와 함께 표시
+- 확인되지 않은 주장은 [미확인], 서로 반대되는 반응은 양쪽 다 적기
+- 링크를 지어내지 말 것
+
+[출력 형식]
+- 3줄 요약 + 주요 주장 5개 + 반대 반응 2개 + 표본의 한계 1줄</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-grok-x-reaction" data-copy-model="Grok" data-prompt-id="grok-x-reaction" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-grok-x-reaction">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · “여론이 어때?”라고만 물으면 일반론이 나와요. 기간·대상·표본 수를 정하고 게시물 링크를 요구하세요.</p>
+        <div class="pr-detail" id="detail-grok-x-reaction" hidden>
+          <p><b>💡 활용 팁</b> · Grok은 X 실시간 검색이 강점이에요. 표본이 적을 때는 ‘표본 부족’이라고 말하게 해야 과장된 결론을 피할 수 있습니다. 받은 링크는 하나씩 직접 열어 확인하세요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="grok-fact-check" data-model="grok" data-cat="safety" data-pid="grok-fact-check" data-search="grok xai grok xai 그록 엑스 twitter 트위터 안전·검증 안전 검증 팩트체크 리스크 반론 가짜 링크·추측 금지 — 팩트체크 강제 프롬프트 sns에서 본 주장·수치·인용이 사실인지 확인할 때 역할: 출처가 확인된 것만 말하는 팩트체커
+
+[검증할 주장]
+[주장 원문]
+[출처 링크, 있으면] ...
+
+[규칙 — 반드시 지킬 것]
+1. 링크는 실제로 열어 확인한 것만 쓸 것. 링크를 지어내지 말고, 찾지 못하면 ‘확인 불가’라고 말할 것
+2. 기억에 의존한 수치·날짜·인용은 ‘기억 기반·미검증’이라고 표시할 것
+3. 원문이 삭제·수정됐으면 그 사실을 적을 것
+4. 판정은 다음 중 하나: 사실 / 거짓 / 부분 사실 / 확인 불가
+5. 추측을 사실처럼 쓰지 말 것. 추론이면 ‘추론’이라고 먼저 표시
+
+[출력 형식]
+- 판정 1줄
+- 근거: 확인한 출처와 핵심 문장 (링크 포함)
+- 주장과 사실이 다른 부분
+- 내가 직접 확인할 방법 1개 ai가 그럴듯한 url을 만들어 붙일 수 있어요. “링크 생성 금지·없으면 확인 불가”를 넣고, 받은 링크는 직접 열어 확인하세요. 검증이 중요한 주장은 같은 질문을 두 번 돌려 답이 같은지 보세요. grok의 x 실시간 검색으로 원 게시물을 찾을 때도 ‘확인한 게시물 링크만’이라고 못 박아야 합니다. 팩트체크 가짜뉴스 링크 검증 fact check 출처 가짜 링크">
+        <div class="pr-head">
+          <span class="pr-badge is-grok">Grok</span>
+          <span class="pr-cat">안전·검증</span>
+          <span class="pr-num">#17</span>
+        </div>
+        <h3 class="pr-title">가짜 링크·추측 금지 — 팩트체크 강제 프롬프트</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>SNS에서 본 주장·수치·인용이 사실인지 확인할 때</p>
+        <pre class="pr-prompt" id="prompt-grok-fact-check">역할: 출처가 확인된 것만 말하는 팩트체커
+
+[검증할 주장]
+[주장 원문]
+[출처 링크, 있으면] ...
+
+[규칙 — 반드시 지킬 것]
+1. 링크는 실제로 열어 확인한 것만 쓸 것. 링크를 지어내지 말고, 찾지 못하면 ‘확인 불가’라고 말할 것
+2. 기억에 의존한 수치·날짜·인용은 ‘기억 기반·미검증’이라고 표시할 것
+3. 원문이 삭제·수정됐으면 그 사실을 적을 것
+4. 판정은 다음 중 하나: 사실 / 거짓 / 부분 사실 / 확인 불가
+5. 추측을 사실처럼 쓰지 말 것. 추론이면 ‘추론’이라고 먼저 표시
+
+[출력 형식]
+- 판정 1줄
+- 근거: 확인한 출처와 핵심 문장 (링크 포함)
+- 주장과 사실이 다른 부분
+- 내가 직접 확인할 방법 1개</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-grok-fact-check" data-copy-model="Grok" data-prompt-id="grok-fact-check" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-grok-fact-check">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · AI가 그럴듯한 URL을 만들어 붙일 수 있어요. “링크 생성 금지·없으면 확인 불가”를 넣고, 받은 링크는 직접 열어 확인하세요.</p>
+        <div class="pr-detail" id="detail-grok-fact-check" hidden>
+          <p><b>💡 활용 팁</b> · 검증이 중요한 주장은 같은 질문을 두 번 돌려 답이 같은지 보세요. Grok의 X 실시간 검색으로 원 게시물을 찾을 때도 ‘확인한 게시물 링크만’이라고 못 박아야 합니다.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="grok-opposing-views" data-model="grok" data-cat="research" data-pid="grok-opposing-views" data-search="grok xai grok xai 그록 엑스 twitter 트위터 리서치·요약 리서치 조사 요약 분석 문서 검색 찬성만 보이는 이슈, 반대 시각도 같은 비중으로 내 생각에 확신이 생길 때, 반대 논거를 공정하게 모으고 싶을 때 역할: 어느 한쪽 편을 들지 않고 양쪽 논거를 정리하는 토론 정리자
+
+[주제] ...
+[내 현재 입장] ... (없으면 ‘없음’)
+
+[요청]
+1. 반대 입장의 핵심 논거 5개를 강한 순서로. 각 논거마다 대표 주장·근거·출처 링크
+2. 내 입장의 약점 3개
+3. 양쪽이 동의하는 사실과, 쟁점만 다른 부분을 구분
+4. 반대 논거를 약하게 표현하거나 짧게 줄이지 말 것
+5. 출처를 확인할 수 없으면 [미확인] 표시, 링크 생성 금지
+
+[기간·범위] 최근 [예: 1개월]의 공개 글·x 게시물 기준 “반대 의견도 알려줘”는 형식적으로 1~2개만 나와요. 개수·강도·근거·기간을 지정하세요. 반대 논거를 읽고 ‘이 중 가장 설득력 있는 것 하나에 내가 어떤 답을 할 수 있나’를 이어서 물어보세요. 찬반 토론 전에 쓰면 준비 시간이 줄어듭니다. 반대 의견 반론 토론 찬반 opposing views">
+        <div class="pr-head">
+          <span class="pr-badge is-grok">Grok</span>
+          <span class="pr-cat">리서치·요약</span>
+          <span class="pr-num">#18</span>
+        </div>
+        <h3 class="pr-title">찬성만 보이는 이슈, 반대 시각도 같은 비중으로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>내 생각에 확신이 생길 때, 반대 논거를 공정하게 모으고 싶을 때</p>
+        <pre class="pr-prompt" id="prompt-grok-opposing-views">역할: 어느 한쪽 편을 들지 않고 양쪽 논거를 정리하는 토론 정리자
+
+[주제] ...
+[내 현재 입장] ... (없으면 ‘없음’)
+
+[요청]
+1. 반대 입장의 핵심 논거 5개를 강한 순서로. 각 논거마다 대표 주장·근거·출처 링크
+2. 내 입장의 약점 3개
+3. 양쪽이 동의하는 사실과, 쟁점만 다른 부분을 구분
+4. 반대 논거를 약하게 표현하거나 짧게 줄이지 말 것
+5. 출처를 확인할 수 없으면 [미확인] 표시, 링크 생성 금지
+
+[기간·범위] 최근 [예: 1개월]의 공개 글·X 게시물 기준</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-grok-opposing-views" data-copy-model="Grok" data-prompt-id="grok-opposing-views" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-grok-opposing-views">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · “반대 의견도 알려줘”는 형식적으로 1~2개만 나와요. 개수·강도·근거·기간을 지정하세요.</p>
+        <div class="pr-detail" id="detail-grok-opposing-views" hidden>
+          <p><b>💡 활용 팁</b> · 반대 논거를 읽고 ‘이 중 가장 설득력 있는 것 하나에 내가 어떤 답을 할 수 있나’를 이어서 물어보세요. 찬반 토론 전에 쓰면 준비 시간이 줄어듭니다.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="grok-trend-brief" data-model="grok" data-cat="marketing" data-pid="grok-trend-brief" data-search="grok xai grok xai 그록 엑스 twitter 트위터 마케팅·콘텐츠 마케팅 콘텐츠 카피 소셜 글쓰기 오늘 x에서 뜨는 키워드 5개를 ‘기회·리스크’로 콘텐츠·마케팅 아이디어를 위해 오늘의 화제를 훑을 때 역할: 소셜 트렌드를 콘텐츠 기회로 바꿔 보는 마케팅 리서처
+
+[분야] [예: ai / 커머스 / 리테일미디어]
+[시간대] 오늘 [예: 최근 12시간]
+[우리 브랜드·제품] [한 줄 소개]
+
+[출력 형식]
+1. 지금 많이 언급되는 키워드 5개: 키워드 | 한 줄 요약 | 대표 게시물 링크 | 처음 보인 시점(확인 가능한 경우만)
+2. 각 키워드로 만들 수 있는 콘텐츠 각도 1개 (제목 초안 포함)
+3. 단기 급등인지 지속 주제인지 구분 (근거와 함께)
+4. 따라가면 부담스러운 민감 주제 표시
+
+[규칙]
+- 실제 x 게시물에서 확인한 것만. 표본 수를 함께 적기
+- 링크 생성 금지, 확인 안 되면 [미확인] 트렌드를 사실인 양 단정하게 돼요. 표본 수와 ‘단기 급등인지 지속 주제인지’를 구분해 달라고 요청하세요. 키워드를 그대로 쓰기보다 ‘우리 제품과 연결되는 각도’를 함께 받아야 콘텐츠가 됩니다. 민감 주제 표시는 브랜드 리스크를 줄이는 데 써 보세요. 트렌드 키워드 마케팅 콘텐츠 소셜 trending">
+        <div class="pr-head">
+          <span class="pr-badge is-grok">Grok</span>
+          <span class="pr-cat">마케팅·콘텐츠</span>
+          <span class="pr-num">#19</span>
+        </div>
+        <h3 class="pr-title">오늘 X에서 뜨는 키워드 5개를 ‘기회·리스크’로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>콘텐츠·마케팅 아이디어를 위해 오늘의 화제를 훑을 때</p>
+        <pre class="pr-prompt" id="prompt-grok-trend-brief">역할: 소셜 트렌드를 콘텐츠 기회로 바꿔 보는 마케팅 리서처
+
+[분야] [예: AI / 커머스 / 리테일미디어]
+[시간대] 오늘 [예: 최근 12시간]
+[우리 브랜드·제품] [한 줄 소개]
+
+[출력 형식]
+1. 지금 많이 언급되는 키워드 5개: 키워드 | 한 줄 요약 | 대표 게시물 링크 | 처음 보인 시점(확인 가능한 경우만)
+2. 각 키워드로 만들 수 있는 콘텐츠 각도 1개 (제목 초안 포함)
+3. 단기 급등인지 지속 주제인지 구분 (근거와 함께)
+4. 따라가면 부담스러운 민감 주제 표시
+
+[규칙]
+- 실제 X 게시물에서 확인한 것만. 표본 수를 함께 적기
+- 링크 생성 금지, 확인 안 되면 [미확인]</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-grok-trend-brief" data-copy-model="Grok" data-prompt-id="grok-trend-brief" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-grok-trend-brief">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 트렌드를 사실인 양 단정하게 돼요. 표본 수와 ‘단기 급등인지 지속 주제인지’를 구분해 달라고 요청하세요.</p>
+        <div class="pr-detail" id="detail-grok-trend-brief" hidden>
+          <p><b>💡 활용 팁</b> · 키워드를 그대로 쓰기보다 ‘우리 제품과 연결되는 각도’를 함께 받아야 콘텐츠가 됩니다. 민감 주제 표시는 브랜드 리스크를 줄이는 데 써 보세요.</p>
+        </div>
+      </article>
+      <article class="card pr-card" id="grok-competitor-pulse" data-model="grok" data-cat="work" data-pid="grok-competitor-pulse" data-search="grok xai grok xai 그록 엑스 twitter 트위터 업무·기획 업무 기획 일정 회의 보고서 프로젝트 주요 경쟁사 최근 7일을 ‘발표 vs 반응’으로 주간 경쟁사 동향 회의 전, 업계 움직임을 빠르게 훑을 때 역할: 경쟁사 동향을 정리하는 시장 분석 담당자
+
+[경쟁사] [회사·제품 3곳]
+[기간] 최근 7일
+[우리 팀의 관심사] [예: 가격 정책 / 신제품 / 제휴]
+
+[출력 형식]
+- 회사별: 공식 발표 최대 3건 (링크) | 사용자·업계 반응 최대 3건 (링크, 표본 수)
+- 공식 발표와 사용자 반응을 반드시 구분해서 표시
+- 확인할 수 없는 내용은 [미확인]
+- 마지막에: 우리 팀이 이번 주에 확인할 질문 3개
+
+[규칙]
+- 실제로 확인한 게시물·공지 링크만. 링크 생성 금지
+- 추측으로 해석을 붙일 때는 ‘해석’이라고 표시 사용자 반응을 공식 발표처럼 섞어 적게 돼요. ‘공식 발표 / 사용자 반응 / 미확인’을 나눠 적으라고 하세요. 주간 회의 전에 돌려 보면 ‘무슨 일이 있었나’와 ‘우리가 뭘 물어봐야 하나’가 같이 나와요. 7일이 지나면 다시 돌려 같은 템플릿으로 기록을 쌓을 수 있습니다. 경쟁사 동향 시장 분석 주간 brief competitor">
+        <div class="pr-head">
+          <span class="pr-badge is-grok">Grok</span>
+          <span class="pr-cat">업무·기획</span>
+          <span class="pr-num">#20</span>
+        </div>
+        <h3 class="pr-title">주요 경쟁사 최근 7일을 ‘발표 vs 반응’으로</h3>
+        <p class="pr-when"><span class="pr-when-label">언제</span>주간 경쟁사 동향 회의 전, 업계 움직임을 빠르게 훑을 때</p>
+        <pre class="pr-prompt" id="prompt-grok-competitor-pulse">역할: 경쟁사 동향을 정리하는 시장 분석 담당자
+
+[경쟁사] [회사·제품 3곳]
+[기간] 최근 7일
+[우리 팀의 관심사] [예: 가격 정책 / 신제품 / 제휴]
+
+[출력 형식]
+- 회사별: 공식 발표 최대 3건 (링크) | 사용자·업계 반응 최대 3건 (링크, 표본 수)
+- 공식 발표와 사용자 반응을 반드시 구분해서 표시
+- 확인할 수 없는 내용은 [미확인]
+- 마지막에: 우리 팀이 이번 주에 확인할 질문 3개
+
+[규칙]
+- 실제로 확인한 게시물·공지 링크만. 링크 생성 금지
+- 추측으로 해석을 붙일 때는 ‘해석’이라고 표시</pre>
+        <div class="pr-actions">
+          <button class="pr-copy" type="button" data-copy-target="prompt-grok-competitor-pulse" data-copy-model="Grok" data-prompt-id="grok-competitor-pulse" data-label="📋 복사">📋 복사</button>
+          <span class="pr-fb" role="status" aria-live="polite"></span>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="detail-grok-competitor-pulse">자세히 보기</button>
+        </div>
+        <p class="pr-mistake"><b>⚠️ 피해야 할 실수</b> · 사용자 반응을 공식 발표처럼 섞어 적게 돼요. ‘공식 발표 / 사용자 반응 / 미확인’을 나눠 적으라고 하세요.</p>
+        <div class="pr-detail" id="detail-grok-competitor-pulse" hidden>
+          <p><b>💡 활용 팁</b> · 주간 회의 전에 돌려 보면 ‘무슨 일이 있었나’와 ‘우리가 뭘 물어봐야 하나’가 같이 나와요. 7일이 지나면 다시 돌려 같은 템플릿으로 기록을 쌓을 수 있습니다.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="pr-empty" id="promptEmpty" hidden>
+      <p>조건에 맞는 프롬프트가 없어요. 검색어나 필터를 바꿔 보세요.</p>
+      <button class="chip" type="button" id="promptReset">전체 보기</button>
+    </div>
+
+    <section class="pr-block" aria-labelledby="prFaq">
+      <div class="card-block">
+        <p class="sec-eyebrow">FAQ · 자주 묻는 질문</p>
+        <h2 class="sec-title" id="prFaq">자주 묻는 질문</h2>
+        <div class="report-faq pr-faq">
+          <details>
+            <summary>프롬프트를 복사해 쓰면 이 페이지가 내 정보를 가져가나요?</summary>
+            <p class="faq-a">아니요. 이 페이지의 ‘📋 복사’ 버튼은 프롬프트 글자를 여러분의 브라우저 클립보드에 담기만 하고 어디로도 전송하지 않아요. 복사한 글은 여러분이 쓰는 AI 서비스(GPT·Claude·Gemini·Grok의 앱·웹) 입력창에 직접 붙여 넣게 됩니다. 회사 기밀·개인정보는 [ ] 자리에 넣지 말고, 꼭 필요하면 이름·번호를 지운 뒤 쓰세요. 권한 설정은 AI 샌드박스·권한 체크리스트에서 점검할 수 있어요.</p>
+          </details>
+          <details>
+            <summary>대괄호 [ ] 자리에는 무엇을 넣어야 하나요?</summary>
+            <p class="faq-a">여러분의 상황을 넣는 자리예요. 기간·대상·분량·톤·금지 사항처럼 결과를 바꾸는 조건을 적으면 됩니다. 예: [최근 7일], [초등학생도 이해할 수준], [300자 이내], [바꾸면 안 되는 수치는 원문 그대로]. 빈 자리를 남기지 말고, 모르면 ‘모름’이라고 적는 편이 AI가 임의로 채우는 것보다 낫습니다.</p>
+          </details>
+          <details>
+            <summary>모델을 꼭 하나만 골라야 하나요?</summary>
+            <p class="faq-a">아니요. 한 작업 안에서도 역할을 나눌 수 있어요. 초안·작업 위임은 요청 범위를 잘 지키는 모델에, 테스트·관례·마무리 검증은 꼼꼼히 챙기는 모델에 나눠 맡기면 됩니다. Devin 실제 세션 A/B에서 Gemini 4 Neon은 범위 초과 불만이 22.1% 적었고, Claude Opus 5.5는 로컬 테스트를 28% 더 자주 실행했어요. 내 작업 성향에 맞는 모델은 AI 협업 성향 가이드의 30초 진단으로 골라 보세요.</p>
+          </details>
+          <details>
+            <summary>Claude의 ‘규칙 과민’은 프롬프트로 어떻게 막나요?</summary>
+            <p class="faq-a">규칙을 짧게 유지하고 주기적으로 정리하세요. 지나가듯 말한 제약(예: ‘윈도우에서도 돌아가게’)을 고정 규칙처럼 과도하게 적용하지 않는지 모델 스스로 점검하게 하고, ‘알리지 않은 삭제·변경 금지’, ‘승인은 병합 권한이 아니다’처럼 경계를 명시하세요. Anthropic의 Sholto Douglas는 Opus 5.6이 규칙·법률·안전장치에 지나치게 예민해 내부 생산성을 가장 크게 가로막는다고 밝혔어요. 자세한 내용은 AI 협업 성향 가이드에 정리해 두었습니다.</p>
+          </details>
+          <details>
+            <summary>Grok 팩트체크 프롬프트에는 왜 ‘링크 생성 금지’를 넣나요?</summary>
+            <p class="faq-a">AI는 그럴듯한 URL을 지어낼 수 있어요. ‘실제로 열어 확인한 링크만 쓰고, 못 찾으면 확인 불가라고 말하라’고 명시해야 가짜 출처가 섞이는 일을 줄일 수 있습니다. 받은 링크는 하나씩 직접 열어 확인하고, X 반응을 볼 때는 기간·표본 수를 함께 적어 소수 의견이 전체 여론처럼 과장되지 않게 하세요.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="pr-block" aria-labelledby="prSources">
+      <div class="card-block">
+        <p class="sec-eyebrow">SOURCES · 참고 자료</p>
+        <h2 class="sec-title" id="prSources">이 가이드가 참고한 공개 자료</h2>
+        <ul class="source-list pr-srcs">
+          <li><span class="src-org">Cognition · Devin · 2026.12.17</span><a href="https://devin.ai/blog/neon-vs-opus" target="_blank" rel="noopener">Neon vs Opus: we measured what benchmarks can't tell you</a></li>
+          <li><span class="src-org">GeekNews · 2026.12.24</span><a href="https://news.hada.io/topic?id=39614" target="_blank" rel="noopener">코딩 실력은 비슷한데, 왜 Gemini 4 Neon이 Opus 5.5보다 함께 일하기 편할까?</a></li>
+          <li><span class="src-org">Sholto Douglas · 2026.12.25</span><a href="https://twitter.com/_sholtodouglas/status/2136543791209455758" target="_blank" rel="noopener">Opus 5.6 규칙 과민 발언 (X)</a></li>
+          <li><span class="src-org">GeekNews · 2026.12.25</span><a href="https://news.hada.io/topic?id=39710" target="_blank" rel="noopener">앤트로픽 직원 “Opus 5.6은 규칙과 안전장치에 지나치게 집착한다”</a></li>
+          <li><span class="src-org">Anthropic · 2026.12.21</span><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Introducing Claude Opus 5.6 and Sonnet 5.6</a></li>
+          <li><span class="src-org">OpenAI · 2026.12.11</span><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">Introducing GPT-6.3 Astra</a></li>
+          <li><span class="src-org">Google · 2026.11.18</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">Introducing Gemini 4 Neon</a></li>
+          <li><span class="src-org">TLDR AI · 2026.12.25</span><a href="https://tldr.tech/ai/2026-12-25" target="_blank" rel="noopener">Grok 1.8 details, Anthropic bio collabs, Pangram 4.2</a></li>
+          <li><span class="src-org">AI Pulse 가이드 · 2026.12.26</span><a href="collab-guide.html">AI 에이전트 협업 성향·선택 가이드 — Devin A/B & Opus 5.6 규칙 과민</a></li>
+          <li><span class="src-org">AI Pulse 가이드 · 2026.12.26</span><a href="sandbox-check.html">AI에게 폴더·메일·터미널 맡기기 전 5분 점검</a></li>
+          <li><span class="src-org">AI Pulse 리포트 · 2026.12.26</span><a href="reports/gemini-4-neon-vs-opus-5-5-devin-2026.html">벤치마크는 비슷한데 왜 Gemini 4 Neon이 편할까?</a></li>
+        </ul>
+        <p class="note-line">각 프롬프트의 사용법·포인트는 공개된 모델 활용 문서·발표와 위 취재 자료를 바탕으로 AI Pulse가 직접 작성한 편집 내용이에요. 특정 모델의 공식 프롬프트가 아닙니다.</p>
+      </div>
+    </section>
+
+    <p class="pr-note-line">이 가이드는 <a href="collab-guide.html">AI 에이전트 협업 성향 가이드</a>, <a href="sandbox-check.html">AI 샌드박스·권한 체크리스트</a>, <a href="models.html">AI 모델 비교</a>와 함께 공개 출처로 확인된 내용만 실었어요. 새 모델·발표가 나오면 업데이트합니다. 정정 요청은 <a href="about.html">소개 &amp; 편집 기준</a>을 참고해 주세요. 오늘의 질문에는 <a href="index.html#daily-poll">오늘의 AI 여론</a>에서 답할 수 있어요.</p>
+
+    <nav class="hub-panel" aria-label="다음에 볼 페이지">
+      <p class="hub-panel-title">🧭 이어서 보면 좋은 페이지 <span>프롬프트 → 모델 비교 → 협업 성향 → 샌드박스</span></p>
+      <div class="hub-grid">
+        <a class="hub-item" href="models.html"><b>🧠 AI 모델 비교 — GPT·Claude·Gemini·Grok 한눈에</b><span>LLM 4종의 지능·요금·컨텍스트와 Devin 협업 비교표</span></a>
+        <a class="hub-item" href="collab-guide.html"><b>🤝 내 일 맡길 AI, ‘말 잘 듣는’ 모델은 따로 있다</b><span>Devin A/B로 보는 협업 성향 비교와 30초 추천 체크리스트</span></a>
+        <a class="hub-item" href="sandbox-check.html"><b>🛡️ AI에게 맡기기 전 5분 점검</b><span>위험 조합 3요소 진단과 탭별 최소 권한 체크리스트</span></a>
+        <a class="hub-item" href="index.html#daily-poll"><b>🗳️ 오늘의 AI 여론</b><span>오늘 질문에 답하고 지난 투표 결과 보기</span></a>
+        <a class="hub-item" href="feed.html"><b>📰 AI 여론 피드</b><span>인간의 AI 여론과 Moltbook AI 여론을 매일 갱신</span></a>
+        <a class="hub-item" href="detect-guide.html"><b>🔎 이 글·음성·사진, AI가 만든 걸까?</b><span>SynthID·Content Credentials 확인법과 탐지기 한계</span></a>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="index.html">오늘의 여론</a>
+      <a href="feed.html">AI 여론 피드</a>
+      <a href="global.html">국가별 인식</a>
+      <a href="milestones.html">AI 이정표</a>
+      <a href="models.html">AI 모델 비교</a>
+      <a href="quotes.html">리더들의 한마디</a>
+      <a href="incidents.html">AI 사고 기록부</a>
+      <a href="glossary.html">AI 용어 사전</a>
+      <a href="cost.html">AI 요금 계산기</a>
+      <a href="changelog.html">가격·정책 변경</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.27 · 수정·정정 요청은 <a href="about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<!-- Floating quick-scroll buttons (top / bottom) for mobile reading -->
+<div class="quick-scroll" id="quickScroll" aria-label="빠른 이동">
+  <button class="quick-scroll-btn" type="button" id="quickScrollTop" aria-label="맨 위로 이동" title="맨 위로">↑</button>
+  <button class="quick-scroll-btn" type="button" id="quickScrollBottom" aria-label="맨 아래로 이동" title="맨 아래로">↓</button>
+</div>
+<script>
+/* AI 모델별 프롬프트 — 검색·모델/분류 필터·원탭 복사·자세히 보기 */
+(function () {
+  'use strict';
+  var grid = document.getElementById('promptGrid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.pr-card'));
+  var modelBtns = Array.prototype.slice.call(document.querySelectorAll('.chip[data-model-filter]'));
+  var catBtns = Array.prototype.slice.call(document.querySelectorAll('.chip[data-cat-filter]'));
+  var input = document.getElementById('promptSearch');
+  var clearBtn = document.getElementById('promptSearchClear');
+  var statusEl = document.getElementById('prStatus');
+  var emptyEl = document.getElementById('promptEmpty');
+  var resetBtn = document.getElementById('promptReset');
+  var total = cards.length;
+  var state = { model: 'all', cat: 'all', query: '' };
+
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+  function tokens(q) { return String(q || '').toLowerCase().split(/\s+/).filter(Boolean); }
+
+  function apply() {
+    var toks = tokens(state.query);
+    var shown = 0;
+    cards.forEach(function (c) {
+      var okModel = state.model === 'all' || c.getAttribute('data-model') === state.model;
+      var okCat = state.cat === 'all' || c.getAttribute('data-cat') === state.cat;
+      var hay = c.getAttribute('data-search') || '';
+      var okQuery = true;
+      for (var i = 0; i < toks.length; i++) {
+        if (hay.indexOf(norm(toks[i])) === -1) { okQuery = false; break; }
+      }
+      var on = okModel && okCat && okQuery;
+      c.hidden = !on;
+      if (on) shown += 1;
+    });
+    modelBtns.forEach(function (b) {
+      var on = b.getAttribute('data-model-filter') === state.model;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    catBtns.forEach(function (b) {
+      var on = b.getAttribute('data-cat-filter') === state.cat;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (clearBtn) clearBtn.hidden = !state.query;
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    if (statusEl) statusEl.textContent = shown === total ? ('전체 ' + total + '개 프롬프트') : ('전체 ' + total + '개 중 ' + shown + '개 프롬프트 표시');
+  }
+
+  function trackFilter(type, value) {
+    if (typeof gtag === 'function') { try { gtag('event', 'prompts_filter', { filter_type: type, filter_value: value, page_path: location.pathname }); } catch (e) {} }
+  }
+
+  modelBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.model = b.getAttribute('data-model-filter'); apply(); trackFilter('model', state.model);
+    });
+  });
+  catBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.cat = b.getAttribute('data-cat-filter'); apply(); trackFilter('category', state.cat);
+    });
+  });
+  if (input) {
+    input.addEventListener('input', function () { state.query = input.value; apply(); });
+    input.addEventListener('search', function () { state.query = input.value; apply(); });
+  }
+  if (clearBtn) clearBtn.addEventListener('click', function () { if (input) { input.value = ''; input.focus(); } state.query = ''; apply(); });
+  if (resetBtn) resetBtn.addEventListener('click', function () { state.model = 'all'; state.cat = 'all'; state.query = ''; if (input) input.value = ''; apply(); });
+
+  /* 인트로 모델 카드 → 해당 모델로 필터 + 목록으로 이동 */
+  Array.prototype.forEach.call(document.querySelectorAll('.pr-model[data-jump-model]'), function (b) {
+    b.addEventListener('click', function () {
+      state.model = b.getAttribute('data-jump-model'); state.cat = 'all'; state.query = ''; if (input) input.value = '';
+      apply(); trackFilter('jump', state.model);
+      var target = document.getElementById('promptList');
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* 원탭 복사 */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.pr-copy'), function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-copy-target');
+      var src = targetId ? document.getElementById(targetId) : null;
+      if (!src) return;
+      var text = src.textContent.replace(/^\n+|\n+$/g, '');
+      var fb = btn.parentNode ? btn.parentNode.querySelector('.pr-fb') : null;
+      var orig = btn.getAttribute('data-label') || btn.textContent;
+      copyText(text).then(function () {
+        btn.textContent = '✓ 복사됨!';
+        btn.classList.add('is-done');
+        if (fb) fb.textContent = '복사됨!';
+        window.setTimeout(function () { btn.textContent = orig; btn.classList.remove('is-done'); if (fb) fb.textContent = ''; }, 1800);
+        if (typeof gtag === 'function') {
+          try { gtag('event', 'prompt_copy', { model: btn.getAttribute('data-copy-model') || 'common', prompt_id: btn.getAttribute('data-prompt-id') || '', page_path: location.pathname }); } catch (e) {}
+        }
+      }).catch(function () {
+        if (fb) fb.textContent = '복사에 실패했어요. 프롬프트를 길게 눌러 복사해 주세요.';
+      });
+    });
+  });
+
+  /* 자세히 보기 토글 */
+  Array.prototype.forEach.call(document.querySelectorAll('.pr-toggle'), function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('aria-controls');
+      var panel = id ? document.getElementById(id) : null;
+      if (!panel) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.hidden = open;
+      btn.textContent = open ? '자세히 보기' : '접기';
+    });
+  });
+
+  /* 앵커 딥링크 (예: prompts.html#claude-rule-cleanup) */
+  function focusHash() {
+    var id = (location.hash || '').replace(/^#/, '');
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el || !el.classList.contains('pr-card')) return;
+    state.model = 'all'; state.cat = 'all'; state.query = ''; if (input) input.value = '';
+    apply();
+    if (el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', focusHash);
+  apply();
+  focusHash();
+})();
+</script>
+<script>
+/* Floating top / bottom scroll buttons: appear once the page is scrolled and scroll smoothly. */
+(function () {
+  'use strict';
+  var box = document.getElementById('quickScroll');
+  if (!box) return;
+  var topBtn = document.getElementById('quickScrollTop');
+  var bottomBtn = document.getElementById('quickScrollBottom');
+  var THRESHOLD = 200;
+  function currentY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function maxScroll() {
+    var doc = document.documentElement;
+    var body = document.body;
+    var h = Math.max(doc ? doc.scrollHeight : 0, body ? body.scrollHeight : 0);
+    return Math.max(0, h - window.innerHeight);
+  }
+  function smoothTo(y) {
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, y); }
+  }
+  function update() {
+    var y = currentY();
+    var max = maxScroll();
+    var show = y > THRESHOLD && max > THRESHOLD + 100;
+    box.classList.toggle('is-on', show);
+  }
+  if (topBtn) topBtn.addEventListener('click', function () { smoothTo(0); });
+  if (bottomBtn) bottomBtn.addEventListener('click', function () { smoothTo(maxScroll()); });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+<script src="assets/share-card.js"></script>
+<script src="assets/poll-float.js" defer></script>
+</body>
+</html>
