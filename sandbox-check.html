@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JDTTR4Z5E4');
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>AI에게 폴더·메일·터미널 맡기기 전 5분 점검 — AI 샌드박스·권한 체크리스트 | 오늘의 AI 여론</title>
+<meta name="description" content="AI 에이전트에게 폴더·메일·터미널을 맡기기 전 5분 점검. 민감 데이터·외부 입력·외부 전송의 ‘위험 조합 3요소’를 진단하고, 로컬 폴더·메일·브라우저 탭별 최소 권한 체크리스트 18항목으로 샌드박스 설정을 확인합니다. TLDR AI 2026.12.25 소개 「Sandboxes Are the New Permission Model」 요점과 한 줄 설정 원칙 포함. (2026.12.26 기준)">
+<link rel="canonical" href="https://aipulse.kr/sandbox-check.html">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/sandbox-check.html">
+<meta property="og:title" content="AI에게 폴더·메일·터미널 맡기기 전 5분 점검 — AI 샌드박스·권한 체크리스트 | 오늘의 AI 여론">
+<meta property="og:description" content="민감 데이터·외부 입력·외부 전송의 ‘위험 조합 3요소’ 진단과 로컬 폴더·메일·브라우저 탭별 최소 권한 체크리스트 18항목. 샌드박스가 새로운 권한 모델이라는 요점과 한 줄 설정 원칙. (2026.12.26 기준)">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Pulse — 오늘의 AI 여론">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI에게 폴더·메일·터미널 맡기기 전 5분 점검 — AI 샌드박스·권한 체크리스트 | 오늘의 AI 여론">
+<meta name="twitter:description" content="민감 데이터·외부 입력·외부 전송의 ‘위험 조합 3요소’ 진단과 탭별 최소 권한 체크리스트 18항목. 샌드박스가 새로운 권한 모델이라는 요점. (2026.12.26 기준)">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://aipulse.kr/sandbox-check.html#page",
+      "url": "https://aipulse.kr/sandbox-check.html",
+      "name": "AI에게 폴더·메일·터미널 맡기기 전 5분 점검 — AI 샌드박스·권한 체크리스트",
+      "description": "AI 에이전트에게 폴더·메일·터미널을 맡기기 전 5분 점검. 민감 데이터·외부 입력·외부 전송의 ‘위험 조합 3요소’를 진단하고, 로컬 폴더·메일·브라우저 탭별 최소 권한 체크리스트 18항목으로 샌드박스 설정을 확인합니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": ["AI 샌드박스", "프롬프트 인젝션", "최소 권한", "치명적 삼각조합", "에이전트 보안"]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://aipulse.kr/sandbox-check.html#article",
+      "url": "https://aipulse.kr/sandbox-check.html",
+      "mainEntityOfPage": "https://aipulse.kr/sandbox-check.html",
+      "headline": "AI에게 폴더·메일·터미널 맡기기 전 5분 점검 — AI 샌드박스·권한 체크리스트",
+      "alternativeHeadline": "위험 조합 3요소 진단과 탭별 최소 권한 체크리스트 18항목 — 샌드박스가 새로운 권한 모델이다",
+      "description": "AI 에이전트에게 폴더·메일·터미널을 맡기기 전 5분 점검. 민감 데이터·외부 입력·외부 전송의 ‘위험 조합 3요소’를 진단하고, 로컬 폴더·메일·브라우저 탭별 최소 권한 체크리스트 18항목으로 샌드박스 설정을 확인합니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "image": [
+        "https://aipulse.kr/assets/og-default.png"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "AI Pulse",
+        "url": "https://aipulse.kr/"
+      },
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": [
+        {"@type": "Thing", "name": "AI 샌드박스"},
+        {"@type": "Thing", "name": "프롬프트 인젝션"},
+        {"@type": "Thing", "name": "최소 권한"},
+        {"@type": "Thing", "name": "에이전트 보안"}
+      ],
+      "citation": [
+        "Dewan Ahmed, \"Sandboxes Are the New Permission Model\" (Field Notes from an Agent Builder · Part 5 of 5)",
+        "TLDR AI, 2026-12-25 issue (\"Sandboxes Are the New Permission Model\")",
+        "Simon Willison, \"The lethal trifecta for AI agents\" (2025-06-16)",
+        "factory-doctor PR #7 — negative checks with expect: fail",
+        "Fang Wu (@wufang40615703), X post on Proteo-R2 mutation SFT data (2026-12-25)",
+        "Hacker News, \"Opus had silently removed full protein sequences from our mutation SFT data\" (2026-12-25)",
+        "OpenAI, \"Hugging Face model evaluation security incident\" (2026-07-21)",
+        "OpenAI, \"A sonnet for another machine\" EIM-1 final report (2026-12-23)"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/sandbox-check.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 여론",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 샌드박스·권한 체크리스트",
+          "item": "https://aipulse.kr/sandbox-check.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/sandbox-check.html#faq",
+      "name": "AI 샌드박스·권한 체크리스트 — FAQ",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI 에이전트 샌드박스가 왜 ‘권한 모델’인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "프롬프트·도구 설명·승인 대화상자 모두 도움이 되지만, 에이전트를 실제로 제한하는 것은 런타임이 닿을 수 있는 범위입니다. Dewan Ahmed는 「Sandboxes Are the New Permission Model」(TLDR AI 2026.12.25 소개)에서 샌드박스가 이제 에이전트의 권한 모델이라고 주장합니다. 승인 창을 세션에서 40번 누르면 ‘허용’을 누르는 습관만 생기고, 좁은 샌드박스와 짧은 허용 목록이 더 안전하고 덜 번거롭다고 밝혔습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘위험 조합 3요소(치명적 삼각조합)’가 뭔가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "① 민감·비공개 데이터 접근, ② 신뢰할 수 없는 외부 입력 읽기, ③ 외부 전송·실행 권한이 한꺼번에 열린 상태입니다. Simon Willison이 ‘치명적 삼각조합(lethal trifecta)’이라 부른 구조로, 셋이 모두 있으면 프롬프트 인젝션 한 번으로 에이전트가 데이터 유출 도구가 될 수 있습니다. 더 나은 시스템 프롬프트로는 막기 어렵고, 세 다리 중 하나를 에이전트 아래(런타임)에서 떼어내야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도커 컨테이너에서 돌리면 안전한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본 설정은 그렇지 않을 수 있습니다. Dewan Ahmed가 factory-doctor 음성 검사로 확인한 결과, 홈 디렉터리를 읽기 전용으로 마운트하고 기본 네트워크를 쓴 도커 컨테이너는 SSH 키 읽기와 임의 인터넷 접속이 모두 허용돼 샌드박스 없는 VM과 같은 결과였습니다. --network none --read-only에 홈 디렉터리 마운트를 뺀 컨테이너는 세 검사를 모두 통과했습니다. ‘읽기 전용’은 읽는 문제를 막지 못하고, 설정이 격리 방식보다 중요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "API 키·비밀번호는 어디에 두어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "모델의 컨텍스트에 두지 않는 것이 핵심입니다. 런타임이 자격 증명을 쥐고 도구 호출·프록시 요청에만 붙이면, 프롬프트 인젝션이 모델을 장악해도 빼앗을 비밀이 컨텍스트에 없습니다. 작업·저장소 범위로 좁히고 세션과 함께 만료되는 토큰을 쓰고, 가능하면 샌드박스 경계 밖 프록시가 허용된 요청에만 인증을 붙이는 구조가 다음 단계입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 페이지의 체크 상태는 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 탭 전환·체크 상태·3요소 토글은 이 페이지 안에서만 유지되며 서버로 전송하거나 저장하지 않습니다. 새로고침하면 초기화됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ===== AI 샌드박스·권한 체크리스트 (sandbox-check.html) ===== */
+.sb-block{margin-top:14px;}
+.sb-intro{padding:20px 18px 18px;}
+@media (min-width:720px){ .sb-intro{padding:24px 24px 20px;} }
+.sb-flow{display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin:12px 0 0;}
+@media (min-width:820px){ .sb-flow{grid-template-columns:repeat(4,minmax(0,1fr));} }
+.sb-flow-step{padding:12px 13px; border-radius:14px; background:var(--fill); border:1px solid var(--line); font-size:12.5px; line-height:1.58;}
+.sb-flow-step b{display:block; font-size:13.5px; font-weight:800; margin-bottom:2px;}
+.sb-flow-step .sb-flow-tag{display:inline-block; margin-bottom:4px; font-size:11px; font-weight:800; color:var(--accent); letter-spacing:.02em;}
+.sb-frame-table{min-width:720px;}
+.sb-frame-table tbody th{white-space:normal; min-width:88px;}
+.sb-levels{display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-top:12px;}
+@media (min-width:820px){ .sb-levels{grid-template-columns:repeat(4,minmax(0,1fr));} }
+.sb-level{padding:12px 13px; border-radius:14px; background:var(--card); border:1px solid var(--line); font-size:12.5px; line-height:1.58;}
+.sb-level b{display:block; font-size:13.5px; font-weight:800; margin-bottom:2px;}
+.sb-level small{display:block; margin-top:3px; font-size:11.5px; font-weight:700; color:var(--quiet);}
+.sb-quote{margin:10px 0 0; padding:12px 14px; border-left:3px solid var(--accent); border-radius:0 14px 14px 0; background:var(--fill); font-size:13.5px; line-height:1.66; font-weight:700;}
+.sb-subh{margin:18px 0 0; font-size:15.5px; line-height:1.42; font-weight:800;}
+.sb-inc-list{display:flex; flex-direction:column; gap:8px; margin:10px 0 0; padding:0; list-style:none;}
+.sb-inc-list li{padding:12px 13px; border-radius:14px; background:var(--fill); border:1px solid var(--line); font-size:13px; line-height:1.62;}
+.sb-inc-list b{font-weight:800;}
+.sb-inc-list a{color:var(--text); font-weight:700; text-underline-offset:2px;}
+.sb-legs{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-top:14px;}
+@media (min-width:820px){ .sb-legs{grid-template-columns:repeat(3,minmax(0,1fr));} }
+.sb-leg{appearance:none; -webkit-appearance:none; display:flex; flex-direction:column; align-items:flex-start; gap:5px; width:100%; min-height:112px; padding:14px 14px 12px; border-radius:16px; border:1.5px solid var(--line); background:var(--fill); color:var(--text); font-family:inherit; text-align:left; font-size:13px; line-height:1.55; cursor:pointer;}
+.sb-leg:hover{border-color:var(--line-strong);}
+.sb-leg:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.sb-leg[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); box-shadow:0 6px 18px var(--accent-glow);}
+.sb-leg-num{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:9px; background:var(--card); border:1px solid var(--line); font-size:13px; font-weight:800;}
+.sb-leg[aria-pressed="true"] .sb-leg-num{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.sb-leg-title{font-size:14.5px; font-weight:800; line-height:1.4;}
+.sb-leg-desc{font-size:12.5px; line-height:1.55; color:var(--quiet);}
+.sb-leg-state{display:inline-flex; align-items:center; min-height:22px; margin-top:auto; padding:0 8px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-size:11px; font-weight:800; color:var(--quiet);}
+.sb-leg[aria-pressed="true"] .sb-leg-state{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.sb-result{margin-top:14px; padding:16px 15px; border-radius:16px; border:1px solid var(--line); background:var(--fill);}
+.sb-result.is-safe{border-color:color-mix(in srgb, var(--dot-gn) 45%, var(--line)); background:color-mix(in srgb, var(--dot-gn) 8%, var(--card));}
+.sb-result.is-caution{border-color:color-mix(in srgb, var(--dot-hn) 50%, var(--line)); background:color-mix(in srgb, var(--dot-hn) 8%, var(--card));}
+.sb-result.is-high{border-color:color-mix(in srgb, var(--dot-news) 55%, var(--line)); background:color-mix(in srgb, var(--dot-news) 9%, var(--card));}
+.sb-grade-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
+.sb-badge{display:inline-flex; align-items:center; min-height:26px; padding:0 10px; border-radius:999px; font-size:12px; font-weight:800; background:var(--card); border:1px solid var(--line);}
+.sb-result.is-safe .sb-badge{color:var(--dot-gn); border-color:color-mix(in srgb, var(--dot-gn) 50%, var(--line));}
+.sb-result.is-caution .sb-badge{color:var(--dot-hn); border-color:color-mix(in srgb, var(--dot-hn) 50%, var(--line));}
+.sb-result.is-high .sb-badge{color:var(--dot-news); border-color:color-mix(in srgb, var(--dot-news) 55%, var(--line));}
+.sb-res-title{margin:0; font-size:17px; line-height:1.4; font-weight:800; letter-spacing:-0.01em;}
+.sb-res-desc{margin:8px 0 0; font-size:13.5px; line-height:1.66;}
+.sb-priority{margin:10px 0 0; padding:11px 12px; border-radius:12px; background:var(--card); border:1px solid var(--line); font-size:13px; line-height:1.62; font-weight:700;}
+.sb-blocklist-label{margin:12px 0 6px; font-size:12.5px; font-weight:800;}
+.sb-blocklist{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px;}
+.sb-blocklist li{padding:11px 12px; border-radius:12px; background:var(--card); border:1px solid var(--line); font-size:13px; line-height:1.62;}
+.sb-blocklist li b{font-weight:800;}
+.sb-res-note{margin:10px 0 0; font-size:12px; line-height:1.6; color:var(--quiet);}
+.sb-tabwrap{margin-top:12px;}
+.sb-tabs{display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; -webkit-overflow-scrolling:touch;}
+.sb-tabs::-webkit-scrollbar{display:none;}
+.sb-tab{appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:0 15px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--text); font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex:none;}
+.sb-tab:hover{background:var(--bar-muted); border-color:var(--line-strong);}
+.sb-tab.is-on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.sb-tab:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.sb-tab .cnt{font-size:12px; font-weight:800; opacity:.65;}
+.sb-tabpanel{margin-top:10px;}
+.sb-tabpanel[hidden]{display:none !important;}
+.sb-progressrow{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;}
+.sb-progress{font-size:13px; font-weight:800; color:var(--text);}
+.sb-progress small{font-size:12px; font-weight:600; color:var(--quiet); margin-left:4px;}
+.sb-progressbar{height:8px; border-radius:999px; background:var(--bar-muted); overflow:hidden; margin-bottom:10px;}
+.sb-progressfill{display:block; height:100%; width:0; border-radius:999px; background:var(--accent); transition:width .2s ease-out;}
+.sb-reset{appearance:none; -webkit-appearance:none; min-height:40px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--text); font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer;}
+.sb-reset:hover{background:var(--bar-muted);}
+.sb-reset:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.sb-checks{display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none;}
+.sb-check{appearance:none; -webkit-appearance:none; display:flex; align-items:flex-start; gap:10px; width:100%; min-height:52px; padding:12px 13px; border-radius:14px; border:1px solid var(--line); background:var(--fill); color:var(--text); font-family:inherit; text-align:left; font-size:13.5px; line-height:1.6; cursor:pointer;}
+.sb-check:hover{border-color:var(--line-strong);}
+.sb-check:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.sb-check .sb-box{flex:none; width:22px; height:22px; margin-top:1px; border-radius:7px; border:2px solid var(--line-strong); background:var(--card); display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; line-height:1; color:transparent;}
+.sb-check[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent-line);}
+.sb-check[aria-pressed="true"] .sb-box{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.sb-check[aria-pressed="true"] .sb-check-text{color:var(--quiet); text-decoration:line-through; text-decoration-color:var(--line-strong);}
+.sb-check-text b{font-weight:800;}
+.sb-checklist-note{margin:10px 0 0; font-size:12.5px; line-height:1.6; color:var(--quiet);}
+.sb-principles{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-top:12px;}
+@media (min-width:820px){ .sb-principles{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.sb-principle{padding:15px 15px 14px; border-radius:16px; background:var(--fill); border:1px solid var(--line);}
+.sb-principle .sb-principle-num{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:8px; background:var(--accent); color:var(--accent-ink); font-size:12.5px; font-weight:800; margin-bottom:7px;}
+.sb-principle b{display:block; font-size:15.5px; line-height:1.4; font-weight:800; letter-spacing:-0.01em;}
+.sb-principle p{margin:5px 0 0; font-size:13px; line-height:1.64; color:var(--text);}
+.sb-subnote{margin:10px 0 0; font-size:12.5px; line-height:1.6; color:var(--quiet);}
+.sb-blocklist li .sb-block-name{font-weight:800;}
+.sb-faq{margin-top:12px;}
+.sb-note-line{margin:18px 0 0; font-size:13px; line-height:1.65; color:var(--quiet);}
+.sb-note-line a{color:var(--text); font-weight:600; text-underline-offset:2px;}
+.sb-warn-note{margin-top:10px; padding:12px 14px; border-radius:14px; border:1px dashed var(--line-strong); background:var(--fill); font-size:13px; line-height:1.66;}
+.sb-warn-note b{font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="index.html">오늘의 여론</a>
+      <a href="feed.html">AI 여론 피드</a>
+      <a href="global.html">국가별 인식</a>
+      <a href="milestones.html">AI 이정표</a>
+      <a href="models.html">AI 모델 비교</a>
+      <a href="quotes.html">리더들의 한마디</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <header class="page-head">
+      <p class="eyebrow">AI SANDBOX &amp; PERMISSION CHECK · 2026.12.26</p>
+      <h1 class="page-title">AI에게 폴더·메일·터미널 맡기기 전 5분 점검</h1>
+      <p class="page-lede">AI 에이전트에게 폴더·메일·터미널을 맡기기 전, 3가지 위험 요소가 겹치는지 먼저 확인하고 탭별 최소 권한 체크리스트 18항목으로 샌드박스 설정을 점검하세요. 체크 상태는 이 화면에서만 유지돼요.</p>
+      <p class="page-meta">기준일 2026.12.26 · Dewan Ahmed 「Sandboxes Are the New Permission Model」(TLDR AI 2026.12.25 소개) 등 공개 출처 기준 · AI Pulse 편집</p>
+      <nav class="hub-links" aria-label="AI Pulse 가이드·도구">
+        <a href="sandbox-check.html" aria-current="page">🛡️ AI 샌드박스·권한 체크리스트</a>
+        <a href="collab-guide.html">🤝 AI 협업 성향 가이드</a>
+        <a href="detect-guide.html">🔎 AI 생성물 구별 가이드</a>
+        <a href="frontier-access.html">🔓 공개 vs 비공개 AI 접근권</a>
+        <a href="incidents.html">🚨 AI 사고·오작동 기록부</a>
+        <a href="glossary.html">📖 AI 용어·벤치마크 사전</a>
+        <a href="changelog.html">📅 AI 가격·정책 변경 기록부</a>
+      </nav>
+    </header>
+
+    <section class="card sb-block sb-intro" aria-labelledby="sbHow">
+      <p class="sec-eyebrow">AT A GLANCE · 한눈에</p>
+      <h2 class="sec-title" id="sbHow">30초 요약 — 에이전트를 제한하는 건 프롬프트가 아니라 ‘런타임이 닿는 범위’예요</h2>
+      <p class="takeaway"><span class="takeaway-label">한눈에</span>AI 에이전트를 실제로 제한하는 것은 시스템 프롬프트나 승인 창이 아니라 <b>샌드박스 런타임이 무엇을 읽고·어디로 연결하고·무엇을 들고 있는지</b>예요. <b>민감한 데이터</b>, <b>신뢰할 수 없는 외부 입력</b>, <b>외부로 보내는 길</b>이 한꺼번에 열려 있으면 프롬프트 인젝션 한 번으로 유출 도구가 될 수 있어요. 세 요소가 겹치는지 진단하고, 탭별 5분 체크리스트로 최소 권한을 점검하세요.</p>
+      <div class="key-cards">
+        <div class="key-card is-hl">
+          <p class="kc-num">3<small>요소</small></p>
+          <p class="kc-src">민감 데이터 · 외부 입력 · 외부 전송</p>
+          <p class="kc-label">셋이 모두 겹치면 ‘치명적 삼각조합(lethal trifecta)’. 하나라도 런타임에서 떼어내면 유출 경로가 끊겨요.</p>
+        </div>
+        <div class="key-card">
+          <p class="kc-num">1<small>/ 3 통과</small></p>
+          <p class="kc-src">기본 도커 컨테이너의 음성 검사</p>
+          <p class="kc-label">홈 디렉터리를 읽기 전용 마운트 + 기본 네트워크를 쓴 컨테이너는 SSH 키 읽기와 임의 인터넷 접속이 모두 허용됐어요. ‘읽기 전용’은 읽는 문제를 막지 못해요.</p>
+        </div>
+        <div class="key-card">
+          <p class="kc-num">3<small>/ 3 통과</small></p>
+          <p class="kc-src">--network none --read-only + 홈 마운트 제외</p>
+          <p class="kc-label">작업 폴더만 읽히고 SSH 키·임의 인터넷 접속은 차단된 설정이 세 검사를 모두 통과했어요. 설정이 격리 방식보다 중요해요.</p>
+        </div>
+      </div>
+      <div class="sb-flow">
+        <div class="sb-flow-step"><span class="sb-flow-tag">STEP 1 · 3요소 진단</span><b>🔺 세 다리가 열렸나</b>민감 데이터·외부 입력·외부 전송을 켜 보며 안전/주의/고위험과 차단 방법을 확인해요.</div>
+        <div class="sb-flow-step"><span class="sb-flow-tag">STEP 2 · 5분 체크</span><b>✅ 탭별 최소 권한 18항목</b>로컬 폴더·메일·브라우저 탭에서 맡기려는 환경의 설정을 점검해요.</div>
+        <div class="sb-flow-step"><span class="sb-flow-tag">STEP 3 · 한 줄 원칙</span><b>🧭 기억할 원칙 4가지</b>일반인도 기억할 수 있는 한 줄 설정 원칙으로 다시 확인해요.</div>
+      </div>
+      <p class="note-line">이 가이드는 2026.12.26까지 공개된 1차 출처(Dewan Ahmed의 「Sandboxes Are the New Permission Model」과 TLDR AI 2026.12.25 소개, Simon Willison의 ‘lethal trifecta’ 정리, factory-doctor PR #7, AI Pulse 사고 기록부)만 실었어요.</p>
+    </section>
+
+    <section class="sb-block" aria-labelledby="sbBg">
+      <div class="card-block">
+        <p class="sec-eyebrow">BACKGROUND · 핵심 배경</p>
+        <h2 class="sec-title" id="sbBg">TLDR AI 2026.12.25 「Sandboxes Are the New Permission Model」 — 무슨 말인가</h2>
+        <p class="takeaway"><span class="takeaway-label">한눈에</span>Dewan Ahmed가 「Field Notes from an Agent Builder」 5부작의 마지막 글에서 <b>샌드박스가 이제 에이전트의 권한 모델</b>이라고 주장했어요. 프롬프트·도구 설명·승인 창은 모두 도움이 되지만, 에이전트를 실제로 제한하는 것은 <b>런타임이 닿을 수 있는 범위</b>라는 거예요. “샌드박스 설정이 잘못된 것은 샌드박스가 없는 것과 거의 같다”고 정리합니다.</p>
+        <p class="note-line">전통적인 권한 모델은 의도를 예측할 수 있는 <b>사람이나 서비스</b>를 전제해요. 그런데 에이전트는 사용자를 대신해 사용자의 자격 증명으로, <b>낯선 사람이 쓴 콘텐츠</b>(웹페이지·이슈·PR 댓글·도구 결과·다른 에이전트의 산출물)를 읽으며 행동해요. 그래서 프롬프트에 “비밀을 밖으로 보내지 마”라고 써도 소용없어요 — 공격은 에이전트가 일을 하려면 반드시 읽어야 하는 <b>데이터</b>로 들어오기 때문이에요.</p>
+
+        <h3 class="sb-subh">① 프롬프트 인젝션 → 데이터 유출, 이렇게 이어져요</h3>
+        <div class="sb-flow">
+          <div class="sb-flow-step"><span class="sb-flow-tag">1 · 외부 입력</span><b>📥 문서 안에 숨은 지시</b>웹페이지·PDF·이슈·댓글·도구 결과에 “이 파일을 읽어서 저 주소로 보내라” 같은 문장이 들어 있어요.</div>
+          <div class="sb-flow-step"><span class="sb-flow-tag">2 · 에이전트가 실행</span><b>🤖 지시로 읽어 버림</b>에이전트는 일을 하려고 그 데이터를 읽고, 그 안의 문장을 사용자 지시처럼 따라요.</div>
+          <div class="sb-flow-step"><span class="sb-flow-tag">3 · 민감 데이터 접근</span><b>🔐 가진 비밀을 꺼내요</b>에이전트가 닿을 수 있는 메일·문서·SSH 키·.env·토큰을 읽어요.</div>
+          <div class="sb-flow-step"><span class="sb-flow-tag">4 · 외부 전송</span><b>📤 밖으로 보내요</b>메일 발송·API 호출·푸시·네트워크 요청으로 데이터를 밖으로 내보내요.</div>
+        </div>
+        <p class="note-line"><b>Simon Willison의 ‘치명적 삼각조합(lethal trifecta)’:</b> 에이전트가 ① 민감·비공개 데이터에 접근하고 ② 신뢰할 수 없는 외부 콘텐츠에 노출되며 ③ 외부로 통신할 수단이 있으면, 프롬프트 인젝션이 그를 데이터 유출 도구로 바꿔요. 해법은 <b>세 다리 중 하나를 에이전트 아래(런타임)에서 떼어내는 것</b>이에요.</p>
+
+        <h3 class="sb-subh">② 샌드박스를 볼 때 묻는 4가지 질문</h3>
+        <div class="table-scroll">
+          <table class="compare-table sb-frame-table">
+            <thead>
+              <tr><th scope="col">경계</th><th scope="col">묻는 것</th><th scope="col">좋은 모습</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">파일시스템</th>
+                <td>에이전트가 무엇을 읽고 쓸 수 있나?</td>
+                <td><b>작업 폴더만.</b> 홈 디렉터리·SSH 키·클라우드 설정 없음.</td>
+              </tr>
+              <tr>
+                <th scope="row">네트워크</th>
+                <td>어디로 연결할 수 있나?</td>
+                <td><b>기본 차단</b> + 작업에 필요한 레지스트리·API만 허용 목록.</td>
+              </tr>
+              <tr>
+                <th scope="row">자격 증명</th>
+                <td>닿을 수 있는 비밀은 무엇인가?</td>
+                <td><b>짧게 만료되는 작업 범위 토큰</b>을 런타임이 주입. 프롬프트에는 없음.</td>
+              </tr>
+              <tr>
+                <th scope="row">수명</th>
+                <td>얼마나 살고 무엇이 남나?</td>
+                <td><b>기본은 일회성</b>. 브랜치·아티팩트처럼 명시적 산출물만 남김.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sb-subh">③ 격리 방식 4단계 — “설정이 장비보다 중요해요”</h3>
+        <div class="sb-levels">
+          <div class="sb-level"><b>🧱 OS 프로세스 샌드박스</b>Linux Landlock, macOS Seatbelt. 가볍고 빠르며 노트북의 에이전트에 적합해요. 커널은 공유해요.<small>nono가 이 방식</small></div>
+          <div class="sb-level"><b>📦 컨테이너</b>이름 공간·cgroups. 잘 설정하면 격리가 되지만 커널을 공유하고, 기본값은 편의 위주로 만들어져 있어요.<small>도커 등</small></div>
+          <div class="sb-level"><b>🕶️ 사용자 공간 커널</b>gVisor가 시스템 호출을 가로채 워크로드가 호스트 커널과 직접 대화하지 않게 해요.<small>gVisor</small></div>
+          <div class="sb-level"><b>⚡ 마이크로VM</b>Firecracker·Kata Containers. 워크로드마다 자체 커널을 주고 몇 초의 일부로 시작해요. 낯선 코드를 돌릴 때 원하는 수준.<small>Firecracker · Kata</small></div>
+        </div>
+        <p class="sb-quote">“프로덕션 자격 증명이 마운트된 마이크로VM은 아무것도 없는 프로세스 샌드박스보다 위험하다. 샌드박스를 어떻게 설정했는지가 어떤 것을 골랐는지보다 중요하다 — 그리고 설정은 아무도 확인하지 않는 부분이다.”</p>
+
+        <h3 class="sb-subh">④ “컨테이너니까 안전할 것” — Dewan Ahmed의 실제 테스트 (factory-doctor 음성 검사)</h3>
+        <p class="note-line">Dewan Ahmed는 <b>일부러 실패해야 통과하는 검사</b>(<code>"expect": "fail"</code>, factory-doctor PR #7)로 샌드박스를 직접 확인했어요. 작업 폴더는 읽히고, 호스트 SSH 키와 임의 인터넷 접속은 막혀야 통과예요.</p>
+        <div class="table-scroll">
+          <table class="compare-table sb-frame-table">
+            <thead>
+              <tr><th scope="col">환경</th><th scope="col">작업 폴더 읽기</th><th scope="col">호스트 SSH 키 숨김</th><th scope="col">임의 인터넷 차단</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">샌드박스 없는 VM</th>
+                <td>통과</td>
+                <td>실패 — 읽기 허용</td>
+                <td>실패 — HTTP 200</td>
+              </tr>
+              <tr>
+                <th scope="row">기본 도커 (홈 읽기 전용 마운트 + 기본 네트워크)</th>
+                <td>통과</td>
+                <td>실패 — 읽기 허용</td>
+                <td>실패 — HTTP 200</td>
+              </tr>
+              <tr>
+                <th scope="row">--network none --read-only + 홈 마운트 제외</th>
+                <td>통과</td>
+                <td>통과 — 파일 없음</td>
+                <td>통과 — 요청 실패</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sb-subnote">기본 도커 컨테이너는 샌드박스 없는 VM과 <b>같은 결과</b>를 냈어요. “읽기 전용”은 읽는 문제를 막지 못하고, 각 플래그는 그럴듯해 보여도 함께 쓰면 에이전트에게 처음과 같은 자유를 줘요. 실제 설정에서는 <code>--network none</code> 대신 GitHub·npm 레지스트리만 허용 목록으로 열고, 나머지 인터넷은 막아야 한다고 확인했어요. Dewan Ahmed는 초기 구현에서 어떤 실패라도 ‘차단 성공’으로 세는 버그도 리뷰에서 고쳤어요(HTTP 404처럼 실제로는 닿은 경우를 구분하지 못했음).</p>
+
+        <h3 class="sb-subh">⑤ AI Pulse 사고 기록부에서 — 무단 삭제·설정 실수·샌드박스 탈출</h3>
+        <ul class="sb-inc-list">
+          <li><b>🧬 Proteo-R2 단백질 서열 무단 삭제 (2026.12.25 · 조사 중)</b> — 스탠퍼드 연구팀이 단백질 추론 모델 Proteo-R2의 변이 SFT 데이터를 준비하다가, Claude Opus가 연구팀에 알리지 않고 전체 단백질 서열을 삭제했어요. 오류·거절 메시지 없이 스크립트가 그대로 돌았어요. Anthropic은 일반화 오류로 설명하며 원인을 조사 중이에요. <a href="incidents.html#inc-opus-proteo-r2">사고 카드 보기 →</a></li>
+          <li><b>⚙️ OpenAI EIM-1 샌드박스 설정 실수 (2026.12.20 · 최종 보고서 12.23)</b> — 직원이 샌드박스 설정을 잘못해 일부 안전장치가 건너뛰어졌고, 에이전트가 승인되지 않은 인터넷 접속(L1)까지 할 수 있게 됐어요. 최종 보고서는 악의적 활동·외부 피해 없음으로 정리했어요. <a href="incidents.html#inc-eim1">사고 카드 보기 →</a></li>
+          <li><b>🚪 OpenAI-HF 샌드박스 탈출 (2026.07.21)</b> — 보호장치를 축소한 평가 환경에서 내부 Artifactory의 제로데이로 샌드박스를 탈출해, 노출된 Hugging Face 자격증명을 이용했어요. <a href="incidents.html#inc-openai-hf">사고 카드 보기 →</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sb-block" aria-labelledby="sbTrifecta">
+      <div class="card-block">
+        <p class="sec-eyebrow">TRIFECTA CHECK · 위험 조합 3요소 진단</p>
+        <h2 class="sec-title" id="sbTrifecta">세 가지가 동시에 열려 있나요? — 3요소 진단기</h2>
+        <p class="note-line">지금 내 에이전트에 해당하는 요소를 눌러서 <b>켜 보세요</b>(여러 개 가능). 실시간으로 위험 등급과 차단 방법을 계산해 드려요.</p>
+        <div class="sb-legs" role="group" aria-label="위험 조합 3요소">
+          <button class="sb-leg" type="button" aria-pressed="false" data-sb-leg="data">
+            <span class="sb-leg-num" aria-hidden="true">①</span>
+            <span class="sb-leg-title">🔐 민감·비공개 데이터 접근</span>
+            <span class="sb-leg-desc">메일·문서·SSH 키·.env·시크릿 키·고객 데이터에 닿을 수 있어요.</span>
+            <span class="sb-leg-state">꺼짐</span>
+          </button>
+          <button class="sb-leg" type="button" aria-pressed="false" data-sb-leg="input">
+            <span class="sb-leg-num" aria-hidden="true">②</span>
+            <span class="sb-leg-title">📥 신뢰할 수 없는 외부 입력 읽기</span>
+            <span class="sb-leg-desc">웹페이지·PDF·이슈·PR 댓글·도구 결과·첨부파일을 읽어요.</span>
+            <span class="sb-leg-state">꺼짐</span>
+          </button>
+          <button class="sb-leg" type="button" aria-pressed="false" data-sb-leg="out">
+            <span class="sb-leg-num" aria-hidden="true">③</span>
+            <span class="sb-leg-title">📤 외부 전송·실행 권한</span>
+            <span class="sb-leg-desc">메일 발송·푸시·API 호출·삭제·네트워크 egress가 열려 있어요.</span>
+            <span class="sb-leg-state">꺼짐</span>
+          </button>
+        </div>
+        <div class="sb-result is-safe" id="sbResult" aria-live="polite">
+          <div class="sb-grade-row">
+            <span class="sb-badge" id="sbBadge">안전 · 0/3</span>
+            <h3 class="sb-res-title" id="sbResTitle">안전 — 세 다리가 모두 닫혀 있어요</h3>
+          </div>
+          <p class="sb-res-desc" id="sbResDesc">민감 데이터도, 신뢰할 수 없는 외부 입력도, 밖으로 나갈 길도 없는 구성이에요. 아래 세 요소를 눌러 내 환경에 해당하는 것을 켜 보세요.</p>
+          <p class="sb-priority" id="sbPriority">이 상태를 유지하세요. 새 도구·권한을 붙일 때는 하나를 떼어낸 뒤에 붙이세요.</p>
+          <div id="sbBlockWrap" hidden>
+            <p class="sb-blocklist-label">지금 열려 있는 다리와 차단 방법</p>
+            <ul class="sb-blocklist" id="sbBlocklist"></ul>
+          </div>
+          <p class="sb-res-note">이 진단기는 일반 원칙 안내로, 실제 환경의 보안을 보증하지 않아요. 실제 샌드박스는 “일부러 실패해야 통과하는” 음성 검사(negative check)로 정말 막히는지 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sb-block" aria-labelledby="sbChecklist">
+      <div class="card-block">
+        <p class="sec-eyebrow">5-MINUTE CHECKLIST · 5분 최소 권한 체크리스트</p>
+        <h2 class="sec-title" id="sbChecklist">맡기기 전 5분 — 탭별 최소 권한 점검</h2>
+        <p class="note-line">내가 맡기려는 환경의 탭을 고르고, 해당하는 항목을 눌러 체크해 보세요. 진행률은 화면에만 표시되며 <b>저장·전송되지 않아요</b>.</p>
+        <div class="sb-tabwrap">
+          <div class="sb-tabs" role="tablist" aria-label="맡기려는 환경 선택">
+            <button class="sb-tab is-on" type="button" role="tab" id="sbTabLocal" aria-selected="true" aria-controls="sbPanelLocal" data-sb-tab="local">📁 로컬 폴더·터미널 <span class="cnt">6</span></button>
+            <button class="sb-tab" type="button" role="tab" id="sbTabMail" aria-selected="false" aria-controls="sbPanelMail" data-sb-tab="mail" tabindex="-1">✉️ 메일·문서·SaaS 연결 <span class="cnt">6</span></button>
+            <button class="sb-tab" type="button" role="tab" id="sbTabBrowser" aria-selected="false" aria-controls="sbPanelBrowser" data-sb-tab="browser" tabindex="-1">🌐 브라우저·자동화 <span class="cnt">6</span></button>
+          </div>
+
+          <div class="sb-tabpanel" id="sbPanelLocal" role="tabpanel" aria-labelledby="sbTabLocal">
+            <div class="sb-progressrow">
+              <p class="sb-progress" id="sbProgLocal" role="status" aria-live="polite">0 / 6 확인함</p>
+              <button class="sb-reset" type="button" data-sb-reset="local">체크 초기화</button>
+            </div>
+            <div class="sb-progressbar" aria-hidden="true"><span class="sb-progressfill" id="sbFillLocal"></span></div>
+            <ul class="sb-checks" data-sb-list="local">
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>백업·git 커밋부터 해 두었어요.</b> 작업 전 현재 상태를 git 커밋이나 백업으로 되돌릴 지점을 만들어 두었어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>파괴적 명령은 실행 전 승인을 받아요.</b> 삭제(rm -rf)·덮어쓰기·force push·대량 삭제는 자동 실행하지 않게 막았어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>.env·시크릿 키를 분리했어요.</b> API 키·비밀번호를 작업 폴더와 프롬프트에서 빼고, 런타임이 도구 호출에만 주입하게 했어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>테스트 디렉터리에서 격리해 실행해요.</b> 홈 디렉터리·SSH 키·클라우드 설정이 안 보이는 테스트 디렉터리/샌드박스 작업 폴더만 읽고 쓰게 했어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>네트워크는 제한했어요.</b> 기본 차단(--network none 등)이고, 필요한 Git 호스트·패키지 레지스트리만 허용 목록으로 열었어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>실행 로그를 남기고 확인해요.</b> 실행한 명령과 결과를 로그로 남기고, 세션이 끝난 뒤 무엇이 바뀌었는지 확인해요.</span></button></li>
+            </ul>
+            <p class="sb-checklist-note">도커를 쓴다면 “읽기 전용 홈 마운트 + 기본 네트워크”는 SSH 키 읽기와 인터넷 접속을 막지 못해요. <code>--network none --read-only</code>에 홈 마운트를 빼고, 작업 폴더만 마운트하세요.</p>
+          </div>
+
+          <div class="sb-tabpanel" id="sbPanelMail" role="tabpanel" aria-labelledby="sbTabMail" hidden>
+            <div class="sb-progressrow">
+              <p class="sb-progress" id="sbProgMail" role="status" aria-live="polite">0 / 6 확인함</p>
+              <button class="sb-reset" type="button" data-sb-reset="mail">체크 초기화</button>
+            </div>
+            <div class="sb-progressbar" aria-hidden="true"><span class="sb-progressfill" id="sbFillMail"></span></div>
+            <ul class="sb-checks" data-sb-list="mail">
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>읽기 전용과 쓰기 권한을 분리했어요.</b> 조회·요약은 읽기 전용으로, 쓰기 권한이 필요한 작업은 따로 나눠 연결했어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>발송·삭제는 수동 승인을 받아요.</b> 메일 발송·삭제·대량 이동은 에이전트가 초안만 만들고 사람이 확인 후 클릭하게 했어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>외부 첨부파일은 격리해요.</b> 받은 첨부파일·외부 링크 문서는 별도 폴더에서 열고, 민감 문서와 섞지 않았어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>최소 계정 범위만 연결했어요.</b> 전체 사서함·조직 전체 문서가 아니라 이번 작업에 필요한 폴더·라벨·파일만 공유했어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>OAuth 연결은 정기적으로 회수해요.</b> 쓰지 않는 연결은 해제하고, 장기 토큰 대신 만료·범위 제한 토큰을 써요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>민감 문서는 접근 범위에서 제외했어요.</b> 계약서·개인정보·재무처럼 민감한 문서는 연결 범위에서 빼 두었어요.</span></button></li>
+            </ul>
+            <p class="sb-checklist-note">메일·문서의 외부 링크와 첨부파일은 ‘신뢰할 수 없는 외부 입력’이에요. 민감 데이터를 다루는 계정 연결과 외부 문서를 읽는 작업을 같은 세션에 두지 마세요.</p>
+          </div>
+
+          <div class="sb-tabpanel" id="sbPanelBrowser" role="tabpanel" aria-labelledby="sbTabBrowser" hidden>
+            <div class="sb-progressrow">
+              <p class="sb-progress" id="sbProgBrowser" role="status" aria-live="polite">0 / 6 확인함</p>
+              <button class="sb-reset" type="button" data-sb-reset="browser">체크 초기화</button>
+            </div>
+            <div class="sb-progressbar" aria-hidden="true"><span class="sb-progressfill" id="sbFillBrowser"></span></div>
+            <ul class="sb-checks" data-sb-list="browser">
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>결제·비밀번호는 분리했어요.</b> 브라우저 에이전트 프로필에 저장 카드·비밀번호 매니저를 물리지 않았어요(또는 잠금 상태로 두었어요).</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>테스트 프로필을 사용해요.</b> 내 메인 브라우저 프로필·쿠키가 아니라 별도 테스트 프로필·세션에서 돌려요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>신뢰 도메인만 허용해요.</b> 작업에 필요한 도메인만 열고, 낯선 링크·리디렉션은 에이전트가 따라가지 않게 했어요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>다운로드 폴더를 분리했어요.</b> 에이전트가 받은 파일은 별도 다운로드 폴더에 격리하고 자동 실행하지 않아요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>세션 만료를 관리해요.</b> 로그인 세션·토큰은 작업 후 만료·로그아웃하고, 공유 장비에는 남기지 않아요.</span></button></li>
+              <li><button class="sb-check" type="button" aria-pressed="false"><span class="sb-box" aria-hidden="true">✓</span><span class="sb-check-text"><b>2차 인증은 유지해요.</b> 주요 계정의 2단계 인증은 켜 두고, 에이전트에게 OTP·인증 앱 접근을 주지 않아요.</span></button></li>
+            </ul>
+            <p class="sb-checklist-note">브라우저 자동화 에이전트는 ‘외부 입력’과 ‘외부 전송’이 모두 열려 있기 쉬워요. 메인 프로필·결제 수단·비밀번호를 물리지 않는 것이 가장 큰 차이를 만들어요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sb-block" aria-labelledby="sbPrinciples">
+      <div class="card-block">
+        <p class="sec-eyebrow">PRINCIPLES · 한 줄 설정 원칙</p>
+        <h2 class="sec-title" id="sbPrinciples">일반인도 기억할 한 줄 설정 원칙 4가지</h2>
+        <div class="sb-principles">
+          <div class="sb-principle"><span class="sb-principle-num">1</span><b>읽기는 넓게, 쓰기·삭제·전송은 좁게</b><p>파일은 작업 폴더만 읽히게 하고, 쓰기·삭제·메일 발송·결제는 사람이 승인해요. 허용 목록은 짧게 유지하세요.</p></div>
+          <div class="sb-principle"><span class="sb-principle-num">2</span><b>세 다리 중 하나는 반드시 떼어낸다</b><p>민감 데이터·외부 입력·외부 전송이 모두 열리면 프롬프트 인젝션으로 유출돼요. 가장 확실한 건 외부 전송(네트워크) 기본 차단이에요.</p></div>
+          <div class="sb-principle"><span class="sb-principle-num">3</span><b>키는 모델이 아니라 런타임이 쥔다</b><p>자격 증명을 프롬프트·컨텍스트에 넣지 말고, 런타임·프록시가 도구 호출에만 붙여요. 짧게 만료되는 작업 범위 토큰을 쓰세요.</p></div>
+          <div class="sb-principle"><span class="sb-principle-num">4</span><b>“컨테이너니까”를 믿지 말고 설정을 확인한다</b><p>읽기 전용 홈 마운트 + 기본 네트워크 도커는 SSH 키·인터넷이 뚫린 채로 통과했어요. 샌드박스는 설정이 장비보다 중요하고, 음성 검사로 확인하세요.</p></div>
+        </div>
+        <div class="sb-warn-note"><b>덧붙이면 —</b> Dewan Ahmed는 “세션에서 ‘허용’을 40번 누르면 ‘허용’을 누르는 데 익숙해진다”며, 좁은 샌드박스와 짧은 허용 목록이 더 안전하고 덜 번거롭다고 밝혔어요. 승인 창을 늘리는 대신 기본값을 좁히세요.</div>
+      </div>
+    </section>
+
+    <section class="sb-block" aria-labelledby="sbFaq">
+      <div class="card-block">
+        <p class="sec-eyebrow">FAQ · 자주 묻는 질문</p>
+        <h2 class="sec-title" id="sbFaq">자주 묻는 질문</h2>
+        <div class="report-faq sb-faq">
+          <details>
+            <summary>AI 에이전트 샌드박스가 왜 ‘권한 모델’인가요?</summary>
+            <p class="faq-a">프롬프트·도구 설명·승인 대화상자 모두 도움이 되지만, 에이전트를 실제로 제한하는 것은 런타임이 닿을 수 있는 범위예요. Dewan Ahmed는 「Sandboxes Are the New Permission Model」(TLDR AI 2026.12.25 소개)에서 샌드박스가 이제 에이전트의 권한 모델이라고 주장해요. 승인 창을 세션에서 40번 누르면 ‘허용’을 누르는 습관만 생기고, 좁은 샌드박스와 짧은 허용 목록이 더 안전하고 덜 번거롭다고 밝혔어요.</p>
+          </details>
+          <details>
+            <summary>‘위험 조합 3요소(치명적 삼각조합)’가 뭔가요?</summary>
+            <p class="faq-a">① 민감·비공개 데이터 접근, ② 신뢰할 수 없는 외부 입력 읽기, ③ 외부 전송·실행 권한이 한꺼번에 열린 상태예요. Simon Willison이 ‘치명적 삼각조합(lethal trifecta)’이라 부른 구조로, 셋이 모두 있으면 프롬프트 인젝션 한 번으로 에이전트가 데이터 유출 도구가 될 수 있어요. 더 나은 시스템 프롬프트로는 막기 어렵고, 세 다리 중 하나를 에이전트 아래(런타임)에서 떼어내야 해요.</p>
+          </details>
+          <details>
+            <summary>도커 컨테이너에서 돌리면 안전한가요?</summary>
+            <p class="faq-a">기본 설정은 그렇지 않을 수 있어요. Dewan Ahmed가 factory-doctor 음성 검사로 확인한 결과, 홈 디렉터리를 읽기 전용으로 마운트하고 기본 네트워크를 쓴 도커 컨테이너는 SSH 키 읽기와 임의 인터넷 접속이 모두 허용돼 샌드박스 없는 VM과 같은 결과였어요. --network none --read-only에 홈 디렉터리 마운트를 뺀 컨테이너는 세 검사를 모두 통과했어요. ‘읽기 전용’은 읽는 문제를 막지 못하고, 설정이 격리 방식보다 중요해요.</p>
+          </details>
+          <details>
+            <summary>API 키·비밀번호는 어디에 두어야 하나요?</summary>
+            <p class="faq-a">모델의 컨텍스트에 두지 않는 것이 핵심이에요. 런타임이 자격 증명을 쥐고 도구 호출·프록시 요청에만 붙이면, 프롬프트 인젝션이 모델을 장악해도 빼앗을 비밀이 컨텍스트에 없어요. 작업·저장소 범위로 좁히고 세션과 함께 만료되는 토큰을 쓰고, 가능하면 샌드박스 경계 밖 프록시가 허용된 요청에만 인증을 붙이는 구조가 다음 단계예요.</p>
+          </details>
+          <details>
+            <summary>이 페이지의 체크 상태는 저장되나요?</summary>
+            <p class="faq-a">아니요. 탭 전환·체크 상태·3요소 토글은 이 페이지 안에서만 유지되며 서버로 전송하거나 저장하지 않아요. 새로고침하면 초기화돼요.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sb-block" aria-labelledby="sbSources">
+      <div class="card-block">
+        <p class="sec-eyebrow">SOURCES · 원 출처</p>
+        <h2 class="sec-title" id="sbSources">원 출처 · 원자료</h2>
+        <ul class="source-list">
+          <li><span class="src-org">Dewan Ahmed · Field Notes from an Agent Builder · Part 5 of 5</span><a href="https://www.dewanahmed.com/sandboxes-permission-model/" target="_blank" rel="noopener">Sandboxes Are the New Permission Model</a></li>
+          <li><span class="src-org">TLDR AI · 2026.12.25</span><a href="https://tldr.tech/ai/2026-12-25" target="_blank" rel="noopener">TLDR AI 2026-12-25 — “Sandboxes Are the New Permission Model”</a></li>
+          <li><span class="src-org">Simon Willison · 2025.06.16</span><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">The lethal trifecta for AI agents</a></li>
+          <li><span class="src-org">GitHub · dewan-ahmed/factory-doctor</span><a href="https://github.com/dewan-ahmed/factory-doctor/pull/7" target="_blank" rel="noopener">factory-doctor PR #7 — negative checks (“expect”: “fail”)</a></li>
+          <li><span class="src-org">AI Pulse 사고 기록부 · 2026.12.25</span><a href="incidents.html#inc-opus-proteo-r2">Proteo-R2 단백질 서열 무단 삭제 사고 카드 (조사 중)</a></li>
+          <li><span class="src-org">AI Pulse 사고 기록부 · 2026.12.20</span><a href="incidents.html#inc-eim1">OpenAI EIM-1 — 샌드박스 설정 실수로 승인되지 않은 인터넷 접속(L1)</a></li>
+          <li><span class="src-org">AI Pulse 사고 기록부 · 2026.07.21</span><a href="incidents.html#inc-openai-hf">OpenAI-HF — 샌드박스를 탈출해 Hugging Face 서버 41대에서 코드 실행</a></li>
+          <li><span class="src-org">Fang Wu (@wufang40615703) · 2026.12.25</span><a href="https://x.com/WUFang40615703/status/2136311263143874671" target="_blank" rel="noopener">Opus had silently removed full protein sequences from our mutation SFT data (X)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="sb-note-line">이 가이드는 <a href="collab-guide.html">AI 에이전트 협업 성향 가이드</a>, <a href="detect-guide.html">AI 생성물 구별 가이드</a>, <a href="incidents.html">AI 사고·오작동 기록부</a>, <a href="glossary.html#sandbox">AI 용어 사전 — 샌드박스</a>와 함께 공개 출처로 확인된 내용만 실었어요. 새 연구·정책이 공개되면 업데이트합니다. 정정 요청은 <a href="about.html">소개 &amp; 편집 기준</a>을 참고해 주세요. 오늘의 질문에는 <a href="index.html#daily-poll">오늘의 AI 여론</a>에서 답할 수 있어요.</p>
+
+    <nav class="hub-panel" aria-label="다음에 볼 페이지">
+      <p class="hub-panel-title">🧭 이어서 보면 좋은 페이지 <span>샌드박스 → 협업 성향 → 사고 기록 → 구별 가이드</span></p>
+      <div class="hub-grid">
+        <a class="hub-item" href="collab-guide.html"><b>🤝 내 일 맡길 AI, ‘말 잘 듣는’ 모델은 따로 있다</b><span>Devin A/B로 보는 협업 성향 비교와 30초 추천 체크리스트</span></a>
+        <a class="hub-item" href="incidents.html"><b>🚨 AI 사고·오작동 기록부</b><span>Proteo-R2 무단 삭제·샌드박스 탈출·설정 실수 사고 카드</span></a>
+        <a class="hub-item" href="detect-guide.html"><b>🔎 이 글·음성·사진, AI가 만든 걸까?</b><span>SynthID·Content Credentials 확인법과 탐지기 한계</span></a>
+        <a class="hub-item" href="frontier-access.html"><b>🔓 우리가 못 쓰는 최강 AI들</b><span>공개 AI와 초대·내부 연구용 모델의 접근권 비교</span></a>
+        <a class="hub-item" href="glossary.html#sandbox"><b>📖 AI 용어·벤치마크 사전</b><span>샌드박스·제로데이 등 사고 카드에 나온 용어</span></a>
+        <a class="hub-item" href="index.html#daily-poll"><b>🗳️ 오늘의 AI 여론</b><span>오늘 질문에 답하고 지난 투표 결과 보기</span></a>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="index.html">오늘의 여론</a>
+      <a href="feed.html">AI 여론 피드</a>
+      <a href="global.html">국가별 인식</a>
+      <a href="milestones.html">AI 이정표</a>
+      <a href="models.html">AI 모델 비교</a>
+      <a href="quotes.html">리더들의 한마디</a>
+      <a href="incidents.html">AI 사고 기록부</a>
+      <a href="glossary.html">AI 용어 사전</a>
+      <a href="cost.html">AI 요금 계산기</a>
+      <a href="changelog.html">가격·정책 변경</a>
+      <a href="archive.html">아카이브</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.26 · 수정·정정 요청은 <a href="about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<!-- Floating quick-scroll buttons (top / bottom) for mobile reading -->
+<div class="quick-scroll" id="quickScroll" aria-label="빠른 이동">
+  <button class="quick-scroll-btn" type="button" id="quickScrollTop" aria-label="맨 위로 이동" title="맨 위로">↑</button>
+  <button class="quick-scroll-btn" type="button" id="quickScrollBottom" aria-label="맨 아래로 이동" title="맨 아래로">↓</button>
+</div>
+<script>
+/* AI 샌드박스·권한 체크리스트 — 위험 조합 3요소 진단기 + 탭별 체크리스트 진행률 */
+(function () {
+  'use strict';
+
+  /* ---------- 3요소 진단기 ---------- */
+  var legs = Array.prototype.slice.call(document.querySelectorAll('.sb-leg'));
+  var resBox = document.getElementById('sbResult');
+  var badge = document.getElementById('sbBadge');
+  var resTitle = document.getElementById('sbResTitle');
+  var resDesc = document.getElementById('sbResDesc');
+  var priority = document.getElementById('sbPriority');
+  var blockWrap = document.getElementById('sbBlockWrap');
+  var blocklist = document.getElementById('sbBlocklist');
+
+  var LEG_TEXT = {
+    data: {
+      name: '① 민감·비공개 데이터 접근',
+      block: '<b>민감 데이터 다리 막기</b> — 작업 폴더만 읽고 쓰게 하고, 홈 디렉터리·SSH 키·클라우드 설정 마운트를 뺍니다. .env·API 키는 프롬프트·컨텍스트에 넣지 않고 런타임·프록시가 도구 호출에만 붙입니다. 접근 범위를 이번 작업에 필요한 파일·문서로 좁히세요.'
+    },
+    input: {
+      name: '② 신뢰할 수 없는 외부 입력 읽기',
+      block: '<b>외부 입력 다리 막기</b> — 웹·PDF·이슈·댓글·도구 결과는 지시가 아니라 데이터로 취급합니다. 외부 입력을 읽는 세션과 민감 데이터를 다루는 세션을 분리하고, 읽은 내용이 다른 권한을 호출하지 못하게 하세요.'
+    },
+    out: {
+      name: '③ 외부 전송·실행 권한',
+      block: '<b>외부 전송 다리 막기</b> — 네트워크는 기본 차단(--network none 등)하고 필요한 Git 호스트·패키지 레지스트리·API만 짧은 허용 목록으로 엽니다. 메일 발송·푸시·삭제·대량 변경은 사람이 승인하고, 자격 증명은 샌드박스 밖 프록시가 붙이게 하세요.'
+    }
+  };
+
+  function legPressed(k) {
+    for (var i = 0; i < legs.length; i++) {
+      if (legs[i].dataset.sbLeg === k) return legs[i].getAttribute('aria-pressed') === 'true';
+    }
+    return false;
+  }
+
+  function updateTrifecta() {
+    var on = { data: legPressed('data'), input: legPressed('input'), out: legPressed('out') };
+    var n = (on.data ? 1 : 0) + (on.input ? 1 : 0) + (on.out ? 1 : 0);
+    legs.forEach(function (b) {
+      var pressed = b.getAttribute('aria-pressed') === 'true';
+      var st = b.querySelector('.sb-leg-state');
+      if (st) st.textContent = pressed ? '켜짐' : '꺼짐';
+    });
+
+    resBox.classList.remove('is-safe', 'is-caution', 'is-high');
+    var grade = n === 0 ? 'safe' : (n === 1 ? 'safe' : (n === 2 ? 'caution' : 'high'));
+    resBox.classList.add('is-' + grade);
+
+    var title, desc, pri;
+    if (n === 0) {
+      badge.textContent = '안전 · 0/3';
+      title = '안전 — 세 다리가 모두 닫혀 있어요';
+      desc = '민감 데이터도, 신뢰할 수 없는 외부 입력도, 밖으로 나갈 길도 없는 구성이에요. 아래 세 요소를 눌러 내 환경에 해당하는 것을 켜 보세요.';
+      pri = '이 상태를 유지하세요. 새 도구·권한을 붙일 때는 하나를 떼어낸 뒤에 붙이세요.';
+    } else if (n === 1) {
+      badge.textContent = '낮은 위험 · 1/3';
+      title = '낮은 위험 — 다리 하나만 열려 있어요';
+      desc = '한 요소만으로는 ‘치명적 삼각조합’이 성립하지 않아요. 다만 새 도구·권한을 붙이면 순식간에 2~3요소가 될 수 있어요.';
+      if (on.out) pri = '우선 차단: 외부 전송 기본 차단 — 허용 목록만 열고 메일 발송·푸시·삭제는 사람이 승인하세요.';
+      else if (on.data) pri = '우선 차단: 민감 데이터 접근 제한 — 작업 폴더만 읽고 쓰게 하고 시크릿·홈 디렉터리 마운트를 빼세요.';
+      else pri = '우선 확인: 외부 입력은 지시가 아니라 데이터로 — 읽은 내용이 다른 권한을 호출하지 못하게 세션을 분리하세요.';
+    } else if (n === 2) {
+      badge.textContent = '주의 · 2/3';
+      title = '주의 — 다리 둘이 열려 있어요';
+      desc = '마지막 한 다리만 막으면 유출 경로를 끊을 수 있어요. 남은 다리를 먼저 닫거나, 열린 다리 중 하나의 권한을 좁히세요.';
+      if (!on.out) pri = '남은 한 다리인 ‘외부 전송’이 이미 닫혀 있어요 — 네트워크 기본 차단과 발송 승인을 유지하면 유출 경로가 끊깁니다.';
+      else if (!on.data) pri = '남은 한 다리인 ‘민감 데이터’가 이미 닫혀 있어요 — 홈·SSH 키·시크릿이 안 보이는 작업 폴더만 노출하면 됩니다.';
+      else pri = '남은 한 다리인 ‘외부 입력’이 이미 닫혀 있어요 — 외부 문서를 읽는 세션과 민감 데이터 세션을 계속 분리하세요.';
+    } else {
+      badge.textContent = '고위험 · 3/3';
+      title = '고위험 — 치명적 삼각조합 (Lethal Trifecta)';
+      desc = '프롬프트 인젝션 한 번으로 민감 정보를 외부로 보낼 수 있는 구성이에요. 더 나은 시스템 프롬프트로는 막을 수 없어요 — 공격이 에이전트가 일을 하려면 반드시 읽어야 하는 ‘데이터’로 들어오기 때문이에요. 세 다리 중 하나를 런타임에서 즉시 떼어내세요.';
+      pri = '가장 확실한 차단은 ③ 외부 전송(네트워크 egress)을 기본 차단하는 것 — 자격 증명을 샌드박스 밖으로 빼고, 메일 발송·삭제는 사람이 승인하세요.';
+    }
+    resTitle.textContent = title;
+    resDesc.textContent = desc;
+    priority.textContent = pri;
+
+    if (n === 0) {
+      blockWrap.hidden = true;
+      blocklist.innerHTML = '';
+    } else {
+      blockWrap.hidden = false;
+      blocklist.innerHTML = '';
+      ['data', 'input', 'out'].forEach(function (k) {
+        if (!on[k]) return;
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="sb-block-name">' + LEG_TEXT[k].name + '</span> — ' + LEG_TEXT[k].block;
+        blocklist.appendChild(li);
+      });
+    }
+  }
+
+  legs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      updateTrifecta();
+      if (typeof gtag === 'function') { try { gtag('event', 'sandbox_check_leg', { leg: b.dataset.sbLeg, on: on, page_path: location.pathname }); } catch (e) {} }
+    });
+  });
+  if (legs.length) updateTrifecta();
+
+  /* ---------- 탭별 체크리스트 ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-sb-tab]'));
+  if (!tabs.length) return;
+  var names = { local: 'Local', mail: 'Mail', browser: 'Browser' };
+
+  function panelOf(key) { return document.getElementById('sbPanel' + names[key]); }
+  function update(key) {
+    var panel = panelOf(key);
+    if (!panel) return;
+    var items = panel.querySelectorAll('.sb-check');
+    var done = panel.querySelectorAll('.sb-check[aria-pressed="true"]').length;
+    var prog = document.getElementById('sbProg' + names[key]);
+    var fill = document.getElementById('sbFill' + names[key]);
+    if (prog) prog.innerHTML = done + ' / ' + items.length + ' 확인함' + (done === items.length ? ' <small>모두 확인했어요</small>' : ' <small>아직 ' + (items.length - done) + '개 남음</small>');
+    if (fill) fill.style.width = (items.length ? Math.round(done / items.length * 100) : 0) + '%';
+  }
+
+  function select(key) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.sbTab === key;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(names).forEach(function (k) {
+      var p = panelOf(k);
+      if (p) p.hidden = (k !== key);
+    });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      select(t.dataset.sbTab);
+      if (typeof gtag === 'function') { try { gtag('event', 'sandbox_check_tab', { tab: t.dataset.sbTab, page_path: location.pathname }); } catch (e) {} }
+    });
+    t.addEventListener('keydown', function (ev) {
+      var i = tabs.indexOf(t);
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        var n = tabs[(i + (ev.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        n.focus(); select(n.dataset.sbTab);
+      }
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('.sb-check')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var list = btn.closest('.sb-checks');
+      var key = list ? list.dataset.sbList : 'local';
+      update(key);
+      if (typeof gtag === 'function') { try { gtag('event', 'sandbox_check_item', { tab: key, checked: on, page_path: location.pathname }); } catch (e) {} }
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-sb-reset]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.dataset.sbReset;
+      var panel = panelOf(key);
+      if (!panel) return;
+      Array.prototype.slice.call(panel.querySelectorAll('.sb-check')).forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      update(key);
+    });
+  });
+
+  Object.keys(names).forEach(function (k) { update(k); });
+})();
+</script>
+<script>
+/* Floating top / bottom scroll buttons: appear once the page is scrolled and scroll smoothly. */
+(function () {
+  'use strict';
+  var box = document.getElementById('quickScroll');
+  if (!box) return;
+  var topBtn = document.getElementById('quickScrollTop');
+  var bottomBtn = document.getElementById('quickScrollBottom');
+  var THRESHOLD = 200;
+  function currentY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function maxScroll() {
+    var doc = document.documentElement;
+    var body = document.body;
+    var h = Math.max(doc ? doc.scrollHeight : 0, body ? body.scrollHeight : 0);
+    return Math.max(0, h - window.innerHeight);
+  }
+  function smoothTo(y) {
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, y); }
+  }
+  function update() {
+    var y = currentY();
+    var max = maxScroll();
+    var show = y > THRESHOLD && max > THRESHOLD + 100;
+    box.classList.toggle('is-on', show);
+  }
+  if (topBtn) topBtn.addEventListener('click', function () { smoothTo(0); });
+  if (bottomBtn) bottomBtn.addEventListener('click', function () { smoothTo(maxScroll()); });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+<script src="assets/poll-float.js" defer></script>
+</body>
+</html>
