@@ -1,22 +1,22 @@
 {
-  "slug": "2026-12-26",
-  "localStorageKey": "aid_poll_2026-12-26",
-  "question": "AI가 만든 글·이미지 구별하는 법, 이제 정말 소용없을까?",
-  "shortQuestion": "AI가 만든 글·이미지, 이제 구별 안 될까?",
+  "slug": "2026-12-27",
+  "localStorageKey": "aid_poll_2026-12-27",
+  "question": "AI에게 내 메일·폴더 권한, 어디까지 맡길 수 있을까?",
+  "shortQuestion": "AI에게 메일·폴더 권한, 어디까지 줄까?",
   "options": [
     {
       "key": "expect",
-      "label": "아직 구별된다"
+      "label": "읽기만 허용"
     },
     {
       "key": "caution",
-      "label": "워터마크·출처 확인 필수"
+      "label": "건마다 승인 후 실행"
     },
     {
       "key": "worry",
-      "label": "사실상 불가능하다"
+      "label": "절대 안 맡김"
     }
   ],
   "issueUrl": "index.html#daily-poll",
-  "updatedAt": "2026-12-26"
+  "updatedAt": "2026-12-27"
 }
