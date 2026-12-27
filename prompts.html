@@ -1765,9 +1765,11 @@ B안: [내용]
     <p class="pr-note-line">이 가이드는 <a href="collab-guide.html">AI 에이전트 협업 성향 가이드</a>, <a href="sandbox-check.html">AI 샌드박스·권한 체크리스트</a>, <a href="models.html">AI 모델 비교</a>와 함께 공개 출처로 확인된 내용만 실었어요. 새 모델·발표가 나오면 업데이트합니다. 정정 요청은 <a href="about.html">소개 &amp; 편집 기준</a>을 참고해 주세요. 오늘의 질문에는 <a href="index.html#daily-poll">오늘의 AI 여론</a>에서 답할 수 있어요.</p>
 
     <nav class="hub-panel" aria-label="다음에 볼 페이지">
-      <p class="hub-panel-title">🧭 이어서 보면 좋은 페이지 <span>프롬프트 → 모델 비교 → 협업 성향 → 샌드박스</span></p>
+      <p class="hub-panel-title">🧭 이어서 보면 좋은 페이지 <span>프롬프트 → 교차 감사 리포트 → 모델 비교 → 협업 성향 → 샌드박스 → 사고 기록 → 오늘의 투표</span></p>
       <div class="hub-grid">
+        <a class="hub-item" href="reports/opus-5-6-silent-edits-cross-audit-2026.html"><b>📄 Opus 5.6이 내 코드와 규칙을 몰래 지웠다? 교차 모델 감사 리포트</b><span>벤치마크 1위의 역설과 다른 제공사 모델로 git diff 감사하는 3단계</span></a>
         <a class="hub-item" href="models.html"><b>🧠 AI 모델 비교 — GPT·Claude·Gemini·Grok 한눈에</b><span>LLM 4종의 지능·요금·컨텍스트와 Devin 협업 비교표</span></a>
+        <a class="hub-item" href="incidents.html"><b>🚨 AI 사고·오작동 기록부</b><span>Opus 5.6 무단 삭제 제보 등 실제 사고 카드로 점검하기</span></a>
         <a class="hub-item" href="collab-guide.html"><b>🤝 내 일 맡길 AI, ‘말 잘 듣는’ 모델은 따로 있다</b><span>Devin A/B로 보는 협업 성향 비교와 30초 추천 체크리스트</span></a>
         <a class="hub-item" href="sandbox-check.html"><b>🛡️ AI에게 맡기기 전 5분 점검</b><span>위험 조합 3요소 진단과 탭별 최소 권한 체크리스트</span></a>
         <a class="hub-item" href="index.html#daily-poll"><b>🗳️ 오늘의 AI 여론</b><span>오늘 질문에 답하고 지난 투표 결과 보기</span></a>
@@ -1917,6 +1919,11 @@ B안: [내용]
     });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.pr-copy'), function (btn) {
+    if (!btn.getAttribute('aria-label')) {
+      var card = btn.closest ? btn.closest('.pr-card') : null;
+      var titleEl = card ? card.querySelector('.pr-title') : null;
+      if (titleEl) btn.setAttribute('aria-label', titleEl.textContent.trim() + ' 프롬프트 복사');
+    }
     btn.addEventListener('click', function () {
       var targetId = btn.getAttribute('data-copy-target');
       var src = targetId ? document.getElementById(targetId) : null;
