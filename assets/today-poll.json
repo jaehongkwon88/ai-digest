@@ -1,22 +1,22 @@
 {
-  "slug": "2026-12-27",
-  "localStorageKey": "aid_poll_2026-12-27",
-  "question": "AI에게 내 메일·폴더 권한, 어디까지 맡길 수 있을까?",
-  "shortQuestion": "AI에게 메일·폴더 권한, 어디까지 줄까?",
+  "slug": "2026-12-28",
+  "localStorageKey": "aid_poll_2026-12-28",
+  "question": "AI가 ‘증명 끝’이라며 내놓은 결과, 어디까지 믿을 수 있을까?",
+  "shortQuestion": "AI의 ‘증명 끝’, 어디까지 믿나?",
   "options": [
     {
       "key": "expect",
-      "label": "읽기만 허용"
+      "label": "기계 검증 통과면 믿는다"
     },
     {
       "key": "caution",
-      "label": "건마다 승인 후 실행"
+      "label": "사람 검토까지 기다린다"
     },
     {
       "key": "worry",
-      "label": "절대 안 맡김"
+      "label": "AI 말은 아직 못 믿는다"
     }
   ],
   "issueUrl": "index.html#daily-poll",
-  "updatedAt": "2026-12-27"
+  "updatedAt": "2026-12-28"
 }
