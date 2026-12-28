@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // GA4 only fires on the production host — blocks local/test/mirror traffic (e.g. github.io preview paths) from polluting reports.
+  if (location.hostname === 'aipulse.kr' || location.hostname === 'www.aipulse.kr') {
+    gtag('js', new Date());
+    gtag('config', 'G-JDTTR4Z5E4');
+  }
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>서울대 연구팀도 Claude 떠난다 — 오픈소스 Foldseek 비대칭 논란과 구글 암호 해독 제한 총정리 | AI Pulse</title>
+<meta name="description" content="서울대 마틴 슈타이네거 교수팀(Foldseek 개발팀)이 Claude 사용을 중단하는 이유와, 구글 딥마인드가 Gemini Carbon·Neon에 암호 해독·난이도 연구 제한 세이프가드를 도입한 12월 27일 발표를 원문 출처로 정리했습니다. 이해충돌 논란, ‘인과관계 입증 불가’ 신호, 계속 허용되는 작업, 개발자·연구자 대처법, FAQ 5문항까지.">
+<link rel="canonical" href="https://aipulse.kr/reports/snu-foldseek-claude-crypto-safeguards-2026.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/reports/snu-foldseek-claude-crypto-safeguards-2026.html">
+<meta property="og:title" content="서울대 연구팀도 Claude 떠난다 — 오픈소스 Foldseek 비대칭 논란과 구글 암호 해독 제한 총정리 | AI Pulse">
+<meta property="og:description" content="Foldseek 개발팀의 Claude 사용 중단 선언과 Google DeepMind의 Gemini Carbon·Neon 암호 분석 세이프가드(12.27)를 원문 출처로 정리했습니다. 이해충돌 논란, 계속 허용되는 작업, 연구자 대처법, FAQ 5문항.">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="서울대 연구팀도 Claude 떠난다 — 오픈소스 Foldseek 비대칭 논란과 구글 암호 해독 제한 총정리">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="서울대 연구팀도 Claude 떠난다 — 오픈소스 Foldseek 비대칭 논란과 구글 암호 해독 제한 총정리 | AI Pulse">
+<meta name="twitter:description" content="서울대 Foldseek 팀의 Claude 사용 중단 선언과 Google DeepMind의 Gemini 암호 분석 세이프가드 — 이해충돌 논란·계속 허용되는 작업·연구자 대처법을 정리했습니다.">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "Article",
+      "@id": "https://aipulse.kr/reports/snu-foldseek-claude-crypto-safeguards-2026.html#article",
+      "url": "https://aipulse.kr/reports/snu-foldseek-claude-crypto-safeguards-2026.html",
+      "mainEntityOfPage": "https://aipulse.kr/reports/snu-foldseek-claude-crypto-safeguards-2026.html",
+      "headline": "서울대 연구팀도 Claude 떠난다 — 오픈소스 Foldseek 비대칭 논란과 구글 암호 해독 제한 총정리",
+      "alternativeHeadline": "마틴 슈타이네거 교수팀의 Claude 사용 중단 선언 · Google DeepMind의 Gemini Carbon·Neon 암호 분석 세이프가드(2026.12.27) 정리",
+      "description": "서울대 마틴 슈타이네거 교수팀(Foldseek 개발팀)이 Claude 사용을 중단하는 이유와, 구글 딥마인드가 Gemini Carbon·Neon에 암호 해독·난이도 연구 제한 세이프가드를 도입한 12월 27일 발표를 원문 출처로 정리했습니다. 이해충돌 논란, ‘인과관계 입증 불가’ 신호, 계속 허용되는 작업, 개발자·연구자 대처법, FAQ 5문항까지.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "image": [
+        "https://aipulse.kr/assets/og-default.png"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "AI Pulse",
+        "url": "https://aipulse.kr/"
+      },
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": [
+        {"@type": "Thing", "name": "Martin Steinegger"},
+        {"@type": "Thing", "name": "Foldseek"},
+        {"@type": "Thing", "name": "Anthropic"},
+        {"@type": "Thing", "name": "Claude Conjectures"},
+        {"@type": "Thing", "name": "Google DeepMind"},
+        {"@type": "Thing", "name": "Gemini Carbon"},
+        {"@type": "Thing", "name": "Gemini Neon"},
+        {"@type": "Thing", "name": "암호 해독 세이프가드"}
+      ],
+      "citation": [
+        "The Indian Express, Anagha Jayakumar, \"The de-Claude moment: Is Anthropic seeking to control who gets access to frontier AI?\" (published 2026-12-24, updated 2026-12-27)",
+        "Google DeepMind, \"Dedicated cryptanalysis safeguards for Gemini\" (2026-12-27)",
+        "GeekNews, \"서울대 연구팀이 Claude를 떠나는 이유 - 오픈소스를 활용하면서 연구를 제한하는 Anthropic\" (topic 39840, 2026-12-28)",
+        "GeekNews, \"구글, Gemini의 암호 해독 제한…일부 수학 연구도 포함\" (topic 39811, 2026-12-28)",
+        "Martin Steinegger (@martinsteinegger.bsky.social), Bluesky post (2026-12-20)",
+        "Hacker News, \"Dedicated cryptanalysis safeguards for Gemini\" discussion (154 points, 184 comments, 2026-12-27)",
+        "Google DeepMind, Fairwind Program; Google DeepMind, \"Introducing AlphaProof Code\"; Google blog, post-quantum cryptography statement"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/reports/snu-foldseek-claude-crypto-safeguards-2026.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 AI 여론 | AI Pulse",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 이정표",
+          "item": "https://aipulse.kr/milestones.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "서울대 연구팀도 Claude 떠난다 — 오픈소스 Foldseek 비대칭 논란과 구글 암호 해독 제한 총정리",
+          "item": "https://aipulse.kr/reports/snu-foldseek-claude-crypto-safeguards-2026.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/reports/snu-foldseek-claude-crypto-safeguards-2026.html#faq",
+      "name": "서울대 Foldseek 팀 Claude 사용 중단 · Gemini 암호 해독 제한 — FAQ",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "서울대 연구팀은 왜 Claude를 떠나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "서울대 생명과학부 마틴 슈타이네거 교수는 2026년 12월 20일 Bluesky에서 연구실이 Claude에서 떠난다고 밝혔습니다. 그의 연구실은 단백질 구조 검색 도구 Foldseek 등 오픈소스 생물정보학 도구를 공개해 왔는데, Anthropic이 2025년부터 생물학 관련 연구에 Claude 사용을 제한하고 2026년에는 더 강하게 막았으며, 9월에 시작한 생명과학 인증 프로그램에 신청했지만 인터뷰 당시까지 승인을 받지 못했습니다. 그러면서 Anthropic은 Claude Conjectures에서 연구실의 Foldseek을 새 효소군(FRIDGE) 발견에 활용하고 임시 특허 출원까지 했습니다. 슈타이네거 교수는 이해충돌 우려를 제기하며 Gemini·Qwen 등 대안과 자체 컴퓨팅의 오픈웨이트 모델로 옮기고 있다고 밝혔습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Anthropic 직원이 보낸 이메일은 연구 아이디어를 가져갔다는 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 슈타이네거 교수는 Claude에서만 논의했던 미공개 연구 아이디어와 관련된 이메일을 Anthropic 직원들로부터 받았다고 밝혔지만, 두 사건의 인과관계는 입증할 수 없다고 스스로 선을 그었습니다. AI Pulse도 이를 확인할 수 없습니다. 공개된 인터뷰 내용을 정리한 것이며, ‘연구 아이디어 유출’로 단정할 근거는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "구글 Gemini에서 무엇이 제한되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google DeepMind는 2026년 12월 27일 최신 Gemini 모델(현재 Carbon과 Neon)에 세 가지 용도를 제한하는 세이프가드를 순차 적용하기 시작했습니다. ① 널리 쓰이는 암호 체계를 깨는 작업(암호 해독), ② 암호의 수학적 난이도 가정을 약화하는 연구, ③ 암호 안전성에 영향을 주는 방식으로 계산 복잡도 클래스 사이의 격차를 좁히는 연구입니다. 양자내성암호(PQC) 전환, 보안 검토·방어 보안 운영, 교과서 수준의 암호학 학습, 일반 수학·과학 연구와 수학적 증명 작성·검증은 계속 지원합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "일반 사용자나 개발자에게도 영향이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구글은 새 세이프가드가 방어 목적의 보안 업무, 교육, 다른 과학 연구에 미치는 영향을 최소화하도록 설계했으며, 매우 구체적인 일부 요청에만 영향을 줄 것으로 예상한다고 밝혔습니다. 코드를 양자내성암호로 전환하거나 보안 검토·방어 보안 운영을 하는 데는 계속 쓸 수 있습니다. 다만 암호학·암호 분석처럼 공격과 방어 양쪽에 쓰일 수 있는 분야에서는 정상적인 요청이 거부되는 오탐이 있을 수 있고, 구글도 이를 인정하고 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비슷한 연구 제한이 다른 AI 회사에도 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "있습니다. Anthropic은 12월 18일 LLM 사전학습 연구를 막겠다고 발표했고 12월 21일 Opus 5.6부터 적용했으며, 그 전에 사용 정책에 암호 공격 금지 조항을 넣고 Opus 5.6부터 암호·정수론·복잡도 등으로 제한을 넓혔습니다. OpenAI도 12월 17일 시행 정책에 널리 쓰이는 암호 공격을 개발·개선하는 행위를 금지하는 문구를 넣었습니다. 이른바 ‘deClaude’ 구독 해지 물결과 독일·인도·미국 연구자들의 반발은 AI Pulse의 ‘deClaude 사태 총정리’ 리포트에 정리해 두었습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.prose blockquote{margin:12px 0 0; padding:12px 14px; border-left:3px solid var(--bar); border-radius:10px; background:var(--fill); font-size:15px; line-height:1.68; font-weight:700; letter-spacing:-0.005em;}
+.prose blockquote p{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="crumbs" aria-label="위치">
+      <a href="../index.html">오늘의 AI 여론</a> / <a href="../milestones.html">AI 이정표</a> / AI 리포트
+    </nav>
+
+    <header class="page-head report-head">
+      <h1 class="page-title">서울대 연구팀도 Claude 떠난다 — 오픈소스 Foldseek 비대칭 논란과 구글 암호 해독 제한 총정리</h1>
+      <div class="share-row">
+        <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+        <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+        <span class="share-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <nav class="hub-links" aria-label="이어 보기">
+      <a href="../milestones.html#m-gemini-crypto-guard">🪜 AI 이정표 — Gemini 암호 분석 세이프가드</a>
+      <a href="../quotes.html#q-steinegger-open-science-2026">💬 리더들의 한마디 — 슈타이네거 교수</a>
+      <a href="../changelog.html#ch-gemini-crypto-guard">📅 AI 가격·정책 변경 기록부</a>
+      <a href="../reports/declaude-anthropic-safeguards-2026.html">📄 deClaude 사태 총정리 리포트</a>
+      <a href="../glossary.html">📖 AI 용어·벤치마크 사전</a>
+    </nav>
+
+    <div class="report-body">
+      <div class="prose-stack">
+
+        <a class="report-promo" href="../reports/declaude-anthropic-safeguards-2026.html">
+          <p class="rp-eyebrow">📄 deClaude 사태 총정리</p>
+          <p class="rp-title">Anthropic은 왜 막았고, 해지한 사람들은 어디로 옮기나</p>
+          <p class="rp-body">12월 18일 LLM 사전학습 연구 차단 발표부터 12월 21일 Opus 5.6 적용, 해커뉴스 2,832추천과 구독 해지 물결, 해외 연구자 반응까지 한 페이지에 정리했어요.</p>
+          <p class="rp-go">리포트 읽기 →</p>
+        </a>
+
+        <!-- ========== 1. 한눈에 보기 ========== -->
+        <section class="card-block" aria-labelledby="sec-summary">
+          <div class="prose">
+            <h2 id="sec-summary">한눈에 보기 — 하루 사이에 나온 두 가지 ‘연구의 문’</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>12월 27~28일, AI가 무엇을 연구할 수 있는지를 두고 두 가지 소식이 나왔어요. ① 서울대 생명과학부 마틴 슈타이네거 교수팀(Foldseek 개발팀)이 <b>Claude 사용을 중단</b>한다고 밝혔어요. ② 구글 딥마인드는 <b>Gemini Carbon·Neon</b>에 널리 쓰이는 암호 해독과 암호의 안전성에 영향을 주는 수학 연구를 막는 <b>세이프가드</b>를 배포하기 시작했어요.</p>
+            <p>두 사건의 방향은 다르지만 질문은 같습니다. <b>“연구 도구를 쥔 AI 회사가 무엇을 연구해도 되는지까지 정하는 게 맞나?”</b> 슈타이네거 교수는 다른 대학·공공기관도 연구자들이 모델을 독립적으로 돌릴 수 있는 공동 컴퓨팅 인프라에 투자해야 한다고 강조했어요. 반대로 암호 해독처럼 공격에 바로 쓰일 수 있는 분야를 제한하는 일은 보안상 타당하다는 의견도 있습니다.</p>
+            <p>제한의 흐름은 이렇습니다. 슈타이네거 교수의 연구실은 <b>2025년부터</b> Claude의 생물학 관련 제한을 겪었고 <b>2026년</b>에는 일상 연구에 쓰기 어려울 만큼 강해졌습니다. 지난 <b>9월</b>에 문을 연 생명과학 연구자 인증 프로그램에 신청했지만 인터뷰 당시까지 접근 권한을 받지 못했습니다. 그 사이 Anthropic은 <b>Claude Conjectures</b>에서 연구실이 공개한 오픈소스 도구 <b>Foldseek</b>을 새 효소군 발견에 활용하고 <b>임시 특허 출원</b>까지 했다고 합니다. 슈타이네거 교수는 Claude에서만 논의했던 미공개 연구 아이디어와 관련된 이메일을 Anthropic 직원들로부터 받았다고 밝혔지만, <b>두 사건의 인과관계는 입증할 수 없다</b>고 스스로 선을 그었습니다.</p>
+            <p>구글 딥마인드가 <b>12월 27일</b> 공개한 「Dedicated cryptanalysis safeguards for Gemini」에 따르면 최신 Gemini(Carbon·Neon)에서 제한되는 용도는 세 가지입니다 — <b>암호 해독</b>, <b>암호의 수학적 난이도 가정 약화</b>, <b>계산 복잡도 클래스 사이의 격차 축소</b>. 대신 양자내성암호(PQC) 전환, 방어 목적 보안 업무, 교과서 수준의 암호학 학습, 일반 수학·과학 연구와 수학적 증명은 계속 지원합니다. 구글은 정상적인 요청이 거부되는 <b>오탐 가능성</b>도 인정했습니다.</p>
+            <div class="key-cards">
+              <div class="key-card is-hl">
+                <p class="kc-num">2<small>건</small></p>
+                <p class="kc-src">12.27~28 연달아 나온 두 사건</p>
+                <p class="kc-label">Google DeepMind의 Gemini 암호 분석 세이프가드(12.27)와 서울대 Foldseek 팀의 Claude 사용 중단 선언(12.24 보도·12.28 화제).</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">3<small>가지</small></p>
+                <p class="kc-src">Gemini Carbon·Neon에서 제한되는 연구</p>
+                <p class="kc-label">암호 해독 · 암호의 수학적 난이도 가정 약화 · 암호 안전성에 영향을 주는 계산 복잡도 격차 축소.</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">2-way</p>
+                <p class="kc-src">슈타이네거 교수의 원칙</p>
+                <p class="kc-label">“저는 오픈 사이언스의 강한 지지자이지만, 그것은 양방향이어야 합니다.” (The Indian Express 인터뷰)</p>
+              </div>
+            </div>
+            <p class="note-line">이 페이지의 수치·인용·날짜는 아래 <a href="#sec-sources">원 출처</a>에서 확인한 내용만 실었습니다. 한국어로 옮긴 인용은 영어 원문을 함께 적었으며, ‘인과관계 입증 불가’처럼 본인이 직접 한정한 부분은 그대로 표시했습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 2. 서울대 Foldseek 팀 ========== -->
+        <section class="card-block" aria-labelledby="sec-foldseek">
+          <div class="prose">
+            <h2 id="sec-foldseek">① 서울대 Foldseek 팀은 왜 Claude를 떠나나 — 오픈 사이언스는 양방향이어야 한다</h2>
+            <p><b>마틴 슈타이네거(Martin Steinegger)</b> 교수는 서울대 생명과학부에서 단백질 서열·구조 검색 도구 <b>Foldseek</b>을 비롯한 오픈소스 생물정보학 도구를 개발해 공개해 온 연구자입니다. 그의 연구실은 2026년 12월 20일 Bluesky에 “우리는 Claude에서 옮겨갑니다”라고 짧게 올렸고, 이 내용이 12월 24일 인도 익스프레스(The Indian Express)의 ‘deClaude’ 해설 기사(12월 27일 업데이트)에 인터뷰로 담기면서 널리 알려졌습니다. 12월 28일 GeekNews에서 다시 화제가 됐어요.</p>
+            <blockquote class="quote-ko"><p>“We’re moving away from Claude. Anthropic profits from open research while restricting it and competing with labs behind it. Unsolicited emails about research ideas we’d only discussed in Claude caused trust too. Gemini (commercial) and Qwen(open) or many others are good alternatives.”</p></blockquote>
+            <p class="source">원문 · Martin Steinegger, Bluesky (2026-12-20). 한국어 옮김: “우리는 Claude에서 옮겨갑니다. Anthropic은 오픈 연구로 이익을 얻으면서 연구를 제한하고, 연구실들과 경쟁하고 있습니다. Claude에서만 논의했던 연구 아이디어에 관한 요청하지 않은 이메일도 신뢰를 무너뜨렸습니다. Gemini(상용)와 Qwen(오픈) 등 많은 대안이 좋습니다.”</p>
+
+            <h3>무슨 일이 있었나 — 시간순</h3>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">서울대 Foldseek 연구팀과 Anthropic의 제한 타임라인</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">시점</th>
+                    <th scope="col">내용</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">2025년</th>
+                    <td>연구실이 Claude의 <b>생물학 관련 제한</b>을 처음 겪음</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026년</th>
+                    <td>제한이 더 강해져 <b>일상적인 연구에 쓰기 어려워짐</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026년 9월</th>
+                    <td>Anthropic의 <b>생명과학 연구자 인증 프로그램</b>(Life Sciences Verification Program)에 신청 — 인터뷰 당시까지 접근 권한을 받지 못함</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026-12-18 → 12-21</th>
+                    <td>Anthropic이 LLM 사전학습 연구 차단을 발표(12.18)하고 Opus 5.6부터 적용(12.21) — ‘deClaude’ 구독 해지 물결</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026-12-20</th>
+                    <td>슈타이네거 교수, Bluesky에 <b>Claude 사용 중단</b>과 대안(Gemini·Qwen 등) 언급</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026-12-24 (12-27 업데이트)</th>
+                    <td>The Indian Express가 인터뷰·Claude Conjectures·FRIDGE·생명과학 인증 프로그램 내용을 보도</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2026-12-28</th>
+                    <td>GeekNews 「서울대 연구팀이 Claude를 떠나는 이유」(topic 39840)로 다시 공유</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>핵심 쟁점 — 같은 도구를 누구는 쓰고 누구는 못 쓴다</h3>
+            <p>슈타이네거 교수는 Anthropic이 <b>Claude Conjectures</b>에서 새로 동정한 <b>효소군 FRIDGE</b>(RNA 유도 DNA 절단 효소 계열)를 발표하면서, 그 발견에 연구실의 오픈소스 소프트웨어 Foldseek을 활용했고 <b>임시 특허 출원</b>까지 했다고 합니다. 반면 연구실은 2025년부터 생물학 연구에 Claude를 쓰는 데 제한을 받았고, 2026년에는 제한이 더 강해졌습니다. 슈타이네거 교수는 이 비대칭을 이렇게 짚었습니다.</p>
+            <blockquote class="quote-ko"><p>“What particularly concerns me is that while Anthropic has gradually restricted our ability to use Claude for legitimate computational biology research, it has rapidly expanded its own research into those very same areas. To me, this raises concerns about a potential conflict of interest.”</p></blockquote>
+            <p class="source">원문 · The Indian Express 인터뷰 (2026-12-24). 한국어 옮김: “저를 특히 우려하게 하는 것은, Anthropic이 정당한 계산생물학 연구에 Claude를 쓰는 능력을 서서히 제한해 온 동안 바로 그 같은 분야에 대한 자체 연구를 빠르게 확장해 왔다는 점입니다. 제게 이것은 잠재적인 이해충돌 우려를 낳습니다.”</p>
+            <blockquote class="quote-ko"><p>“Anthropic used our open-source software Foldseek to help discover it and has even filed a provisional patent application. Yet while Anthropic can freely use our tools to study viral proteins, we frequently cannot use theirs to do the same.”</p></blockquote>
+            <p class="source">원문 · The Indian Express 인터뷰 (2026-12-24). 한국어 옮김: “Anthropic은 우리의 오픈소스 소프트웨어 Foldseek을 그 발견에 활용했고 심지어 임시 특허 출원까지 했습니다. 그런데 Anthropic은 우리 도구로 바이러스 단백질을 자유롭게 연구할 수 있으면서, 우리는 그들의 도구를 같은 목적으로 자주 쓰지 못합니다.”</p>
+            <blockquote class="quote-ko"><p>“I am a strong advocate of open science, but it should be a two-way street.”</p></blockquote>
+            <p class="source">원문 · The Indian Express 인터뷰 (2026-12-24). 한국어 옮김: “저는 오픈 사이언스의 강한 지지자이지만, 그것은 양방향이어야 합니다.”</p>
+
+            <h3>‘이메일’은 어디까지 확인된 일인가 — 인과관계는 입증 불가</h3>
+            <p>슈타이네거 교수는 Claude에서만 논의했던 <b>미공개 연구 아이디어</b>와 관련된 이메일을 Anthropic 직원들로부터 받았다고 밝혔습니다. 다만 그는 <b>두 사건의 인과관계를 입증할 수는 없다</b>고 스스로 선을 그었습니다. Anthropic이 그 대화를 보고 이메일을 보냈다는 증거는 공개되지 않았고, AI Pulse도 이를 확인할 수 없습니다. GeekNews 요약도 이 부분을 “인과관계를 입증할 수는 없지만, 이를 계기로 Anthropic에 대한 신뢰가 훼손됐다고 설명함”이라고 정리했습니다.</p>
+            <div class="callout"><b>정확히 읽기:</b> 이 사건에서 공개적으로 확인된 것은 ① Anthropic의 생물학 연구 제한과 생명과학 인증 프로그램 미승인 ② 접수한 미공개 아이디어 관련 이메일 ③ 슈타이네거 교수의 이해충돌 우려 ④ Claude 사용 중단과 대안 검토입니다. ‘아이디어를 훔쳤다’거나 ‘대화를 열람했다’는 주장은 본인도 인과관계를 입증하지 못했다고 한 부분이니, 단정하지 않습니다.</div>
+
+            <h3>Anthropic과 업계는 뭐라고 했나</h3>
+            <p>Anthropic은 인도 익스프레스에 <b>내부 연구는 감시하고 민감한 발견을 보호하며 필요할 때 개발 속도를 늦출 수 있지만, 외부 연구자의 사용을 같은 수준으로 통제할 수는 없다</b>고 설명했습니다. 또 새 제한이 정당하고 무관한 연구까지 실수로 막을 수 있다는 점도 인정했습니다. Claude Conjectures에서 나온 데이터·결과·발명은 참여 연구기관이 소유권을 유지한다는 입장입니다.</p>
+            <p>같은 기사에서는 카네기멜런대 천옌슝(Chenyan Xiong) 부교수가 “연구실의 Claude 구독을 모두 해지했다”고 밝혔고, 엔비디아도 X에 “연구를 제한하려는 시도는 혼란스럽다”고 올렸습니다. 인도 국립법학대학원의 아룰 스카리아(Arul Scaria) 교수는 “과학에도 사회에도 나쁘다”고, 진달글로벌법학대학원의 실피 바타차리야(Shilpi Bhattacharya) 교수는 “전형적인 문지기(gatekeeping)”라고 비판했습니다. 12월 21일 네이처는 Claude Conjectures 270개 항목 중 8개가 기존 특허 출원과 연결돼 있다고 보도했습니다.</p>
+            <p>대안으로 슈타이네거 교수는 <b>Gemini(상용)·Qwen(오픈)</b> 등 여러 모델을 검토하고 있고, 연구실의 컴퓨팅 인프라에서 <b>오픈웨이트 모델</b>을 직접 호스팅하는 방향으로 옮기고 있다고 밝혔습니다. “대학과 공공 연구지원기관도 연구자들이 이 모델들을 독립적으로 돌릴 수 있는 공동 컴퓨팅 인프라에 투자해야 한다”고 덧붙였습니다.</p>
+            <p class="source">출처: The Indian Express (2026-12-24, 업데이트 12-27) · Martin Steinegger Bluesky (2026-12-20) · GeekNews topic 39840 (2026-12-28) · Foldseek GitHub</p>
+          </div>
+        </section>
+
+        <!-- ========== 3. 구글 딥마인드 ========== -->
+        <section class="card-block" aria-labelledby="sec-gemini">
+          <div class="prose">
+            <h2 id="sec-gemini">② 구글 딥마인드, Gemini Carbon·Neon에 암호 해독 세이프가드 — 무엇이 막히고 무엇은 되나</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>구글 딥마인드는 2026년 12월 27일 최신 Gemini 모델(<b>Carbon·Neon</b>)에 널리 쓰이는 암호 체계를 깨거나 그 안전성에 영향을 주는 수학 연구를 막는 세이프가드를 배포하기 시작했어요. 양자내성암호(PQC)로의 전환, 방어 보안, 교과서 수준 암호학 학습, 일반 수학 증명은 계속 지원합니다.</p>
+            <p>딥마인드는 “현대 암호가 인터넷 보안의 기반이며, 최근 암호 분석의 진전으로 널리 쓰이는 일부 암호 체계가 AI나 양자컴퓨터를 쓰는 공격자에게 예상보다 약할 수 있다는 사실이 드러났고, AI를 활용한 암호 분석은 널리 쓰이는 암호가 깨질 위험을 빠르게 키우고 있다”고 배경을 설명했습니다. 12월 2일 미국 국가안보국(NSA)·사이버보안 및 인프라 보안국(CISA)·국가사이버국장실(ONCD)이 양자내성암호 전환을 앞당기라는 권고를 냈고, 구글은 7개 AI 연구소·인터넷 기업과 함께 이 전환을 지원하겠다는 공동 성명에 참여했습니다.</p>
+            <p>구글은 보안 전문가·미국 정부와의 논의를 거쳐 <b>생성형 AI 금지 사용 정책</b>(Generative AI Prohibited Use Policy)을 개정해, 자사 모델을 널리 쓰이는 암호의 보안성을 낮추는 데 쓰는 행위를 더 분명하게 금지한다고 밝혔습니다. 기존 사이버 공격·CBRN 오용 제한과 같은 맥락입니다.</p>
+
+            <h3>제한되는 세 가지 용도 (Gemini Carbon·Neon 순차 적용)</h3>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">Google DeepMind가 Gemini Carbon·Neon에 적용하는 암호 분석 세이프가드의 제한·허용 대상</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">내용</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">① 제한 · 암호 해독</th>
+                    <td>널리 쓰이는 암호 체계를 깨는 작업</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">② 제한 · 난이도 가정 약화</th>
+                    <td>특정 수학 문제가 풀기 어렵다는 암호 체계의 기본 전제(난이도 가정)를 약화하는 연구</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">③ 제한 · 복잡도 격차 축소</th>
+                    <td>암호 체계의 안전성에 영향을 미치는 방식으로 계산 복잡도 클래스 사이의 격차를 좁히는 연구</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">계속 허용 · 방어 보안</th>
+                    <td>기존 코드를 양자내성암호(PQC)로 전환, 암호 라이브러리로 소프트웨어 보호, 보안 검토, 보안 강화를 위한 코드 재작성, 방어 목적의 보안 운영</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">계속 허용 · 교육·연구</th>
+                    <td>암호학·암호 분석 알고리즘의 교과서 수준 학습, 일반 수학·과학 연구, 수학적 증명의 작성·검증</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>구글은 방어·교육·다른 과학 연구에 미치는 영향을 최소화하도록 설계했고, “매우 구체적인 일부 요청”에만 영향을 줄 것으로 예상합니다. 예로 <b>AlphaProof Code</b>로 Signal 프로토콜의 실제 구현 코드가 주요 보안 요건을 충족하는지 수학적으로 형식 검증한 사례를 들었습니다. 다만 암호 분석처럼 공격과 방어 양쪽에 쓰일 수 있는 분야에서는 <b>정상적인 요청이 거부되는 오탐</b>이 생길 수 있음을 인정했습니다. “세이프가드를 계속 개선해 오탐을 줄이겠다”고 하며, 사이버 방어자들과 협력하는 <b>Fairwind 프로그램</b>도 언급했습니다.</p>
+
+            <h3>커뮤니티 반응 — “취약점 발견은 보안을 낮추는 게 아니라 드러내는 것”</h3>
+            <p>이 발표는 12월 27일 해커뉴스에서 <b>154점·댓글 184개</b>를 받았습니다. 해커뉴스 댓글과 GeekNews 토론에서 나온 대표적인 반론은 이렇습니다(개별 댓글은 확인된 사실이 아닌 이용자 의견입니다).</p>
+            <ul>
+              <li>“널리 쓰이는 암호의 약점을 찾는 일은 보안성을 <b>떨어뜨리는</b> 게 아니라 이미 있던 취약성을 <b>드러내는</b> 일이다.” “숨기는 데 의존하는 보안은 보안이 아니다.”</li>
+              <li>“복잡도 클래스 사이의 격차를 줄이는 연구까지 막으면, 더 빠른 알고리즘을 찾는 연구 전반이 걸린다.”</li>
+              <li>반대로 “새 알고리즘을 제안하고 다른 연구자들이 약점을 찾는 검증 과정이 있는데, AI는 그 과정 전에 약점이 한꺼번에 드러날 수 있어 양자내성암호 전환이 끝날 때까지 발견을 늦추는 것 자체에 가치가 있다”는 의견도 있었습니다.</li>
+              <li>GeekNews에 옮겨진 해커뉴스 댓글에는 “수학자들이 새로운 발견을 할 때 그게 나중에 어디에 쓰일지 알고 연구하는 건 아니잖아요. 몇몇 AI 기업이 인류가 어떤 분야를 연구해도 되는지를 결정하게 되는 건 아닐까요”라는 우려도 붙었습니다.</li>
+            </ul>
+            <p>12월 28일 오늘의 AI 여론 피드가 정리한 대로, 이달 초 Anthropic도 사용 정책에 암호 공격 금지 조항을 넣고 12월 21일 Opus 5.6부터 암호·정수론·복잡도·양자 알고리즘 연구 대부분으로 제한을 넓혔으며, OpenAI도 12월 17일 시행 정책에 널리 쓰이는 암호 공격을 금지하는 문구를 넣었습니다. 세 회사 모두 “보안 목적”을 내걸었지만, 그 선을 어디에 긋는지가 지금 연구계의 쟁점입니다.</p>
+            <p class="source">출처: Google DeepMind 「Dedicated cryptanalysis safeguards for Gemini」 (2026-12-27) · Hacker News (2026-12-27, 154점·184댓글) · GeekNews topic 39811 (2026-12-28) · AI Pulse 오늘의 AI 여론 피드 (2026-12-28)</p>
+          </div>
+        </section>
+
+        <!-- ========== 4. 두 사건 비교 ========== -->
+        <section class="card-block" aria-labelledby="sec-compare">
+          <div class="prose">
+            <h2 id="sec-compare">두 사건을 관통하는 질문 — 도구 공급자가 연구 경쟁자가 될 때</h2>
+            <p>두 사건은 같은 구조를 보여줍니다. <b>AI 회사가 연구 도구를 공급하는 동시에 같은 분야의 연구를 하는 경쟁자</b>가 됐고, 무엇을 연구해도 되는지의 경계를 그 회사가 정하고 있다는 점입니다. 다만 제한의 근거와 범위는 다릅니다.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">서울대 Foldseek 팀 사안과 Google DeepMind 암호 분석 세이프가드 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">항목</th>
+                    <th scope="col">서울대 Foldseek 팀 ↔ Anthropic</th>
+                    <th scope="col">암호 연구 ↔ Google DeepMind</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">제한 대상</th>
+                    <td>생물학 연구 관련 Claude 사용(2025년~, 2026년 강화), LLM 사전학습 연구(12.18)</td>
+                    <td>암호 해독, 암호의 수학적 난이도 가정 약화, 암호 안전성에 영향을 주는 복잡도 격차 축소</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">회사가 같은 분야에서 하는 일</th>
+                    <td>Claude Conjectures로 새 효소군 FRIDGE 공개 — 연구실의 Foldseek 활용·임시 특허 출원</td>
+                    <td>양자내성암호 전환 지원, AlphaProof Code로 Signal 프로토콜 형식 검증 등 방어 보안</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">제기된 우려</th>
+                    <td>이해충돌 — 도구 공급자가 연구 경쟁자, 미공개 아이디어 관련 이메일(인과관계 입증 불가)</td>
+                    <td>이중용도 연구 제한의 범위·오탐, 복잡도 격차 조항이 알고리즘 연구까지 위축시킬 가능성</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">회사 입장</th>
+                    <td>내부 연구는 통제 가능하지만 외부 연구자는 같은 수준으로 통제 불가. 일부 정당한 연구가 막힐 수 있음</td>
+                    <td>방어·교육·과학 영향 최소화 설계, 매우 구체적인 일부 요청에만 영향. 오탐 가능성 인정</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">계속 허용</th>
+                    <td>— (생명과학 인증 프로그램에 신청했으나 인터뷰 당시 미승인)</td>
+                    <td>PQC 전환, 방어 보안, 보안 검토, 교과서 수준 암호학 학습, 일반 수학·과학 연구와 수학적 증명</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>균형 있게 읽으려면 두 가지를 함께 봐야 합니다. 첫째, 생물안전·사이버보안 위험을 막으려는 목적 자체는 타당합니다. 암호 해독이 실제 공격에 쓰일 수 있고, 강력한 AI가 취약점을 너무 빨리 찾아낼 수 있다는 우려는 과장만은 아닙니다. 둘째, 그 판단의 기준과 예외·이의 절차가 투명하지 않으면 정당한 연구가 위축되고, 소수 회사가 학계의 연구 방향을 좌우할 수 있다는 우려도 사실입니다. 슈타이네거 교수가 강조한 <b>“양방향 오픈 사이언스”</b>와 <b>공동 컴퓨팅 인프라</b>는 이 긴장을 푸는 실질적인 출발점입니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 5. 대처법 ========== -->
+        <section class="card-block" aria-labelledby="sec-actions">
+          <div class="prose">
+            <h2 id="sec-actions">개발자·연구자에게 주는 현실적 대처법 5가지</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>정책이 언제든 바뀔 수 있다면, 한 모델에 모든 작업을 걸지 말고 <b>교차 확인·로컬 백업·맥락 설명</b>을 미리 준비해 두는 것이 안전해요.</p>
+            <h3>1. 핵심 작업은 멀티 모델·멀티 벤더로 교차 확인</h3>
+            <p>중요한 분석·코드·연구 문장은 한 제공사 모델에만 맡기지 말고, 다른 제공사 모델로 다시 확인하세요. AI Pulse의 <a href="../prompts.html#cross-model-pr-audit">다른 제공사 모델로 git diff 교차 감사</a> 프롬프트처럼 요청 범위와 근거를 비교하면 특정 모델의 거부나 과민 반응도 빨리 찾아낼 수 있습니다. 어느 모델이 어떤 요청을 거부하는지 짧게 기록해 두면 정책 변경 때 대응이 빨라집니다.</p>
+            <h3>2. 오픈웨이트 로컬 백업을 만들어 두기</h3>
+            <p>슈타이네거 교수의 연구실은 자체 컴퓨팅 인프라에서 <b>오픈웨이트 모델</b>을 호스팅하는 방향으로 옮기고 있습니다. Qwen·Mistral·Gemma 같은 오픈웨이트 모델은 상용 API가 막혔을 때 대안이 되지만, 충분한 GPU·메모리와 운영 역량이 필요하고 프런티어 모델보다 성능이 낮을 수 있습니다. 일상 작업의 일부(요약·분류·초안)를 로컬 모델로 미리 돌려 보고 문서화해 두세요.</p>
+            <h3>3. 안전 제한 ‘오탐’에 대비한 요청 습관</h3>
+            <p>암호·생물학·보안처럼 이중용도로 읽힐 수 있는 요청은 목적·맥락·제약을 분명히 적으세요. “방어 목적의 보안 검토”, “교과서 수준 학습”, “PQC 전환”처럼 계속 허용되는 용례에 해당한다는 점을 설명하고, 정책 원문에서 허용 범위를 먼저 확인하는 것이 좋습니다. Anthropic의 생명과학 인증 프로그램이나 구글의 Fairwind 프로그램처럼 기관·전문가용 통로가 있는지도 확인하세요. 거부가 반복되면 같은 요청을 우회하려 하지 말고, 요청을 더 구체적으로 나누거나 피드백을 남기세요.</p>
+            <h3>4. 미공개 아이디어·민감 데이터는 대화 밖에서 관리</h3>
+            <p>슈타이네거 교수의 ‘이메일’ 사례는 인과관계가 입증되지 않았지만, 신뢰가 흔들린 계기가 됐습니다. 아직 공개하지 않은 연구 아이디어·특허 전 아이디어·민감 데이터는 가능하면 별도 문서나 로컬 환경에서 관리하고, AI 대화에는 필요한 만큼만 올리는 편이 안전합니다.</p>
+            <h3>5. 기관·팀 차원의 대비</h3>
+            <p>연구자·팀은 특정 제공사 의존도를 낮추기 위해 공동 컴퓨팅 인프라와 오픈웨이트 모델 운영을 검토하고, 오픈소스 도구를 제공할 때는 라이선스와 데이터·발명의 소유권 조항을 확인하세요. 가격·정책 변경은 AI Pulse의 <a href="../changelog.html">AI 가격·정책 변경 기록부</a>와 <a href="../milestones.html">AI 이정표 타임라인</a>에서 이어서 추적할 수 있습니다.</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 내가 쓰는 모델이 내 연구를 막을 때 확인할 5가지</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <ul>
+                  <li><b>정책 원문 확인</b>: 금지 사용 정책·약관에서 ‘금지’와 ‘허용’ 문구를 직접 읽고, 최근 변경일을 확인했나요?</li>
+                  <li><b>요청 맥락 명시</b>: 방어·교육·연구 목적과 제약을 요청문에 적었나요?</li>
+                  <li><b>인증·파트너십 프로그램</b>: Anthropic Life Sciences Verification Program, Google Fairwind Program처럼 해당 분야 통로가 있나요?</li>
+                  <li><b>대안 모델</b>: 같은 작업을 다른 제공사 모델이나 오픈웨이트 모델로 해 볼 수 있나요?</li>
+                  <li><b>기록</b>: 거부된 요청·날짜·모델 버전·대안 경로를 남겨 두었나요?</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 6. 누구에게 중요하나 ========== -->
+        <section class="card-block" aria-labelledby="sec-who">
+          <div class="prose">
+            <h2 id="sec-who">누구에게 중요한가</h2>
+            <ul>
+              <li><b>대학·공공 연구자</b>: 생물학·암호학·정수론·복잡도 연구에 상용 모델을 쓰고 있다면 정책 변경과 인증 프로그램을 확인하세요.</li>
+              <li><b>보안 엔지니어</b>: PQC 전환·보안 검토·방어 운영은 계속 허용되지만, 암호 분석 관련 질문은 거부될 수 있어 맥락을 분명히 적으세요.</li>
+              <li><b>개발자·AI 제품 담당자</b>: 핵심 기능을 한 모델 제공사에만 의존하지 말고 교차 모델·로컬 백업을 검토하세요.</li>
+              <li><b>오픈소스 도구 개발자</b>: 공개한 도구가 AI 회사의 연구에 활용될 때의 라이선스·특허·소유권 조항을 미리 살펴보세요.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ========== 7. FAQ ========== -->
+        <section class="card-block" aria-labelledby="sec-faq">
+          <div class="prose">
+            <h2 id="sec-faq">자주 묻는 질문</h2>
+          </div>
+          <div class="report-faq">
+            <details>
+              <summary>서울대 연구팀은 왜 Claude를 떠나나요?</summary>
+              <p class="faq-a">서울대 생명과학부 마틴 슈타이네거 교수는 2026년 12월 20일 Bluesky에서 연구실이 Claude에서 떠난다고 밝혔습니다. 그의 연구실은 단백질 구조 검색 도구 Foldseek 등 오픈소스 생물정보학 도구를 공개해 왔는데, Anthropic이 2025년부터 생물학 관련 연구에 Claude 사용을 제한하고 2026년에는 더 강하게 막았으며, 9월에 시작한 생명과학 인증 프로그램에 신청했지만 인터뷰 당시까지 승인을 받지 못했습니다. 그러면서 Anthropic은 Claude Conjectures에서 연구실의 Foldseek을 새 효소군(FRIDGE) 발견에 활용하고 임시 특허 출원까지 했습니다. 슈타이네거 교수는 이해충돌 우려를 제기하며 Gemini·Qwen 등 대안과 자체 컴퓨팅의 오픈웨이트 모델로 옮기고 있다고 밝혔습니다.</p>
+            </details>
+            <details>
+              <summary>Anthropic 직원이 보낸 이메일은 연구 아이디어를 가져갔다는 뜻인가요?</summary>
+              <p class="faq-a">아닙니다. 슈타이네거 교수는 Claude에서만 논의했던 미공개 연구 아이디어와 관련된 이메일을 Anthropic 직원들로부터 받았다고 밝혔지만, 두 사건의 인과관계는 입증할 수 없다고 스스로 선을 그었습니다. AI Pulse도 이를 확인할 수 없습니다. 공개된 인터뷰 내용을 정리한 것이며, ‘연구 아이디어 유출’로 단정할 근거는 없습니다.</p>
+            </details>
+            <details>
+              <summary>구글 Gemini에서 무엇이 제한되나요?</summary>
+              <p class="faq-a">Google DeepMind는 2026년 12월 27일 최신 Gemini 모델(현재 Carbon과 Neon)에 세 가지 용도를 제한하는 세이프가드를 순차 적용하기 시작했습니다. ① 널리 쓰이는 암호 체계를 깨는 작업(암호 해독), ② 암호의 수학적 난이도 가정을 약화하는 연구, ③ 암호 안전성에 영향을 주는 방식으로 계산 복잡도 클래스 사이의 격차를 좁히는 연구입니다. 양자내성암호(PQC) 전환, 보안 검토·방어 보안 운영, 교과서 수준의 암호학 학습, 일반 수학·과학 연구와 수학적 증명 작성·검증은 계속 지원합니다.</p>
+            </details>
+            <details>
+              <summary>일반 사용자나 개발자에게도 영향이 있나요?</summary>
+              <p class="faq-a">구글은 새 세이프가드가 방어 목적의 보안 업무, 교육, 다른 과학 연구에 미치는 영향을 최소화하도록 설계했으며, 매우 구체적인 일부 요청에만 영향을 줄 것으로 예상한다고 밝혔습니다. 코드를 양자내성암호로 전환하거나 보안 검토·방어 보안 운영을 하는 데는 계속 쓸 수 있습니다. 다만 암호학·암호 분석처럼 공격과 방어 양쪽에 쓰일 수 있는 분야에서는 정상적인 요청이 거부되는 오탐이 있을 수 있고, 구글도 이를 인정하고 있습니다.</p>
+            </details>
+            <details>
+              <summary>비슷한 연구 제한이 다른 AI 회사에도 있나요?</summary>
+              <p class="faq-a">있습니다. Anthropic은 12월 18일 LLM 사전학습 연구를 막겠다고 발표했고 12월 21일 Opus 5.6부터 적용했으며, 그 전에 사용 정책에 암호 공격 금지 조항을 넣고 Opus 5.6부터 암호·정수론·복잡도 등으로 제한을 넓혔습니다. OpenAI도 12월 17일 시행 정책에 널리 쓰이는 암호 공격을 개발·개선하는 행위를 금지하는 문구를 넣었습니다. 이른바 ‘deClaude’ 구독 해지 물결과 독일·인도·미국 연구자들의 반발은 AI Pulse의 <a href="../reports/declaude-anthropic-safeguards-2026.html">‘deClaude 사태 총정리’ 리포트</a>에 정리해 두었습니다.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 8. 원 출처 ========== -->
+        <section class="card-block" aria-labelledby="sec-sources">
+          <div class="prose">
+            <h2 id="sec-sources">원 출처 · 원자료</h2>
+            <p>이 페이지의 모든 수치와 날짜는 아래 원 출처에서 확인한 내용입니다. 링크는 2026년 12월 28일 확인 기준입니다.</p>
+            <ul class="source-list">
+              <li>
+                <span class="src-org">The Indian Express · 2026.12.24 (12.27 업데이트)</span>
+                <a href="https://indianexpress.com/article/explained/explained-ai/de-claude-backlash-anthropic-ai-research-restrictions-11018484/" target="_blank" rel="noopener">The de-Claude moment: Is Anthropic seeking to control who gets access to frontier AI?</a> — Anagha Jayakumar. 서울대 마틴 슈타이네거 교수 인터뷰(직접 인용 4곳), 생명과학 인증 프로그램, FRIDGE·Foldseek·임시 특허 출원, Nature의 Claude Conjectures 특허 연결 보도(270개 중 8개), Anthropic 입장.
+              </li>
+              <li>
+                <span class="src-org">Google DeepMind · 2026.12.27</span>
+                <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">Dedicated cryptanalysis safeguards for Gemini — Preventing the use of Gemini for breaking widely used cryptographic schemes</a> — Gemini Carbon·Neon에 적용되는 세 가지 제한과 계속 허용되는 작업, 정책 개정, 오탐 인정, Fairwind.
+              </li>
+              <li>
+                <span class="src-org">GeekNews · 2026.12.28 (topic 39840)</span>
+                <a href="https://news.hada.io/topic?id=39840" target="_blank" rel="noopener">서울대 연구팀이 Claude를 떠나는 이유 - 오픈소스를 활용하면서 연구를 제한하는 Anthropic</a> — 인도 익스프레스 기사 한국어 요약. ‘인과관계를 입증할 수는 없지만 신뢰가 훼손됐다’는 부분 포함.
+              </li>
+              <li>
+                <span class="src-org">GeekNews · 2026.12.28 (topic 39811)</span>
+                <a href="https://news.hada.io/topic?id=39811" target="_blank" rel="noopener">구글, Gemini의 암호 해독 제한…일부 수학 연구도 포함</a> — 딥마인드 발표 요약과 해커뉴스 댓글 번역.
+              </li>
+              <li>
+                <span class="src-org">Martin Steinegger (@martinsteinegger.bsky.social) · 2026.12.20</span>
+                <a href="https://bsky.app/profile/martinsteinegger.bsky.social" target="_blank" rel="noopener">Bluesky — “We’re moving away from Claude…”</a> — Claude 사용 중단과 대안(Gemini·Qwen) 언급 원문.
+              </li>
+              <li>
+                <span class="src-org">Hacker News · 2026.12.27</span>
+                <a href="https://news.ycombinator.com/item?id=51074534" target="_blank" rel="noopener">Dedicated cryptanalysis safeguards for Gemini (154점 · 184댓글)</a>
+              </li>
+              <li>
+                <span class="src-org">Google · DeepMind 자료</span>
+                <a href="https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/" target="_blank" rel="noopener">양자내성암호 전환 공동 성명</a> · <a href="https://deepmind.google/blog/introducing-alphaproof-code/" target="_blank" rel="noopener">Introducing AlphaProof Code</a> · <a href="https://deepmind.google/fairwind-program/" target="_blank" rel="noopener">Fairwind Program</a>
+              </li>
+              <li>
+                <span class="src-org">Steinegger Lab · GitHub</span>
+                <a href="https://github.com/steineggerlab/foldseek" target="_blank" rel="noopener">steineggerlab/foldseek</a> — 오픈소스 단백질 구조 검색 도구.
+              </li>
+              <li>
+                <span class="src-org">AI Pulse · 2026.12.28</span>
+                <a href="../issues/2026-12-28.html">오늘의 AI 여론 피드 12월 28일</a> — 같은 날 다룬 Gemini 암호 분석 세이프가드·deClaude·OpenAI ‘강한 BSD’ 기사.
+              </li>
+            </ul>
+            <p class="note-line">슈타이네거 교수의 발언은 인도 익스프레스 인터뷰와 Bluesky 게시글을 원문으로 확인한 것입니다. Anthropic이 이메일의 내용을 열람했다는 등의 추가적 사실은 2026년 12월 28일 기준 공개 출처로 확인되지 않았습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 9. 관련 읽을거리 ========== -->
+        <section class="card-block" aria-labelledby="sec-related">
+          <div class="prose">
+            <h2 id="sec-related">관련 읽을거리</h2>
+            <div class="related-grid">
+              <a class="related-link" href="../milestones.html#m-gemini-crypto-guard">
+                <span class="rl-eyebrow">🪜 AI 이정표</span>
+                <span class="rl-title">Google DeepMind, Gemini Carbon·Neon에 암호 해독 세이프가드 — 이정표 카드 보기 →</span>
+              </a>
+              <a class="related-link" href="../milestones.html#m-bsd-strong-claim">
+                <span class="rl-eyebrow">🧮 AI 이정표</span>
+                <span class="rl-title">OpenAI ‘강한 BSD’ 아벨 다양체 논문 8편 — 미심사·클레이 공식 해결 아님 →</span>
+              </a>
+              <a class="related-link" href="../quotes.html#q-steinegger-open-science-2026">
+                <span class="rl-eyebrow">💬 리더들의 한마디</span>
+                <span class="rl-title">“오픈 사이언스는 양방향이어야 합니다” — 마틴 슈타이네거 교수 →</span>
+              </a>
+              <a class="related-link" href="../changelog.html#ch-gemini-crypto-guard">
+                <span class="rl-eyebrow">📅 AI 가격·정책 변경 기록부</span>
+                <span class="rl-title">Gemini Carbon·Neon 암호 해독·난이도 연구 제한 정책 개정 보기 →</span>
+              </a>
+              <a class="related-link" href="../reports/declaude-anthropic-safeguards-2026.html">
+                <span class="rl-eyebrow">📄 AI 리포트</span>
+                <span class="rl-title">deClaude 사태 총정리 — Anthropic은 왜 막았고, 해지한 사람들은 어디로 옮기나 →</span>
+              </a>
+              <a class="related-link" href="../reports/opus-5-6-silent-edits-cross-audit-2026.html">
+                <span class="rl-eyebrow">📄 AI 리포트</span>
+                <span class="rl-title">Opus 5.6이 내 코드와 규칙을 몰래 지웠다? — 벤치마크 1위의 역설과 교차 모델 감사법 →</span>
+              </a>
+              <a class="related-link" href="../prompts.html#cross-model-pr-audit">
+                <span class="rl-eyebrow">📝 프롬프트 플레이북</span>
+                <span class="rl-title">다른 제공사 모델로 git diff 교차 감사 — 복사해서 바로 쓰는 프롬프트 →</span>
+              </a>
+              <a class="related-link" href="../glossary.html">
+                <span class="rl-eyebrow">📖 AI 용어·벤치마크 사전</span>
+                <span class="rl-title">세이프가드·오픈웨이트·양자내성암호 같은 말 쉬운 풀이 →</span>
+              </a>
+              <a class="related-link" href="../milestones.html">
+                <span class="rl-eyebrow">🪜 AI 이정표</span>
+                <span class="rl-title">AGI 도달 지수 67.6/100과 검증된 AI 이정표 50건 타임라인 →</span>
+              </a>
+              <a class="related-link" href="../quotes.html">
+                <span class="rl-eyebrow">💬 리더들의 한마디</span>
+                <span class="rl-title">AI 주요 인사의 실제 발언을 원문·출처와 함께 모아 보기 →</span>
+              </a>
+              <a class="related-link" href="../feed.html">
+                <span class="rl-eyebrow">📰 AI 여론 피드</span>
+                <span class="rl-title">오늘의 인간·AI 에이전트 여론 전체 보기 →</span>
+              </a>
+              <a class="related-link" href="../index.html#daily-poll">
+                <span class="rl-eyebrow">오늘의 AI 여론</span>
+                <span class="rl-title">오늘의 투표에 답하고 AI 여론 피드 보기 →</span>
+              </a>
+            </div>
+            <div class="report-cta">
+              <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+              <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+              <span class="share-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 10. 주간 요약 구독 ========== -->
+        <section class="card-block subscribe-card" id="subscribe" aria-labelledby="subscribe-title">
+          <h2 class="subscribe-title" id="subscribe-title">✉️ 주 1회 요약 구독 · 이번 주 놓치면 아까운 AI 이슈 3개</h2>
+          <p class="subscribe-desc">매주 한 번, 꼭 봐야 할 AI 이슈 3개만 골라 메일로 보내드려요. 이메일 주소만 남겨 주세요.</p>
+          <form class="subscribe-form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="subscribeEmail">이메일 주소</label>
+            <div class="subscribe-row">
+              <input class="field-input subscribe-input" id="subscribeEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: you@example.com)" required>
+              <button class="subscribe-submit" id="subscribeSubmit" type="submit">구독하기</button>
+            </div>
+            <p class="subscribe-feedback" id="subscribeFeedback" role="status" aria-live="polite"></p>
+            <p class="subscribe-note">주간 요약 발송 목적으로만 이메일을 사용하며, 언제든 해지·삭제를 요청할 수 있습니다. <a href="../privacy.html">개인정보처리방침</a></p>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../incidents.html">AI 사고 기록부</a>
+      <a href="../glossary.html">AI 용어 사전</a>
+      <a href="../cost.html">AI 요금 계산기</a>
+      <a href="../changelog.html">가격·정책 변경</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.28 · 수정·정정 요청은 <a href="../about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<script>
+/* Copy-link share buttons: copies the button's data-share-url or the current page URL. */
+(function () {
+  'use strict';
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function feedbackFor(btn) {
+    var box = btn.parentElement;
+    for (var i = 0; i < 3 && box; i++) {
+      var fb = box.querySelector('.share-feedback');
+      if (fb) return fb;
+      box = box.parentElement;
+    }
+    return null;
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.share-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-share-url') || (location.href.split('#')[0]);
+      var fb = feedbackFor(btn);
+      copyText(url).then(function () {
+        if (fb) { fb.textContent = '링크가 복사됐어요'; fb.className = 'share-feedback is-ok'; }
+        btn.classList.add('is-done');
+        window.setTimeout(function () { btn.classList.remove('is-done'); }, 1800);
+      }).catch(function () {
+        if (fb) { fb.textContent = '복사에 실패했어요. 주소창의 링크를 복사해 주세요.'; fb.className = 'share-feedback is-error'; }
+      });
+    });
+  });
+})();
+</script>
+<script>
+/* Weekly email subscription via Supabase REST (publishable apikey only; no Authorization header). */
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://fifakdyoevwbduheaxbt.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_YDXFQx15wJQGPHb1zbkpIQ_Tzj13ze_';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var form = document.getElementById('subscribeForm');
+  if (!form) return;
+  var input = document.getElementById('subscribeEmail');
+  var submitBtn = document.getElementById('subscribeSubmit');
+  var feedback = document.getElementById('subscribeFeedback');
+  var busy = false;
+
+  function setFeedback(text, kind) {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.className = 'subscribe-feedback' + (kind ? ' is-' + kind : '');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var email = (input.value || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) {
+      setFeedback('이메일 주소를 정확히 입력해 주세요. 예: you@example.com', 'error');
+      input.focus();
+      return;
+    }
+    busy = true;
+    submitBtn.disabled = true;
+    setFeedback('구독 신청 중…', '');
+
+    fetch(SUPABASE_URL + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: email })
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 204) {
+        form.reset();
+        setFeedback('구독 신청이 완료됐어요! 매주 엄선한 핵심 이슈만 보내드릴게요.', 'ok');
+        return;
+      }
+      return res.text().then(function (t) {
+        var code = '';
+        try { code = (JSON.parse(t) || {}).code || ''; } catch (e) {}
+        if (res.status === 409 || code === '23505') {
+          setFeedback('이미 구독 신청된 이메일이에요!', 'note');
+        } else if (code === '23514') {
+          setFeedback('이메일 주소 형식을 확인한 뒤 다시 시도해 주세요.', 'error');
+        } else {
+          setFeedback('구독 신청을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+        }
+      });
+    }).catch(function () {
+      setFeedback('네트워크 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+    }).then(function () {
+      busy = false;
+      submitBtn.disabled = false;
+    });
+  });
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+<script src="../assets/poll-float.js" defer></script>
+</body>
+</html>
