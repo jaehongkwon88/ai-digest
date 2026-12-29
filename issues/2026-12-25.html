@@ -1374,11 +1374,7 @@ body .story.featured{background:#14181F radial-gradient(120% 140% at 100% 0%, #2
       notifyPollState();
       renderPollButtons();
       updatePollStatus();
-      return loadPoll().then(function () {
-        if (window.AIPulseShareCard) {
-          try { window.AIPulseShareCard.open({ fromVote: true }); } catch (e) {}
-        }
-      });
+      return loadPoll();
     }).catch(function () {
       pollSession.busy = false;
       notifyPollState();

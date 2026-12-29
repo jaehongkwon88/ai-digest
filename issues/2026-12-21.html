@@ -1055,11 +1055,7 @@
       pollBusy = false;
       renderPollButtons();
       updatePollStatus();
-      return loadPoll().then(function () {
-        if (window.AIPulseShareCard) {
-          try { window.AIPulseShareCard.open({ fromVote: true }); } catch (e) {}
-        }
-      });
+      return loadPoll();
     }).catch(function () {
       pollBusy = false;
       renderPollButtons();
