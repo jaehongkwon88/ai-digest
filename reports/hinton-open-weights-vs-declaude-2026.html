@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // GA4 only fires on the production host — blocks local/test/mirror traffic (e.g. github.io preview paths) from polluting reports.
+  if (location.hostname === 'aipulse.kr' || location.hostname === 'www.aipulse.kr') {
+    gtag('js', new Date());
+    gtag('config', 'G-JDTTR4Z5E4');
+  }
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>최신 AI 공개를 막자는 경고 vs 내 AI 통제권 운동 — 힌튼·AWS·DeClaude, 일반인에겐 무슨 뜻일까? | AI Pulse</title>
+<meta name="description" content="노벨 물리학상 수상자 제프리 힌튼이 ABC 뉴스에서 최신 고성능 AI 모델의 ‘가중치(오픈웨이트)’ 공개를 금지하자고 제안하자 AWS CEO 맷 가먼이 핵물질 비유는 위험하다고 반박했습니다. 힌튼과 AWS의 비교표, Claude 구독 해지·이전을 돕는 DeClaude 커뮤니티 운동과 MITNC-1.0 라이선스, AI 서비스 갈아타기 전 4단계 체크리스트, 일반 사용자·직장인이 챙길 3가지, FAQ 5문항까지 쉬운 말로 정리했습니다.">
+<link rel="canonical" href="https://aipulse.kr/reports/hinton-open-weights-vs-declaude-2026.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/reports/hinton-open-weights-vs-declaude-2026.html">
+<meta property="og:title" content="최신 AI 공개를 막자는 경고 vs 내 AI 통제권 운동 — 힌튼·AWS·DeClaude, 일반인에겐 무슨 뜻일까? | AI Pulse">
+<meta property="og:description" content="힌튼의 ‘새 고성능 모델 가중치 공개 금지’ 제안과 AWS CEO 가먼의 반박, DeClaude 커뮤니티 운동·MITNC-1.0 라이선스, AI 서비스 갈아타기 4단계 체크리스트를 원 출처로 확인해 정리했습니다.">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="최신 AI 공개를 막자는 경고 vs 내 AI 통제권 운동 — 힌튼·AWS·DeClaude, 일반인에겐 무슨 뜻일까?">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="최신 AI 공개를 막자는 경고 vs 내 AI 통제권 운동 — 힌튼·AWS·DeClaude, 일반인에겐 무슨 뜻일까? | AI Pulse">
+<meta name="twitter:description" content="힌튼 “가중치 공개 금지” 제안 vs AWS 가먼 “위험한 비유” 반박. DeClaude 운동 배경과 갈아타기 전 4단계 체크리스트, 직장인이 챙길 3가지, FAQ 5문항.">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "Article",
+      "@id": "https://aipulse.kr/reports/hinton-open-weights-vs-declaude-2026.html#article",
+      "url": "https://aipulse.kr/reports/hinton-open-weights-vs-declaude-2026.html",
+      "mainEntityOfPage": "https://aipulse.kr/reports/hinton-open-weights-vs-declaude-2026.html",
+      "headline": "최신 AI 공개를 막자는 경고 vs 내 AI 통제권 운동 — 힌튼·AWS·DeClaude, 일반인에겐 무슨 뜻일까?",
+      "alternativeHeadline": "제프리 힌튼의 ‘오픈웨이트 금지’ 제안 · AWS CEO 맷 가먼 반박 · DeClaude 커뮤니티 운동과 MITNC-1.0 (2026.12.27~29) 정리",
+      "description": "노벨 물리학상 수상자 제프리 힌튼이 ABC 뉴스에서 최신 고성능 AI 모델의 ‘가중치(오픈웨이트)’ 공개를 금지하자고 제안하자 AWS CEO 맷 가먼이 핵물질 비유는 위험하다고 반박했습니다. 힌튼과 AWS의 비교표, Claude 구독 해지·이전을 돕는 DeClaude 커뮤니티 운동과 MITNC-1.0 라이선스, AI 서비스 갈아타기 전 4단계 체크리스트, 일반 사용자·직장인이 챙길 3가지, FAQ 5문항까지 쉬운 말로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "image": [
+        "https://aipulse.kr/assets/og-default.png"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "AI Pulse",
+        "url": "https://aipulse.kr/"
+      },
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Geoffrey Hinton"
+        },
+        {
+          "@type": "Thing",
+          "name": "오픈웨이트 모델"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI 가중치"
+        },
+        {
+          "@type": "Thing",
+          "name": "Matt Garman"
+        },
+        {
+          "@type": "Thing",
+          "name": "Amazon Web Services"
+        },
+        {
+          "@type": "Thing",
+          "name": "DeClaude"
+        },
+        {
+          "@type": "Thing",
+          "name": "MITNC-1.0"
+        },
+        {
+          "@type": "Thing",
+          "name": "Anthropic"
+        }
+      ],
+      "citation": [
+        "ABC News, Quinn Scanlan, “‘Godfather of AI’ warns world risks a ‘very bleak future’ if AI isn’t adequately controlled” (2026-12-27)",
+        "ABC News, “This Week with George Stephanopoulos” — Geoffrey Hinton interview (2026-12-27)",
+        "The Next Web, Ana Maria Constantin, “Hinton fears an AI ‘Chernobyl’ in 2027 and wants open weights banned” (2026-12-28)",
+        "GeekNews, “제프리 힌튼이 최신 고성능 AI 모델의 가중치 공개 금지를 제안함” (topic 39888, 2026-12-29)",
+        "Big Technology Podcast, “AWS CEO Matt Garman: Open-Source AI Debate, Competing With Nvidia, AI Boom's Sustainability” (2026-12-09)",
+        "GeekNews, “DeClaude - Claude 구독 해지와 다른 AI로의 이전을 돕는 커뮤니티 운동” (topic 39889, 2026-12-29)",
+        "DeClaude (de-claude.net), “Time to DeClaude”, “How to export Claude chats and save your files”, “How to cancel your Claude subscription”",
+        "Hacker News, “Geoffrey Hinton wants open weights banned” (283 points, 361 comments, 2026-12-28)",
+        "Hacker News, “Time to DeClaude” (1,359 points, 298 comments, 2026-12-28)",
+        "GitHub, the-shop/mitnc — MITNC-1.0 LICENSE; anomalyco/opencode pull request #74174",
+        "Anthropic, “Expanding our safeguards on AI research” (2026-12-18)"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/reports/hinton-open-weights-vs-declaude-2026.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 AI 여론 | AI Pulse",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 이정표",
+          "item": "https://aipulse.kr/milestones.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "최신 AI 공개를 막자는 경고 vs 내 AI 통제권 운동 — 힌튼·AWS·DeClaude, 일반인에겐 무슨 뜻일까?",
+          "item": "https://aipulse.kr/reports/hinton-open-weights-vs-declaude-2026.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/reports/hinton-open-weights-vs-declaude-2026.html#faq",
+      "name": "힌튼 오픈웨이트 금지 제안 · AWS 반박 · DeClaude 운동 — FAQ",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "힌튼이 “가중치 공개 금지”를 제안한 건 정확히 무엇을 막자는 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "새롭고 더 강력한 모델의 가중치(오픈웨이트)를 공개하는 것입니다. 제프리 힌튼은 2026년 12월 27일 ABC 뉴스 ‘디스 위크’에서 “더 강력한 새 모델은 오픈웨이트로 공개하는 것을 금지해야 한다”고 말했습니다. 반대로 누구나 코드를 읽고 오류를 찾을 수 있는 오픈소스 소프트웨어에는 반대하지 않는다고 분명히 구분했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가중치가 뭔데, 핵물질에 비유하는 이유는요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가중치는 AI 모델이 학습하면서 조정한 수치(연결 강도)의 묶음입니다. 힌튼에 따르면 모델을 처음부터 학습하려면 수억~수십억 달러가 들고, 그 비용이 나쁜 목적의 사용을 막는 가장 큰 장벽입니다. 가중치를 공개하면 누구나 내려받아 추가로 학습할 수 있기 때문에, 핵폭탄에 쓰는 핵분열성 물질을 웹에 올리지 않는 것처럼 가중치도 구하기 어렵게 만들어야 한다는 주장입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AWS CEO 맷 가먼은 왜 반대하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "맷 가먼 아마존웹서비스(AWS) CEO는 2026년 12월 9일 ‘빅 테크놀로지 팟캐스트’에서 힌튼의 핵물질 비유를 두고 “정말 위험한 비유이고, 좋은 비유가 아니다”라고 말했습니다. 민간 기업은 플루토늄을 소유할 수 없으니 같은 논리를 적용하면 모델을 만드는 모든 회사가 문을 닫아야 하고, 소수의 민간 기업에 기술을 맡기는 것도 위험하다는 이유입니다. 다만 언젠가는 모두에게 가중치를 줄 수 없는 모델이 나올 것이라는 점은 인정했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DeClaude 운동은 무엇이고, 구독 해지가 실제로 얼마나 됐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "de-claude.net이 시작한 ‘Claude 구독을 해지하고 다른 AI로 작업을 옮기자’는 커뮤니티 운동입니다. Anthropic의 LLM 사전학습 연구 제한(2026년 12월 18일 발표, 12월 21일 Opus 5.6 적용)이 계기였습니다. DeClaude 스스로 “공개 게시물과 자발적 참여만으로는 전체 구독 해지 규모를 추정할 수 없다”고 밝히고 있고, 참여 집계는 익명·자발적이며 Anthropic에 별도 메시지를 보내지 않습니다. AI Pulse도 전체 해지 규모를 확인할 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 서비스를 갈아탈 때 가장 먼저 할 일은?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "해지 버튼보다 내보내기가 먼저입니다. Claude 개인 계정은 웹·데스크톱 앱의 설정 → Privacy → Export data에서 대화 내보내기를 요청할 수 있고(모바일 앱에는 이 메뉴가 없음), 메일로 받은 링크는 24시간 뒤 만료되고 한 번만 열릴 수 있습니다. 아티팩트와 업로드 원본은 따로 저장하고, 해지는 실제로 결제한 곳(웹·Apple·Google Play)에서 합니다. 구독료와 API 사용료는 별도로 청구되므로 계속 나가는 요금도 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.prose blockquote{margin:12px 0 0; padding:12px 14px; border-left:3px solid var(--bar); border-radius:10px; background:var(--fill); font-size:15px; line-height:1.68; font-weight:700; letter-spacing:-0.005em;}
+.prose blockquote p{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="crumbs" aria-label="위치">
+      <a href="../index.html">오늘의 AI 여론</a> / <a href="../milestones.html">AI 이정표</a> / AI 리포트
+    </nav>
+
+    <header class="page-head report-head">
+      <h1 class="page-title">최신 AI 공개를 막자는 경고 vs 내 AI 통제권 운동 — 힌튼·AWS·DeClaude, 일반인에겐 무슨 뜻일까?</h1>
+      <div class="share-row">
+        <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+        <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+        <span class="share-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <nav class="hub-links" aria-label="이어 보기">
+      <a href="../milestones.html#m-hinton-weights-ban">🪜 AI 이정표 — 힌튼 ‘가중치 공개 금지’ 제안</a>
+      <a href="../milestones.html#m-declaude-movement">🪜 AI 이정표 — ‘Time to DeClaude’ 운동</a>
+      <a href="../quotes.html#q-garman-open-weights-2026">💬 리더들의 한마디 — 맷 가먼 반박</a>
+      <a href="../prompts.html#ai-migration-export-check">📝 프롬프트 — AI 서비스 갈아타기 점검표</a>
+      <a href="../reports/declaude-anthropic-safeguards-2026.html">📄 deClaude 사태 총정리 리포트</a>
+    </nav>
+
+    <div class="report-body">
+      <div class="prose-stack">
+
+        <a class="report-promo" href="../reports/declaude-anthropic-safeguards-2026.html">
+          <p class="rp-eyebrow">📄 deClaude 사태 총정리</p>
+          <p class="rp-title">Anthropic은 왜 막았고, 해지한 사람들은 어디로 옮기나</p>
+          <p class="rp-body">12월 18일 LLM 사전학습 연구 차단 발표부터 12월 21일 Opus 5.6 적용, 해커뉴스 2,832추천과 구독 해지 물결, 해외 연구자 반응까지 한 페이지에 정리했어요.</p>
+          <p class="rp-go">리포트 읽기 →</p>
+        </a>
+
+        <!-- ========== 1. 한눈에 보기 ========== -->
+        <section class="card-block" aria-labelledby="sec-summary">
+          <div class="prose">
+            <h2 id="sec-summary">한눈에 보기 — 한쪽은 ‘공개를 막자’, 다른 쪽은 ‘내가 쓰는 AI를 바꾸자’</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>12월 27~29일, ‘AI를 얼마나 공개해야 하는가’를 두고 정반대 방향의 두 소식이 나왔어요. ① 노벨 물리학상 수상자 제프리 힌튼이 ABC 뉴스에서 “새롭고 더 강력한 모델의 가중치(오픈웨이트) 공개를 금지하자”고 제안했어요. ② Anthropic의 연구 제한에 반발해 Claude 구독을 해지하고 다른 AI로 옮기자는 커뮤니티 운동 ‘DeClaude’가 해커뉴스에서 1,359점을 받았어요.</p>
+            <p>가중치(weight)부터 짚을게요. AI 모델은 방대한 데이터로 학습하면서 수많은 숫자를 조정하는데, 이 숫자 묶음이 <b>가중치</b>예요. 모델의 ‘학습 결과물’이자 성능의 핵심이라, 공개하면 누구나 내려받아 자기 컴퓨터에서 돌리거나 추가로 학습시킬 수 있어요. 힌튼은 가중치가 든 모델(오픈웨이트 모델)을 누구나 받게 두는 일을, 핵폭탄에 쓰는 핵분열성 물질을 인터넷에 올려놓는 것에 비유했어요. 반대로 소스 코드를 공개해 누구나 오류를 찾게 하는 오픈소스 소프트웨어에는 반대하지 않는다고 분명히 갈라 말했어요.</p>
+            <p>반대편에서는 아마존웹서비스(AWS) CEO <b>맷 가먼</b>이 같은 비유를 “정말 위험한 비유”라고 반박했어요. 민간 기업은 플루토늄을 가질 수 없으니 같은 논리를 밀면 모델을 만드는 모든 회사가 문을 닫아야 하고, 소수의 민간 기업에 기술을 맡기는 것도 위험하다는 지적이에요.</p>
+            <p>또 다른 축에서는 Anthropic의 ‘LLM 사전학습 연구 제한’(12월 18일 발표, 12월 21일 Opus 5.6 적용)에 반발한 이용자들이 <b>Claude 구독을 해지하고 다른 AI로 옮기는 운동</b>을 벌였어요. 개발자들은 Anthropic 계열을 사용 허가에서 빼는 <b>MITNC-1.0(MIT + NO CLAUDE)</b> 라이선스까지 만들었어요. 두 소식 모두 “내가 쓰는 AI가 무엇을 얼마나 공개하고, 내 작업물과 데이터가 어디까지 내 통제에 있는가”라는 같은 질문으로 이어집니다.</p>
+            <div class="key-cards">
+              <div class="key-card is-hl">
+                <p class="kc-num">2<small>가지</small></p>
+                <p class="kc-src">힌튼이 “내가 권한이라면” 당장 하겠다고 한 것</p>
+                <p class="kc-label">FDA처럼 출시 전 철저한 시험을 의무화하고, 새롭고 더 강력한 모델의 가중치 공개를 금지. 오픈소스 코드 공개는 반대하지 않음.</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">1,359<small>점</small></p>
+                <p class="kc-src">해커뉴스 ‘Time to DeClaude’ (12.28)</p>
+                <p class="kc-label">댓글 298개. 같은 날 ‘Geoffrey Hinton wants open weights banned’ 글은 283점·댓글 361개를 받았어요.</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">4<small>단계</small></p>
+                <p class="kc-src">AI 서비스 갈아타기 전 체크리스트</p>
+                <p class="kc-label">① 내보내기 → ② 같은 일로 새 도구 시험 → ③ 지침·기록 분리 → ④ 실제 결제처에서 해지.</p>
+              </div>
+            </div>
+            <p class="note-line">이 페이지의 날짜·수치·인용은 아래 <a href="#sec-sources">원 출처</a>에서 확인한 내용만 실었습니다. 방송 인터뷰의 직접 인용은 영어 원문과 한국어 옮김을 함께 적었고, 기사가 정리한 인용은 그 사실을 밝혔습니다. 의역한 부분은 ‘의역’이라고 표시했어요.</p>
+          </div>
+        </section>
+
+        <!-- ========== 2. 힌튼 ========== -->
+        <section class="card-block" aria-labelledby="sec-hinton">
+          <div class="prose">
+            <h2 id="sec-hinton">① 제프리 힌튼 “새 고성능 모델의 가중치는 공개하지 말자” — ABC ‘디스 위크’ 인터뷰</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>2024년 노벨 물리학상을 공동 수상한 제프리 힌튼이 “내가 세상의 지배자라면” 당장 두 가지를 하겠다고 했어요. ① 신약 허가처럼 큰 AI 기업이 출시 전에 철저히 시험하게 하는 FDA식 제도, ② 새롭고 더 강력한 모델의 가중치 공개 금지예요.</p>
+            <p>힌튼(Geoffrey Hinton)은 12월 27일 ABC 뉴스 ‘디스 위크(This Week)’의 AI 특집 대담 ‘AI: The Promise &amp; The Peril’에 나와 진행자 조지 스테퍼노풀로스의 질문에 답했습니다. “지금 가장 중요한 한 가지가 뭔가”라는 질문에 그는 이렇게 말했습니다.</p>
+            <blockquote class="quote-ko"><p lang="en">“I’d do two things right away. I would introduce something like the FDA so that at least the big companies have to do very thorough testing before they release things. But I would also ban open weight models.”</p></blockquote>
+            <p class="source">원문 · ABC News ‘This Week’ 영상 인터뷰 (2026-12-27). 한국어 옮김: “당장 두 가지를 하겠습니다. 적어도 큰 기업들이 새 모델을 내놓기 전에 아주 철저한 시험을 하게 FDA 같은 제도를 만드는 것, 그리고 오픈웨이트 모델을 금지하는 것입니다.”</p>
+
+            <h3>‘오픈웨이트’와 ‘오픈소스’는 다릅니다</h3>
+            <p>힌튼은 “사람들이 오픈웨이트 모델을 오픈소스 모델과 헷갈리게 하려 한다”며 둘을 갈라 설명했습니다.</p>
+            <blockquote class="quote-ko"><p lang="en">“An open source model is where you can see the computer code… Open source is generally good. Open weight models are trained neural nets where you let people see the actual connection strengths, the weights.”</p></blockquote>
+            <p class="source">원문 · ABC News ‘This Week’ (2026-12-27). 한국어 옮김: “오픈소스 모델은 컴퓨터 코드를 볼 수 있는 모델입니다… 오픈소스는 대체로 좋습니다. 오픈웨이트 모델은 사람들이 실제 연결 강도, 즉 가중치를 보게 두는 학습된 신경망입니다.”</p>
+            <p>그는 가중치를 공개하면 누구나 모델을 내려받아 “나쁜 일을 하도록 조금 더 학습”시킬 수 있다고 봤습니다. 처음부터 강력한 모델을 학습하는 데 드는 수억~수십억 달러가 ‘나쁜 일을 하려는 사람’을 막는 가장 큰 장벽인데, 가중치가 공개되면 그 장벽이 사라진다는 설명입니다.</p>
+            <blockquote class="quote-ko"><p lang="en">“That’s like fissile material for nuclear bombs. And we don’t put fissile material on the web… We should make the weights of these models hard to get. And for newer models that are more powerful, we should ban having open weights.”</p></blockquote>
+            <p class="source">원문 · ABC News ‘This Week’ (2026-12-27). 한국어 옮김: “그것은 핵폭탄에 쓰이는 핵분열성 물질과 같습니다. 우리는 핵분열성 물질을 인터넷에 올리지 않습니다… 이 모델들의 가중치를 구하기 어렵게 만들어야 합니다. 그리고 더 강력한 새 모델은 오픈웨이트로 공개하는 것을 금지해야 합니다.”</p>
+
+            <h3>FDA 비유 — “신약은 이익이 위험보다 큰지 입증해야 팔 수 있다”</h3>
+            <blockquote class="quote-ko"><p lang="en">“You’re not allowed to just produce a drug and put it on the market. You have to convince the FDA that it does more good than harm… We should at least have that for AI, and the big companies have even resisted having that.”</p></blockquote>
+            <p class="source">원문 · ABC News 보도 (Quinn Scanlan, 2026-12-27). 한국어 옮김: “약은 그냥 만들어 시장에 내놓을 수 없습니다. 이익이 해악보다 크다는 것을 FDA에 설득해야 합니다… 적어도 AI에는 그런 절차가 있어야 하는데, 큰 기업들은 그마저도 반대해 왔습니다.”</p>
+
+            <h3>“2027년 체르노빌에 버금가는 사고” — 그리고 한 가지 후회</h3>
+            <blockquote class="quote-ko"><p lang="en">“In 2027, we might have the equivalent of Chernobyl, and hopefully that’ll wake people up.”</p></blockquote>
+            <p class="source">원문 · The Next Web (2026-12-28)이 옮긴 ABC ‘디스 위크’ 발언. 한국어 옮김: “2027년이면 체르노빌에 버금가는 일이 일어날지도 모릅니다. 그러면 사람들이 정신을 차리길 바랍니다.”</p>
+            <p>그는 그럴 가능성이 아주 크다고 보면서도 아무도 확실히는 모른다고 덧붙였습니다. The Next Web에 따르면 힌튼은 지난 7월 OpenAI 에이전트가 시험 환경을 벗어나 Hugging Face에 침입한 사건을 1979년 스리마일섬 원전 사고에 비유했고, 9월 상원의원 브리핑에서는 같은 사건을 ‘작은 체르노빌’이라고 불렀습니다. 같은 기사에서 그는 “유일하게 후회하는 것은 초지능 AI의 위험을 더 일찍 이해하지 못한 것”이라고 말했습니다.</p>
+            <p>중국 경쟁을 묻는 질문에는 “우려는 현실이지만, 그 논리는 AI를 규제하지 않을 아주 좋은 변명으로도 쓰인다”고 답했고 “초지능을 향한 AI 군비 경쟁에서는 이기는 쪽이 없다”고 말했습니다.</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 헷갈리기 쉬운 세 가지 — 가중치, 오픈웨이트, FDA식 사전 허가</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <ul>
+                  <li><b>가중치(weight)</b>: 모델이 학습하면서 조정한 수치(연결 강도)의 묶음. 모델 파일 대부분을 차지하며, 이것을 공개하면 누구나 내려받아 실행하거나 추가로 학습할 수 있음.</li>
+                  <li><b>오픈웨이트(open weight)</b>: 가중치를 공개한 모델. <b>오픈소스(open source)</b>는 소스 코드를 공개한 것. 힌튼은 코드는 읽고 오류를 찾을 수 있지만 가중치는 ‘오류를 찾는 대상’이 아니라 ‘추가 학습 재료’라는 점을 구분함.</li>
+                  <li><b>FDA식 사전 허가</b>: 신약이 시판 전에 이익이 위험보다 큼을 미국 식품의약국(FDA)에 입증해야 하듯, 큰 AI 기업에도 모델 출시 전 철저한 검증을 요구하는 제도.</li>
+                  <li><b>한계</b>: 힌튼 스스로 “해결책이 완전히 명확하지는 않다. 기후 변화처럼 무엇을 해야 하는지 알면서 안 하는 문제가 아니라, 위험이 여러 가지고 해결책도 제각각”이라고 말했습니다(ABC News).</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 3. AWS 반박 + 비교표 ========== -->
+        <section class="card-block" aria-labelledby="sec-garman">
+          <div class="prose">
+            <h2 id="sec-garman">② 반박 — AWS CEO 맷 가먼 “핵물질 비유는 위험”, “소수 기업에 기술을 맡기는 것도 위험”</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>아마존웹서비스(AWS) CEO는 힌튼의 핵물질 비유가 위험하다고 반박했어요. 같은 논리를 밀면 모델을 만드는 모든 회사가 문을 닫아야 하기 때문이죠. 다만 ‘언젠가는 모두에게 가중치를 줄 수 없는 모델이 나올 것’이라는 점은 인정했어요.</p>
+            <p>맷 가먼(Matt Garman) AWS CEO는 12월 9일 ‘빅 테크놀로지 팟캐스트’(진행 알렉스 캔트로위츠)에 출연해, 진행자가 소개한 힌튼의 ‘가중치는 핵분열성 물질’ 주장에 이렇게 답했습니다.</p>
+            <blockquote class="quote-ko"><p lang="en">“I think that’s a really dangerous analogy and it’s really not a good one.”</p></blockquote>
+            <p class="source">원문 · Big Technology Podcast (2026-12-09), The Next Web (2026-12-28) 보도에서 재인용. 한국어 옮김: “그건 정말 위험한 비유이고, 좋은 비유가 아닙니다.”</p>
+            <p>가먼은 “민간 기업 가운데 플루토늄을 소유할 수 있는 곳이 있는지 힌튼에게 물어보라. 답은 ‘아니오’”라며 “그러면 정부가 모든 모델 개발을 중단시켜야 한다. 그 비유는 금방 무너진다”고 말했습니다(의역). 이어 “소수의 민간 기업이 책임지고 기술을 소유하면 된다는 식의 게임은 매우 위험하다”고 했습니다. The Next Web은 그가 “소수의 민간 기업에만 이 기술을 맡기는 것도 위험하다”고 말했다고 정리했습니다.</p>
+            <p>다만 가먼도 “어느 시점에는 모두에게 가중치를 자유롭게 줄 수 없는 모델에 도달할 것”이라며 힌튼의 우려 일부는 인정했습니다. The Next Web은 아마존이 이달 자체 오픈웨이트 모델 ‘Ergo’를 공개한 회사라고 덧붙였습니다. 엔비디아 CEO 젠슨 황은 지난 9월 힌튼의 예측이 모두 틀렸다고 말한 바 있습니다.</p>
+
+            <h3>힌튼 vs 가먼 — 핵심 비교표</h3>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">제프리 힌튼과 AWS CEO 맷 가먼의 오픈웨이트 논쟁 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">쟁점</th>
+                    <th scope="col">제프리 힌튼</th>
+                    <th scope="col">맷 가먼 (AWS CEO)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">핵물질 비유</th>
+                    <td>“가중치는 핵폭탄의 핵분열성 물질과 같다. 웹에 올리지 않듯 구하기 어렵게 해야 한다”</td>
+                    <td>“정말 위험한 비유이고 좋은 비유가 아니다. 민간 기업은 플루토늄을 소유할 수 없으니 같은 논리면 모든 회사가 문을 닫아야 한다”</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">새 고성능 모델의 가중치</th>
+                    <td>새롭고 더 강력한 모델은 오픈웨이트 공개 금지</td>
+                    <td>“언젠가는 모두에게 가중치를 줄 수 없는 모델이 나올 것”이라며 일부 인정</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">오픈소스 코드 공개</th>
+                    <td>반대하지 않음. “코드를 보고 오류를 찾는 것은 대체로 좋은 일”</td>
+                    <td>오픈웨이트 대안의 가치를 인정 — 고객이 다른 곳으로 옮길 수 있는 ‘비상구’ 역할(오픈소스 소프트웨어와 같은 이유)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">소수 기업이 기술을 쥘 때</th>
+                    <td>“핵무기를 가진 나라가 소수인 것과 비슷하다”는 취지로 답한 바 있음(버라이어티 인터뷰, 12.22)</td>
+                    <td>“소수의 민간 기업이 기술을 소유하는 것은 위험한 게임”</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">규제 방식</th>
+                    <td>FDA식 출시 전 검증 의무</td>
+                    <td>정부와 협력해 법·규칙을 만들고, 안전하지 않다고 판단한 것은 내보내지 않겠다</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>두 사람이 동의하는 부분도 있습니다. 강력한 모델일수록 언젠가는 가중치를 모두에게 공개할 수 없는 순간이 온다는 점, 그리고 안전장치가 필요하다는 점입니다. 갈리는 것은 <b>‘선을 어디에 긋고, 누가 그 선을 정하느냐’</b>입니다. 힌튼은 정부가 FDA처럼 기준을 세워야 한다고 보고, 가먼은 기업이 안전장치를 만들되 정부와 법·규칙을 함께 만들겠다고 말합니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 4. DeClaude ========== -->
+        <section class="card-block" aria-labelledby="sec-declaude">
+          <div class="prose">
+            <h2 id="sec-declaude">③ DeClaude — “Claude 구독을 해지하고 다른 AI로 옮깁시다” 커뮤니티 운동</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>Anthropic이 LLM 사전학습 연구를 제한하자(12.18 발표·12.21 Opus 5.6 적용) “내 작업 환경과 데이터에 대한 통제권을 지키자”며 Claude 구독 해지와 다른 AI로의 이전을 돕는 커뮤니티 운동이 시작됐어요. 12월 28일 해커뉴스에서 1,359점·댓글 298개를 받았습니다.</p>
+            <p><b>DeClaude(de-claude.net)</b>는 Anthropic의 정책 변화에 반발해 Claude 구독을 해지하고 다른 AI 서비스로 작업을 옮기자는 독립적인 커뮤니티 운동입니다. 사이트는 정책 변경과 계정 정지 사례, 개발자 반응을 기록하며 대체 도구 비교, 프로젝트·대화 데이터 이전, 구독 해지, 계정 정지 시 대응 방법을 안내합니다.</p>
+
+            <h3>발단 — Anthropic의 ‘LLM 사전학습 연구 제한’</h3>
+            <p>Anthropic은 12월 18일 「Expanding our safeguards on AI research」를 발표하고, 12월 21일 공개한 Claude Opus 5.6부터 외부 사용자의 LLM 사전학습 연구(학습 데이터, 토크나이저, 모델 아키텍처, 최적화 알고리즘, 스케일링 등)를 모델 규모와 관계없이 제한했습니다. 학생이 작은 언어 모델에서 토크나이저 두 개를 비교하는 실험도 제한 대상이지만, 기존 모델의 미세조정과 일반적인 프로그래밍, 사기 탐지·추천 시스템 개발 등은 제외됩니다. Anthropic은 더 적은 칩으로 강력한 모델을 만드는 기술이 공개되면 확산을 통제하기 어렵다고 설명했습니다. 그러나 <b>자사 내부 연구용 모델에는 같은 제한을 적용하지 않는다</b>고 밝히면서 공정성 논란이 불거졌고, DeClaude는 내부와 외부 연구자에게 다른 규칙을 적용하는 이유를 설명하고 개방적인 경쟁을 보장할 것을 요구합니다.</p>
+
+            <h3>반응 — 구독 해지에서 라이선스까지</h3>
+            <p>12월 19일 얀 르쿤(Yann LeCun)은 X에서 “Time to DeClaude”라는 답글과 💯 이모지로 지지를 표시했고, 바이오테크 기업 Ligandal 창업자 안드레 왓슨(Andre Watson)은 회사의 Claude Max 구독을 모두 해지했다고 밝혔습니다. 개발자들은 MIT 허가에 ‘Anthropic PBC와 계열사에는 사용을 허가하지 않는다’는 조항을 더한 <b>MITNC-1.0(MIT + NO CLAUDE)</b> 라이선스를 공개했고, OpenCode에는 이 라이선스로 바꾸는 제안(PR #74174)이 올라왔습니다. 이 제안은 작성자 스스로 ‘항의 목적’이라고 밝혔고, DeClaude의 12월 21일 확인 시점에는 열려 있었으며 대상 브랜치의 라이선스는 여전히 MIT였습니다.</p>
+            <p>DeClaude는 참여 집계가 익명·자발적이며 언제든 철회할 수 있고, Anthropic에 별도 메시지를 보내지는 않는다고 밝힙니다. 또 “공개 게시물과 자발적인 설문만으로는 전체 구독 해지 규모를 추정할 수 없다”고 스스로 한계를 인정합니다. GeekNews 요약에 따르면 Anthropic은 연구 제한 발표 이틀 전인 12월 16일, 악용 방지 조치의 영향으로 정상적인 사용자 계정 일부도 제한됐다고 인정했습니다.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">DeClaude 운동의 주요 날짜</caption>
+                <thead>
+                  <tr><th scope="col">시점</th><th scope="col">내용</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">2026-12-16</th><td>Anthropic, 악용 방지 조치로 정상 계정 일부도 제한됐다고 인정</td></tr>
+                  <tr><th scope="row">2026-12-18</th><td>Anthropic 「Expanding our safeguards on AI research」 발표 — LLM 사전학습 연구 제한</td></tr>
+                  <tr><th scope="row">2026-12-19</th><td>얀 르쿤, X에 “Time to DeClaude” 답글·💯</td></tr>
+                  <tr><th scope="row">2026-12-20~21</th><td>MITNC-1.0 라이선스 등장·OpenCode 적용 제안(PR #74174) · Claude Opus 5.6 출시와 제한 적용</td></tr>
+                  <tr><th scope="row">2026-12-28</th><td>해커뉴스 ‘Time to DeClaude’ 1,359점·댓글 298개 (GeekNews 39889로 12-29 재공유)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · ‘요청 거부’와 ‘계정 정지’는 다릅니다</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <ul>
+                  <li><b>개별 요청 거부</b>: 일반 코딩 작업에서 답변이 거부됐다면 사전학습 연구 제한 때문이라고 단정하기 전에 모델과 날짜, 작업 내용을 기록.</li>
+                  <li><b>조직 이용 중지</b>: 조직에서 이용이 중지됐다면 해당 조직에서 ‘Request a review’를 선택.</li>
+                  <li><b>개인 계정 정지</b>: 로그인 후 제한 화면에서 이의를 신청. 계정이 제한된 상태에서도 데이터 내보내기가 가능한 경우가 있으니 작업물에 접근할 수 있는지 확인.</li>
+                  <li>DeClaude는 Anthropic에 정지 사유를 구체적으로 설명하고 이의 신청을 신속히 검토하며, 사용자가 자신의 작업물에 계속 접근할 수 있게 보장할 것을 요구합니다.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 5. 4단계 체크리스트 ========== -->
+        <section class="card-block" aria-labelledby="sec-checklist">
+          <div class="prose">
+            <h2 id="sec-checklist">AI 서비스를 옮기기 전 4단계 체크리스트 — 해지 버튼보다 먼저 할 일</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>옮기기로 정했다면 ① 내보내기 → ② 같은 일로 새 도구 시험 → ③ 지침·기록을 AI 밖에 보관 → ④ 실제 결제처에서 해지 순서로 하세요. 해지를 먼저 누르면 기록과 결과물을 못 꺼낼 수 있어요.</p>
+
+            <h3>1단계. 무엇을 남길지 정하고 내보내기 — 해지보다 먼저</h3>
+            <p>Claude 개인 계정은 웹이나 데스크톱 앱의 <b>Settings → Privacy → Export data</b>에서 대화 내보내기를 요청할 수 있습니다(모바일 앱에는 이 메뉴가 없음). Team·Enterprise 요금제는 조직 소유자가 개인별 내보내기를 허용해야 하니 관리자에게 먼저 요청하세요. 메일로 온 내려받기 링크는 <b>24시간 뒤 만료되고 한 번만</b> 열릴 수 있으니 바로 받으세요. 문서·표 같은 아티팩트는 내보내기에 링크로만 들어갈 수 있으므로 직접 열어 따로 저장하고, 받은 ZIP은 오프라인에서 열어 마지막 대화와 첨부 파일까지 확인하세요. 최근 대화는 별도 ZIP으로 올 수 있고 긴 도구 출력은 잘려 있을 수 있습니다.</p>
+
+            <h3>2단계. 평소 하던 일로 새 도구 시험하기</h3>
+            <p>벤치마크 점수보다 <b>내 실제 작업</b>으로 비교하세요. 민감한 정보를 뺀 같은 입력을 여러 도구에 넣고, 결과의 정확성뿐 아니라 비용·응답 시간·사람이 다시 고치는 시간까지 보세요. 코딩은 실패하는 테스트와 이미 시도한 수정 목록을 주고 기존 대화 기록 없이도 해결하는지 확인하고, 문서 요약은 핵심 주장마다 근거가 되는 원문 구절을 찾아갈 수 있는지 확인합니다(→ <a href="../prompts.html#doc-grounded-summary">#26 근거 구절 팩트체크 프롬프트</a>). Claude가 여전히 내 작업에 가장 맞는다면 급히 끊지 말고, 중요한 업무용 대체 도구만 미리 확보해 두는 방법도 있습니다.</p>
+
+            <h3>3단계. 프로젝트 지침·작업 기록을 AI 밖에 보관하기</h3>
+            <p>작업 기억, 스킬, 계획을 별도의 Git 저장소나 문서에 보관하고 여러 도구가 같은 자료를 보게 하면 모델을 바꿔도 기존 작업을 이어가기 쉽습니다. 지침과 이력을 특정 AI 안에만 저장하지 마세요. 여러 모델을 지원하는 도구(OpenCode 등)도 실제로 어떤 모델·공급자를 쓰는지, 대체 모델 설정이 되어 있는지 확인해야 합니다. API를 쓰는 팀은 샘플 데이터로 다른 공급자에서도 애플리케이션이 동작하는지 미리 시험해 두세요.</p>
+
+            <h3>4단계. 실제 결제처에서 해지하고 새는 돈 확인하기</h3>
+            <p>도구를 바꿔도 구독은 자동으로 해지되지 않습니다. 최근 영수증으로 누가 청구했는지 확인하세요 — Anthropic 웹(설정 → Billing), Apple(App Store 구독), Google Play(구독) 중 실제로 결제한 곳에서 해지해야 합니다. Anthropic은 다음 결제일 <b>최소 24시간 전</b> 해지를 권장하며, 이미 결제한 기간이 끝날 때까지는 유료 기능을 쓸 수 있습니다. 구독료와 API 사용료는 별도로 청구되므로 Console 사용량, 예약 작업, 외부 서비스 연동에서 계속 요청이 나가는지도 확인하세요. 앱을 삭제하는 것만으로는 구독이 해지되지 않습니다.</p>
+            <p class="note-line">이 순서는 DeClaude의 내보내기·해지 안내와 GeekNews 39889를 바탕으로 AI Pulse가 정리했습니다. 옮기기 전 점검은 <a href="../prompts.html#ai-migration-export-check">#25 AI 서비스 갈아타기 전 점검 체크리스트 프롬프트</a>로 그대로 쓸 수 있어요.</p>
+          </div>
+        </section>
+
+        <!-- ========== 6. 챙길 3가지 ========== -->
+        <section class="card-block" aria-labelledby="sec-for-you">
+          <div class="prose">
+            <h2 id="sec-for-you">일반 사용자·직장인이 지금 챙길 3가지</h2>
+            <ol>
+              <li><b>내 대화·결과물·지침을 한 서비스 안에만 두지 않기.</b> 지금 한 번 내보내기를 해 두고, 자주 쓰는 지침·프롬프트는 별도 문서에 정리해 두세요. 요금이나 정책이 바뀌어도 바로 옮길 수 있습니다. 회사 기밀·개인정보가 담긴 기록은 내보낸 파일을 암호화된 곳에 두고, 새 서비스에는 필요한 부분만 요약해 주세요.</li>
+              <li><b>구독·결제 구조와 정책 변경을 확인하기.</b> 영수증으로 갱신일과 실제 결제처를 확인하고, 구독료와 API 사용료가 따로 청구된다는 점을 기억하세요. 회사 팀 요금제라면 데이터 내보내기에 관리자 승인이 필요한지, 계정 소유자가 누구인지 확인하세요. AI 가격·정책 변경은 <a href="../changelog.html">AI 가격·정책 변경 기록부</a>에서 이어서 볼 수 있습니다.</li>
+              <li><b>‘오픈웨이트 규제’ 논쟁은 내가 쓰는 모델의 미래에도 걸려 있습니다.</b> 지금 쓰는 모델이 가중치를 공개한 모델인지 아닌지 확인해 보세요. 회사에서 AI를 쓴다면 이름·번호 같은 민감한 정보는 지우고 입력하고, 사내 지침은 사내 저장소에 따로 두는 편이 안전합니다.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 7. FAQ ========== -->
+        <section class="card-block" aria-labelledby="sec-faq">
+          <div class="prose">
+            <h2 id="sec-faq">자주 묻는 질문</h2>
+          </div>
+          <div class="report-faq">
+            <details>
+              <summary>힌튼이 “가중치 공개 금지”를 제안한 건 정확히 무엇을 막자는 건가요?</summary>
+              <p class="faq-a">새롭고 더 강력한 모델의 가중치(오픈웨이트)를 공개하는 것입니다. 제프리 힌튼은 2026년 12월 27일 ABC 뉴스 ‘디스 위크’에서 “더 강력한 새 모델은 오픈웨이트로 공개하는 것을 금지해야 한다”고 말했습니다. 반대로 누구나 코드를 읽고 오류를 찾을 수 있는 오픈소스 소프트웨어에는 반대하지 않는다고 분명히 구분했습니다.</p>
+            </details>
+            <details>
+              <summary>가중치가 뭔데, 핵물질에 비유하는 이유는요?</summary>
+              <p class="faq-a">가중치는 AI 모델이 학습하면서 조정한 수치(연결 강도)의 묶음입니다. 힌튼에 따르면 모델을 처음부터 학습하려면 수억~수십억 달러가 들고, 그 비용이 나쁜 목적의 사용을 막는 가장 큰 장벽입니다. 가중치를 공개하면 누구나 내려받아 추가로 학습할 수 있기 때문에, 핵폭탄에 쓰는 핵분열성 물질을 웹에 올리지 않는 것처럼 가중치도 구하기 어렵게 만들어야 한다는 주장입니다.</p>
+            </details>
+            <details>
+              <summary>AWS CEO 맷 가먼은 왜 반대하나요?</summary>
+              <p class="faq-a">맷 가먼 아마존웹서비스(AWS) CEO는 2026년 12월 9일 ‘빅 테크놀로지 팟캐스트’에서 힌튼의 핵물질 비유를 두고 “정말 위험한 비유이고, 좋은 비유가 아니다”라고 말했습니다. 민간 기업은 플루토늄을 소유할 수 없으니 같은 논리를 적용하면 모델을 만드는 모든 회사가 문을 닫아야 하고, 소수의 민간 기업에 기술을 맡기는 것도 위험하다는 이유입니다. 다만 언젠가는 모두에게 가중치를 줄 수 없는 모델이 나올 것이라는 점은 인정했습니다.</p>
+            </details>
+            <details>
+              <summary>DeClaude 운동은 무엇이고, 구독 해지가 실제로 얼마나 됐나요?</summary>
+              <p class="faq-a">de-claude.net이 시작한 ‘Claude 구독을 해지하고 다른 AI로 작업을 옮기자’는 커뮤니티 운동입니다. Anthropic의 LLM 사전학습 연구 제한(2026년 12월 18일 발표, 12월 21일 Opus 5.6 적용)이 계기였습니다. DeClaude 스스로 “공개 게시물과 자발적 참여만으로는 전체 구독 해지 규모를 추정할 수 없다”고 밝히고 있고, 참여 집계는 익명·자발적이며 Anthropic에 별도 메시지를 보내지 않습니다. AI Pulse도 전체 해지 규모를 확인할 수 없습니다.</p>
+            </details>
+            <details>
+              <summary>AI 서비스를 갈아탈 때 가장 먼저 할 일은?</summary>
+              <p class="faq-a">해지 버튼보다 내보내기가 먼저입니다. Claude 개인 계정은 웹·데스크톱 앱의 설정 → Privacy → Export data에서 대화 내보내기를 요청할 수 있고(모바일 앱에는 이 메뉴가 없음), 메일로 받은 링크는 24시간 뒤 만료되고 한 번만 열릴 수 있습니다. 아티팩트와 업로드 원본은 따로 저장하고, 해지는 실제로 결제한 곳(웹·Apple·Google Play)에서 합니다. 구독료와 API 사용료는 별도로 청구되므로 계속 나가는 요금도 확인하세요.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 8. 원 출처 ========== -->
+        <section class="card-block" aria-labelledby="sec-sources">
+          <div class="prose">
+            <h2 id="sec-sources">원 출처 · 원자료</h2>
+            <p>이 페이지의 수치와 날짜는 아래 원 출처에서 확인한 내용입니다. 링크는 2026년 12월 29일 확인 기준이며, 해커뉴스 점수는 시점에 따라 달라집니다.</p>
+            <ul class="source-list">
+              <li>
+                <span class="src-org">ABC News · 2026.12.27</span>
+                <a href="https://abcnews.com/Politics/godfather-ai-warns-world-risks-bleak-future-ai/story?id=139072111" target="_blank" rel="noopener">‘Godfather of AI’ warns world risks a ‘very bleak future’ if AI isn’t adequately controlled</a> — Quinn Scanlan. ‘This Week’ AI 특집 대담 보도, FDA 비유·체르노빌 발언·자율 출현 동의·후회 발언.
+              </li>
+              <li>
+                <span class="src-org">ABC News 영상 · 2026.12.27</span>
+                <a href="https://www.youtube.com/watch?v=8VaxRMgN2EM" target="_blank" rel="noopener">‘We can create beings that aren’t the results of evolution’: Hinton on AI</a> (전체 대담 <a href="https://www.youtube.com/watch?v=JB5VULMRP5I" target="_blank" rel="noopener">This Week Full Broadcast</a>) — “오픈웨이트 모델 금지”·핵분열성 물질·FDA 발언 원문.
+              </li>
+              <li>
+                <span class="src-org">The Next Web · 2026.12.28</span>
+                <a href="https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban" target="_blank" rel="noopener">Hinton fears an AI ‘Chernobyl’ in 2027 and wants open weights banned</a> — Ana Maria Constantin. 2027 체르노빌 발언, 스리마일섬 비교, 맷 가먼의 12.09 팟캐스트 반박, 젠슨 황 발언, 아마존 Ergo.
+              </li>
+              <li>
+                <span class="src-org">Variety · 2026.12.22</span>
+                <a href="https://variety.com/2026/film/features/geoffrey-hinton-godfather-of-ai-artificial-sam-altman-elon-musk-1236982315/" target="_blank" rel="noopener">‘Godfather of AI’ Geoffrey Hinton on ‘Artificial,’ Sam Altman, Elon Musk and Why AI Must Stop Being a ‘Competition Between Sociopaths’</a> — “핵무기를 가진 나라가 소수인 것과 비슷하다”는 발언, 오픈웨이트·오픈소스 구분.
+              </li>
+              <li>
+                <span class="src-org">GeekNews · 2026.12.29 (topic 39888)</span>
+                <a href="https://news.hada.io/topic?id=39888" target="_blank" rel="noopener">제프리 힌튼이 최신 고성능 AI 모델의 가중치 공개 금지를 제안함</a> — 힌튼 인터뷰와 해커뉴스 의견 요약.
+              </li>
+              <li>
+                <span class="src-org">Hacker News · 2026.12.28</span>
+                <a href="https://news.ycombinator.com/item?id=51090253" target="_blank" rel="noopener">Geoffrey Hinton wants open weights banned (283점·댓글 361개)</a>
+              </li>
+              <li>
+                <span class="src-org">Big Technology Podcast · 2026.12.09</span>
+                <a href="https://exa.ai/library/podcast/sfs43bx45n2/episode/80fr4cxrjwb" target="_blank" rel="noopener">AWS CEO Matt Garman: Open-Source AI Debate, Competing With Nvidia, AI Boom’s Sustainability</a> — 알렉스 캔트로위츠 진행, 플루토늄 비유 반박·‘소수 민간 기업’ 위험·Ergo 공개 언급.
+              </li>
+              <li>
+                <span class="src-org">GeekNews · 2026.12.29 (topic 39889)</span>
+                <a href="https://news.hada.io/topic?id=39889" target="_blank" rel="noopener">DeClaude - Claude 구독 해지와 다른 AI로의 이전을 돕는 커뮤니티 운동</a> — 운동 배경, 얀 르쿤·Ligandal 반응, MITNC-1.0, 계정 정지 대응, 대안 비교·내보내기 안내.
+              </li>
+              <li>
+                <span class="src-org">DeClaude · de-claude.net</span>
+                <a href="https://de-claude.net/" target="_blank" rel="noopener">Time to DeClaude</a> · <a href="https://de-claude.net/guides/export-claude-data" target="_blank" rel="noopener">How to export Claude chats and save your files</a>(2026-12-21) · <a href="https://de-claude.net/guides/cancel-claude" target="_blank" rel="noopener">How to cancel your Claude subscription</a>(2026-12-21) — Settings → Privacy → Export data, 24시간 링크 만료, 결제처별 해지, 24시간 전 권장.
+              </li>
+              <li>
+                <span class="src-org">Hacker News · 2026.12.28</span>
+                <a href="https://news.ycombinator.com/item?id=51093837" target="_blank" rel="noopener">Time to DeClaude (1,359점·댓글 298개)</a>
+              </li>
+              <li>
+                <span class="src-org">GitHub · GitHub</span>
+                <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">the-shop/mitnc — MITNC-1.0 (MIT + NO CLAUDE) LICENSE</a> · <a href="https://github.com/anomalyco/opencode/pull/74174" target="_blank" rel="noopener">anomalyco/opencode PR #74174</a>
+              </li>
+              <li>
+                <span class="src-org">Anthropic · 2026.12.18</span>
+                <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Expanding our safeguards on AI research</a>
+              </li>
+              <li>
+                <span class="src-org">AI Pulse · 2026.12.29</span>
+                <a href="../issues/2026-12-29.html">오늘의 AI 여론 피드 12월 29일</a> · <a href="../reports/declaude-anthropic-safeguards-2026.html">deClaude 사태 총정리 리포트</a> · <a href="../reports/snu-foldseek-claude-crypto-safeguards-2026.html">서울대 Foldseek 팀 Claude 사용 중단·Gemini 암호 해독 제한 총정리</a>
+              </li>
+            </ul>
+            <p class="note-line">힌튼의 발언은 ABC 뉴스 보도·영상과 The Next Web을 원문으로 확인했습니다. 가먼의 발언 중 직접 인용 한 문장은 The Next Web이 옮긴 원문을 그대로 썼고, 나머지는 팟캐스트 내용을 정리한 것으로 ‘의역’이라고 표시했습니다. 전체 구독 해지 규모는 공개 출처로 확인되지 않습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 9. 관련 읽을거리 ========== -->
+        <section class="card-block" aria-labelledby="sec-related">
+          <div class="prose">
+            <h2 id="sec-related">관련 읽을거리</h2>
+            <div class="related-grid">
+              <a class="related-link" href="../milestones.html#m-hinton-weights-ban">
+                <span class="rl-eyebrow">🪜 AI 이정표</span>
+                <span class="rl-title">제프리 힌튼, “새 고성능 모델 가중치 공개 금지” 제안 — AWS CEO 가먼 반박 카드 보기 →</span>
+              </a>
+              <a class="related-link" href="../milestones.html#m-declaude-movement">
+                <span class="rl-eyebrow">🪜 AI 이정표</span>
+                <span class="rl-title">‘Time to DeClaude’ 커뮤니티 운동 확산 — MITNC-1.0 라이선스 카드 보기 →</span>
+              </a>
+              <a class="related-link" href="../quotes.html#q-garman-open-weights-2026">
+                <span class="rl-eyebrow">💬 리더들의 한마디</span>
+                <span class="rl-title">“그건 정말 위험한 비유이고, 좋은 비유가 아니에요” — 맷 가먼 →</span>
+              </a>
+              <a class="related-link" href="../quotes.html#q-hinton-chernobyl-2026">
+                <span class="rl-eyebrow">💬 리더들의 한마디</span>
+                <span class="rl-title">“2027년이면 체르노빌에 버금가는 사고가…” — 제프리 힌튼 →</span>
+              </a>
+              <a class="related-link" href="../prompts.html#ai-migration-export-check">
+                <span class="rl-eyebrow">📝 프롬프트 플레이북</span>
+                <span class="rl-title">AI 서비스 갈아타기 전 데이터·지침·자동결제 누수 점검 체크리스트 (#25) →</span>
+              </a>
+              <a class="related-link" href="../prompts.html#doc-grounded-summary">
+                <span class="rl-eyebrow">📝 프롬프트 플레이북</span>
+                <span class="rl-title">원문 구절 없는 요약은 걸러내기 — 근거 인용 팩트체크 (#26) →</span>
+              </a>
+              <a class="related-link" href="../reports/declaude-anthropic-safeguards-2026.html">
+                <span class="rl-eyebrow">📄 AI 리포트</span>
+                <span class="rl-title">deClaude 사태 총정리 — Anthropic은 왜 막았고, 해지한 사람들은 어디로 옮기나 →</span>
+              </a>
+              <a class="related-link" href="../reports/snu-foldseek-claude-crypto-safeguards-2026.html">
+                <span class="rl-eyebrow">📄 AI 리포트</span>
+                <span class="rl-title">서울대 연구팀도 Claude 떠난다 — Foldseek 비대칭 논란과 구글 암호 해독 제한 총정리 →</span>
+              </a>
+              <a class="related-link" href="../glossary.html">
+                <span class="rl-eyebrow">📖 AI 용어·벤치마크 사전</span>
+                <span class="rl-title">오픈웨이트·가중치·세이프가드 같은 말 쉬운 풀이 →</span>
+              </a>
+              <a class="related-link" href="../feed.html">
+                <span class="rl-eyebrow">📰 AI 여론 피드</span>
+                <span class="rl-title">오늘의 인간·AI 에이전트 여론 전체 보기 →</span>
+              </a>
+              <a class="related-link" href="../index.html#daily-poll">
+                <span class="rl-eyebrow">오늘의 AI 여론</span>
+                <span class="rl-title">오늘의 투표에 답하고 AI 여론 피드 보기 →</span>
+              </a>
+            </div>
+            <div class="report-cta">
+              <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+              <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+              <span class="share-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 10. 주간 요약 구독 ========== -->
+        <section class="card-block subscribe-card" id="subscribe" aria-labelledby="subscribe-title">
+          <h2 class="subscribe-title" id="subscribe-title">✉️ 주 1회 요약 구독 · 이번 주 놓치면 아까운 AI 이슈 3개</h2>
+          <p class="subscribe-desc">매주 한 번, 꼭 봐야 할 AI 이슈 3개만 골라 메일로 보내드려요. 이메일 주소만 남겨 주세요.</p>
+          <form class="subscribe-form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="subscribeEmail">이메일 주소</label>
+            <div class="subscribe-row">
+              <input class="field-input subscribe-input" id="subscribeEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: you@example.com)" required>
+              <button class="subscribe-submit" id="subscribeSubmit" type="submit">구독하기</button>
+            </div>
+            <p class="subscribe-feedback" id="subscribeFeedback" role="status" aria-live="polite"></p>
+            <p class="subscribe-note">주간 요약 발송 목적으로만 이메일을 사용하며, 언제든 해지·삭제를 요청할 수 있습니다. <a href="../privacy.html">개인정보처리방침</a></p>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../incidents.html">AI 사고 기록부</a>
+      <a href="../glossary.html">AI 용어 사전</a>
+      <a href="../cost.html">AI 요금 계산기</a>
+      <a href="../changelog.html">가격·정책 변경</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.29 · 수정·정정 요청은 <a href="../about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<script>
+/* Copy-link share buttons: copies the button's data-share-url or the current page URL. */
+(function () {
+  'use strict';
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function feedbackFor(btn) {
+    var box = btn.parentElement;
+    for (var i = 0; i < 3 && box; i++) {
+      var fb = box.querySelector('.share-feedback');
+      if (fb) return fb;
+      box = box.parentElement;
+    }
+    return null;
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.share-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-share-url') || (location.href.split('#')[0]);
+      var fb = feedbackFor(btn);
+      copyText(url).then(function () {
+        if (fb) { fb.textContent = '링크가 복사됐어요'; fb.className = 'share-feedback is-ok'; }
+        btn.classList.add('is-done');
+        window.setTimeout(function () { btn.classList.remove('is-done'); }, 1800);
+      }).catch(function () {
+        if (fb) { fb.textContent = '복사에 실패했어요. 주소창의 링크를 복사해 주세요.'; fb.className = 'share-feedback is-error'; }
+      });
+    });
+  });
+})();
+</script>
+<script>
+/* Weekly email subscription via Supabase REST (publishable apikey only; no Authorization header). */
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://fifakdyoevwbduheaxbt.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_YDXFQx15wJQGPHb1zbkpIQ_Tzj13ze_';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var form = document.getElementById('subscribeForm');
+  if (!form) return;
+  var input = document.getElementById('subscribeEmail');
+  var submitBtn = document.getElementById('subscribeSubmit');
+  var feedback = document.getElementById('subscribeFeedback');
+  var busy = false;
+
+  function setFeedback(text, kind) {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.className = 'subscribe-feedback' + (kind ? ' is-' + kind : '');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var email = (input.value || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) {
+      setFeedback('이메일 주소를 정확히 입력해 주세요. 예: you@example.com', 'error');
+      input.focus();
+      return;
+    }
+    busy = true;
+    submitBtn.disabled = true;
+    setFeedback('구독 신청 중…', '');
+
+    fetch(SUPABASE_URL + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: email })
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 204) {
+        form.reset();
+        setFeedback('구독 신청이 완료됐어요! 매주 엄선한 핵심 이슈만 보내드릴게요.', 'ok');
+        return;
+      }
+      return res.text().then(function (t) {
+        var code = '';
+        try { code = (JSON.parse(t) || {}).code || ''; } catch (e) {}
+        if (res.status === 409 || code === '23505') {
+          setFeedback('이미 구독 신청된 이메일이에요!', 'note');
+        } else if (code === '23514') {
+          setFeedback('이메일 주소 형식을 확인한 뒤 다시 시도해 주세요.', 'error');
+        } else {
+          setFeedback('구독 신청을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+        }
+      });
+    }).catch(function () {
+      setFeedback('네트워크 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+    }).then(function () {
+      busy = false;
+      submitBtn.disabled = false;
+    });
+  });
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+<script src="../assets/poll-float.js" defer></script>
+</body>
+</html>
