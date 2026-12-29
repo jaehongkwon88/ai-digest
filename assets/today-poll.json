@@ -1,22 +1,22 @@
 {
-  "slug": "2026-12-29",
-  "localStorageKey": "aid_poll_2026-12-29",
-  "question": "AI 앱이 내 컴퓨터를 살펴본다면, 어디까지 괜찮을까?",
-  "shortQuestion": "AI가 내 컴퓨터를 살펴봐도 될까?",
+  "slug": "2026-12-30",
+  "localStorageKey": "aid_poll_2026-12-30",
+  "question": "내가 쓰는 AI 서비스가 해킹당했다는 뉴스를 봤다면?",
+  "shortQuestion": "AI 서비스가 해킹됐다면?",
   "options": [
     {
       "key": "expect",
-      "label": "안전 점검이면 괜찮다"
+      "label": "안 샜다니 그대로 쓴다"
     },
     {
       "key": "caution",
-      "label": "미리 알려 주면 괜찮다"
+      "label": "로그인 기록부터 점검한다"
     },
     {
       "key": "worry",
-      "label": "알려 줘도 싫다"
+      "label": "당분간 다른 AI로 갈아탄다"
     }
   ],
   "issueUrl": "index.html#daily-poll",
-  "updatedAt": "2026-12-29"
+  "updatedAt": "2026-12-30"
 }
