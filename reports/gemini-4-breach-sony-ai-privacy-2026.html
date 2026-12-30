@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // GA4 only fires on the production host — blocks local/test/mirror traffic (e.g. github.io preview paths) from polluting reports.
+  if (location.hostname === 'aipulse.kr' || location.hostname === 'www.aipulse.kr') {
+    gtag('js', new Date());
+    gtag('config', 'G-JDTTR4Z5E4');
+  }
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>구글 Gemini 4 코드 해킹과 소니 ‘거부권 없는’ AI 학습 약관 — 내 계정·데이터는 어떻게 지켜야 할까? | AI Pulse</title>
+<meta name="description" content="구글이 12월 24~25일 직원 자격 증명 취약점으로 테스트 환경이 뚫려 Gemini 4 Hydrogen·Carbon 코드 사본이 빠져나갔다고 12월 29일 밝혔습니다. 나흘 전인 12월 26일 소니는 9월 29일부터 시행된 플레이스테이션 개인정보 처리방침 v10을 뒤늦게 알리며 AI·머신러닝 학습 조항과 거부(opt-out) 설정이 없다는 점이 드러났어요. 두 사건 비교표, ‘모델 코드 vs 모델 가중치’ 쉬운 해설, 타임라인과 미스트랄 사고, 일반 사용자 5분 보안 점검 체크리스트, FAQ 5문항을 쉬운 말로 정리했습니다.">
+<link rel="canonical" href="https://aipulse.kr/reports/gemini-4-breach-sony-ai-privacy-2026.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/reports/gemini-4-breach-sony-ai-privacy-2026.html">
+<meta property="og:title" content="구글 Gemini 4 코드 해킹과 소니 ‘거부권 없는’ AI 학습 약관 — 내 계정·데이터는 어떻게 지켜야 할까? | AI Pulse">
+<meta property="og:description" content="구글 Gemini 4 코드 유출과 소니 플레이스테이션 ‘AI 학습’ 약관 — 두 사건 비교표, ‘모델 코드 vs 가중치’ 해설, 미스트랄 사고를 포함한 타임라인, 5분 보안 점검 체크리스트를 원 출처로 정리했습니다.">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="구글 Gemini 4 코드 해킹과 소니 ‘거부권 없는’ AI 학습 약관 — 내 계정·데이터는 어떻게 지켜야 할까?">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="구글 Gemini 4 코드 해킹과 소니 ‘거부권 없는’ AI 학습 약관 — 내 계정·데이터는 어떻게 지켜야 할까? | AI Pulse">
+<meta name="twitter:description" content="구글이 12월 29일 Gemini 4 Hydrogen·Carbon 코드 유출을 공개했습니다. 12월 26일 소니 메일로 드러난 플레이스테이션 AI 학습 약관과 거부 설정 부재, 5분 보안 점검 체크리스트, FAQ 5문항.">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "Article",
+      "@id": "https://aipulse.kr/reports/gemini-4-breach-sony-ai-privacy-2026.html#article",
+      "url": "https://aipulse.kr/reports/gemini-4-breach-sony-ai-privacy-2026.html",
+      "mainEntityOfPage": "https://aipulse.kr/reports/gemini-4-breach-sony-ai-privacy-2026.html",
+      "headline": "구글 Gemini 4 코드 해킹과 소니 ‘거부권 없는’ AI 학습 약관 — 내 계정·데이터는 어떻게 지켜야 할까?",
+      "alternativeHeadline": "Google Gemini 4 Hydrogen·Carbon 코드 유출(12.24~25 침입·12.29 공개)과 Sony PlayStation 개인정보 처리방침 v10 AI 학습 조항(9.29 시행·12.26 통지) 정리",
+      "description": "구글이 12월 24~25일 직원 자격 증명 취약점으로 테스트 환경이 뚫려 Gemini 4 Hydrogen·Carbon 코드 사본이 빠져나갔다고 12월 29일 밝혔습니다. 나흘 전인 12월 26일 소니는 9월 29일부터 시행된 플레이스테이션 개인정보 처리방침 v10을 뒤늦게 알리며 AI·머신러닝 학습 조항과 거부(opt-out) 설정이 없다는 점이 드러났어요. 두 사건 비교표, ‘모델 코드 vs 모델 가중치’ 쉬운 해설, 타임라인과 미스트랄 사고, 일반 사용자 5분 보안 점검 체크리스트, FAQ 5문항을 쉬운 말로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "image": [
+        "https://aipulse.kr/assets/og-default.png"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "AI Pulse",
+        "url": "https://aipulse.kr/"
+      },
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Gemini 4 Hydrogen"
+        },
+        {
+          "@type": "Thing",
+          "name": "Gemini 4 Carbon"
+        },
+        {
+          "@type": "Thing",
+          "name": "모델 가중치"
+        },
+        {
+          "@type": "Thing",
+          "name": "PlayStation 개인정보 처리방침"
+        },
+        {
+          "@type": "Thing",
+          "name": "Sony Interactive Entertainment"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI 학습 거부권(opt-out)"
+        },
+        {
+          "@type": "Thing",
+          "name": "SEC 8-K"
+        }
+      ],
+      "citation": [
+        "Google Blog, Heather Adkins & Chris Betz, “Unauthorized exfiltration from a testing environment” (2026-12-29)",
+        "Reuters via NBC News, “Google says hacker stole code of two Gemini AI models in data breach” (2026-12-29)",
+        "BleepingComputer, “Google confirms hackers stole Gemini 4 AI model code in breach” (2026-12-29)",
+        "The Verge, “Google says a hacker stole code from its AI testing environment” (2026-12-29)",
+        "Hacker News, Google disclosure discussion (1,312 points, 689 comments, 2026-12-29)",
+        "The Verge, Jess Weatherbed, “PlayStation has been training AI on your personal data for months” (2026-12-29)",
+        "Notebookcheck, Yuval Goel, “Sony updates PlayStation privacy policy with AI rules users can’t opt out of” (2026-12-27)",
+        "Inven Global, Vito Oh, “'AI powered tools and capabilities': PlayStation privacy policy says personal data may train AI” (2026-12-24)",
+        "The Record, Suzanne Smalley, “Sony notifies players their data may be used for AI training, months after changing privacy policy” (2026-12-29)",
+        "Polygon, “PlayStation Quietly Changes Privacy Policy, and Your Data Can Now Train AI” (2026-12-28)",
+        "MakeUseOf, Sara Heritage, “Sony’s PlayStation Privacy Policy uses your personal data for AI training, with no way to opt out” (2026-12-26)",
+        "Hacker News, Sony privacy policy discussion (668 points, 368 comments, 2026-12-29)"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/reports/gemini-4-breach-sony-ai-privacy-2026.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 AI 여론 | AI Pulse",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 이정표",
+          "item": "https://aipulse.kr/milestones.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "구글 Gemini 4 코드 해킹과 소니 ‘거부권 없는’ AI 학습 약관 — 내 계정·데이터는 어떻게 지켜야 할까?",
+          "item": "https://aipulse.kr/reports/gemini-4-breach-sony-ai-privacy-2026.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/reports/gemini-4-breach-sony-ai-privacy-2026.html#faq",
+      "name": "구글 Gemini 4 코드 유출 · 소니 플레이스테이션 AI 학습 약관 — FAQ",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "구글에서 무엇이 털렸나요? 내 Gemini 대화나 계정도 새나갔나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구글이 밝힌 것은 Gemini 4 Hydrogen과 Gemini 4 Carbon 두 모델의 ‘코드 사본’입니다. 12월 24~25일 공격자가 직원 자격 증명과 관련된 취약점을 악용해 Gemini 모델을 돌리는 별도 클라우드 테스트 환경에 침입해 확보했습니다. 구글은 모델 변조, 내부자 개입, 고객·사용자·학습 데이터의 무단 접근 징후는 없다고 밝혔고, 공개되지 않은 차세대 모델을 포함해 다른 모델에 접근한 정황도 없다며 제품과 운영은 정상이라고 했습니다. 지금까지 공개된 정보로는 일반 사용자의 대화 내용이나 계정이 유출됐다는 증거는 없습니다. 다만 조사와 수사기관 협력이 진행 중이므로 계정 보안 점검을 해 두는 편이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘모델 코드’를 털었다는데 ‘모델 가중치’를 털었다는 말과 뭐가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "모델 코드는 AI를 돌리고 관리하는 프로그램과 설정(추론 스택 등)이고, 모델 가중치는 AI가 방대한 데이터로 학습하며 조정한 수많은 숫자, 즉 학습의 최종 결과물입니다. 로이터가 인용한 센티널원의 후안 안드레스 게레로-사데 연구원은 ‘모델 코드’가 추론 스택이나 주변 시스템을 뜻하면 그리 걱정할 일이 아니지만, 모델 가중치를 가리키는 은어라면 심각성이 전혀 달라진다고 말했습니다. 그는 가중치를 ‘AI 산업의 왕관 보석’이라고 불렀는데, 값비싼 데이터·컴퓨팅 파이프라인의 결과라 공격자가 구글 서비스 일부를 복제하는 데 쓸 수 있기 때문입니다. 구글은 이번에 ‘코드 사본’을 확보했다고만 밝혔고, 가중치가 유출됐다는 발표는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소니 플레이스테이션은 이미 내 데이터를 AI 학습에 쓰고 있나요? 거부할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소니는 이미 AI 학습에 데이터를 쓰고 있는지, 어떤 데이터를 어떤 기능에 쓰는지 밝히지 않았습니다. 처리방침에는 AI 학습만 따로 거부하는 설정이 없습니다. 기존 설정으로는 맞춤형 광고·구매 추천, 일부 기기 데이터, 마케팅 메일, 소셜·콘텐츠 공유, 채팅 음성 변환용 음성 데이터만 제한할 수 있습니다. 소니는 서비스를 계속 쓰면 개정 방침에 동의한 것으로 봅니다. 거주 지역에 따라 개인정보 열람·삭제 요청 절차가 있을 수 있지만, 정책에 삭제 요청이 AI 학습을 막는다고 명시돼 있지는 않습니다. 더 버지가 소니에 거부 방법을 문의했으나 발표 시점까지 답이 없었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 서비스 해킹 뉴스를 봤을 때 제일 먼저 뭘 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "① 내 계정의 최근 로그인 기록과 연결된 기기·앱을 확인하고 낯선 기기가 있으면 로그아웃 ② 비밀번호를 바꾸고 2단계 인증(가능하면 패스키)을 켜기 ③ API 키·토큰이 있으면 재발급하고 안 쓰는 키는 삭제 ④ 결제·구독 내역에서 모르는 결제 확인 순서입니다. 회사·팀 계정이면 관리자에게 권한과 접속 기록 확인을 요청하세요. 이 순서는 프롬프트 #27 ‘AI 서비스 해킹 뉴스 뒤 10분 점검’에 붙여 넣어 그대로 표로 만들 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "개인정보 처리방침이 바뀌었다는 메일을 받았을 때 꼭 확인할 것은?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "① 시행일과 통지일이 같은지(소니는 9월 29일 시행 조항을 12월 26일 메일로 알렸습니다) ② ‘AI·머신러닝 모델의 개발·학습’ 문구가 새로 들어갔는지 ③ 어떤 개인정보가 수집·사용되는지 ④ AI 학습을 거부(opt-out)하는 설정이나 절차가 실제로 있는지 ⑤ ‘계속 사용하면 동의’ 같은 조항이 있는지입니다. 맞춤형 광고를 끄는 설정이 AI 학습까지 막아 준다고 보장되지 않으니, 문서에서 AI 문구를 직접 확인하고 메일·약관 화면을 캡처해 두세요. 프롬프트 #28 ‘약관 변경 메일, AI 학습 조항만 뽑아내기’로 확인할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.prose blockquote{margin:12px 0 0; padding:12px 14px; border-left:3px solid var(--bar); border-radius:10px; background:var(--fill); font-size:15px; line-height:1.68; font-weight:700; letter-spacing:-0.005em;}
+.prose blockquote p{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../quotes.html">리더 한마디</a>
+      <a href="../detect-guide.html">AI 탐지</a>
+      <a href="../collab-guide.html">AI 협업</a>
+      <a href="../sandbox-check.html">안전 점검</a>
+      <a href="../feed.html">여론 피드</a>
+      <a href="../milestones.html">이정표</a>
+      <a href="../models.html">모델 비교</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../prompts.html">프롬프트</a>
+      <a href="../archive.html">아카이브</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="crumbs" aria-label="위치">
+      <a href="../index.html">오늘의 AI 여론</a> / <a href="../milestones.html">AI 이정표</a> / AI 리포트
+    </nav>
+
+    <header class="page-head report-head">
+      <h1 class="page-title">구글 Gemini 4 코드 해킹과 소니 ‘거부권 없는’ AI 학습 약관 — 내 계정·데이터는 어떻게 지켜야 할까?</h1>
+      <div class="share-row">
+        <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+        <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+        <span class="share-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <nav class="hub-links" aria-label="이어 보기">
+      <a href="../milestones.html#m-gemini4-code-breach">🪜 AI 이정표 — Gemini 4 코드 유출</a>
+      <a href="../milestones.html#m-sony-ps-ai-policy">🪜 AI 이정표 — 소니 AI 학습 약관</a>
+      <a href="../quotes.html#q-guerrero-saade-model-weights-2026">💬 리더들의 한마디 — ‘모델 코드 vs 가중치’</a>
+      <a href="../prompts.html#ai-account-breach-audit">📝 프롬프트 — 해킹 뉴스 후 10분 계정 점검</a>
+      <a href="../prompts.html#privacy-policy-ai-clause-check">📝 프롬프트 — AI 학습 조항 점검</a>
+      <a href="../changelog.html#ch-gemini4-breach">📅 가격·정책 변경 — Gemini 4 코드 유출</a>
+    </nav>
+
+    <div class="report-body">
+      <div class="prose-stack">
+
+        <a class="report-promo" href="../reports/hinton-open-weights-vs-declaude-2026.html">
+          <p class="rp-eyebrow">📄 어제의 리포트 · AI 공개와 통제권</p>
+          <p class="rp-title">최신 AI 공개를 막자는 경고 vs 내 AI 통제권 운동 — 힌튼·AWS·DeClaude</p>
+          <p class="rp-body">힌튼의 “새 고성능 모델 가중치 공개 금지” 제안과 AWS CEO의 반박, ‘Time to DeClaude’ 운동과 AI 서비스 갈아타기 4단계 체크리스트를 정리했어요.</p>
+          <p class="rp-go">리포트 읽기 →</p>
+        </a>
+
+        <!-- ========== 1. 한눈에 보기 ========== -->
+        <section class="card-block" aria-labelledby="sec-summary">
+          <div class="prose">
+            <h2 id="sec-summary">한눈에 보기 — 크리스마스 이브에 뚫린 구글, 크리스마스 다음 날 도착한 소니 메일</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>12월 24~25일 구글의 Gemini 모델 테스트 환경이 직원 자격 증명과 얽힌 취약점으로 뚫려 <b>Gemini 4 Hydrogen·Carbon의 코드 사본</b>이 빠져나갔어요. 구글과 알파벳은 12월 29일 이 사실을 공개했어요. 나흘 전인 12월 26일에는 소니가 플레이스테이션 이용자에게 <b>9월 29일부터 이미 시행된 개인정보 처리방침 v10</b>을 뒤늦게 메일로 알리기 시작했는데, 개인정보를 ‘AI·머신러닝 모델의 개발과 학습’에 쓸 수 있다는 조항이 들어 있었고 <b>AI 학습만 따로 거부하는 설정은 없었어요</b>.</p>
+            <p>두 사건은 서로 다른 일이에요. 구글은 해킹이고, 소니는 약관 변경이에요. 그런데 일반 사용자에게 던지는 질문은 같습니다. <b>“내 계정과 내 데이터는 지금 어디에 있고, 나는 거부할 수 있는가?”</b></p>
+            <p>구글 쪽에서 꼭 짚어야 할 점이 있어요. 구글은 “모델 변조·내부자 개입·고객·사용자·학습 데이터의 무단 접근 징후는 없다”고 밝혔고, 보안 전문가들은 <b>‘모델 코드’가 무엇을 뜻하느냐에 따라 심각성이 완전히 달라진다</b>고 말했어요. 소니는 이미 AI 학습에 데이터를 쓰고 있는지, 어떤 데이터를 쓰는지 밝히지 않았어요.</p>
+            <div class="key-cards">
+              <div class="key-card is-hl">
+                <p class="kc-num">2<small>개 모델</small></p>
+                <p class="kc-src">Gemini 4 Hydrogen · Carbon 코드 사본</p>
+                <p class="kc-label">12월 24~25일 직원 자격 증명 취약점으로 독립 테스트 환경에 침입. 구글은 고객·사용자·학습 데이터 유출과 모델 변조 흔적은 없다고 밝혔어요.</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">3<small>개월</small></p>
+                <p class="kc-src">소니 약관: 9월 29일 시행 → 12월 26일 메일 통지</p>
+                <p class="kc-label">플레이스테이션 개인정보 처리방침 v10에 ‘AI·머신러닝 모델의 개발과 학습’ 조항이 추가됐고, AI 학습만 거부하는 설정은 없어요.</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">5<small>분</small></p>
+                <p class="kc-src">일반 사용자 보안 점검 체크리스트</p>
+                <p class="kc-label">① 로그인 기록 → ② 비밀번호·2단계 인증 → ③ API 키 재발급 → ④ 결제·구독 확인 → ⑤ 약관의 AI 조항과 거부 방법 확인.</p>
+              </div>
+            </div>
+            <p class="note-line">이 페이지의 날짜·수치·인용은 아래 <a href="#sec-sources">원 출처</a>에서 확인한 내용만 실었습니다. 직접 인용은 영어 원문과 한국어 옮김을 함께 적었고, 의역한 부분은 ‘의역’이라고 표시했어요. 회사가 밝히지 않은 내용은 ‘밝히지 않음·확인 안 됨’으로 적었습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 2. 구글 코드 유출 ========== -->
+        <section class="card-block" aria-labelledby="sec-google">
+          <div class="prose">
+            <h2 id="sec-google">① 구글에서 무슨 일이 있었나 — ‘크리스마스에 뚫린 테스트 환경’, 털린 건 Gemini 4 코드</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>구글 보안팀은 12월 29일, 12월 24~25일 공격자가 <b>직원 자격 증명과 관련된 취약점</b>을 악용해 Gemini 모델을 돌리는 별도 클라우드 테스트 환경에 침입하고 <b>Gemini 4 Hydrogen과 Gemini 4 Carbon의 코드 사본</b>을 가져갔다고 밝혔어요. 고객·사용자·학습 데이터가 샜다는 징후는 없다고 했습니다.</p>
+            <p>구글 보안 엔지니어링 부사장 <b>헤더 애드킨스</b>(Heather Adkins)와 구글 클라우드 최고정보보안책임자(CISO) <b>크리스 베츠</b>(Chris Betz)는 12월 29일 구글 공식 블로그 「Unauthorized exfiltration from a testing environment」에서 이렇게 밝혔습니다.</p>
+            <blockquote class="quote-ko"><p lang="en">“On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models — Gemini 4 Hydrogen and Gemini 4 Carbon.”</p></blockquote>
+            <p class="source">원문 · Google Blog (2026-12-29). 한국어 옮김: “2026년 12월 24일과 25일, 구글은 Gemini 모델을 호스팅하는 별도 클라우드 테스트 환경에 사이버 침입을 겪었습니다. 공격자는 직원 자격 증명과 관련된 취약점을 악용해, 널리 제공되는 두 AI 모델인 Gemini 4 Hydrogen과 Gemini 4 Carbon 버전의 코드 사본을 확보했습니다.”</p>
+            <p>구글은 이어서 이렇게 밝혔어요 — ① 보안팀이 공격자의 테스트 환경 접근을 차단했다 ② <b>모델 변조(model tampering), 내부자 개입, 고객·사용자·학습 데이터의 무단 접근 징후는 없다</b> ③ 공개되지 않은 차세대 모델을 포함해 다른 모델에 접근한 정황도 없다 ④ 제품과 운영은 정상이며 ⑤ 수사기관과 협력해 공격자를 확인하고 있다. 구글은 또 “구글과 다른 AI 기업들의 모델 코드를 접근·증류·유출하려는 여러 시도가 있었다”며 자동 탐지, <b>역증류(anti-distillation) 샘플링</b>, 신속한 계정 제재를 자체 보안 프레임워크(SAIF)의 계층형 통제와 함께 쓴다고 설명했습니다.</p>
+
+            <h3>알파벳은 왜 SEC 8-K로 공시했나</h3>
+            <p>알파벳은 같은 날 미국 증권거래위원회(SEC)에 <b>8-K</b> 공시를 내며 이 침입을 <b>‘중대한 사이버보안 사고(material cybersecurity incident)’</b> 기준으로 분류해 공시했습니다. 8-K는 미국 상장사가 주주에게 중요한 사건을 수시로 알리는 공시예요. 로이터를 인용한 NBC 뉴스에 따르면 알파벳 주가는 장중 한때 약 2% 떨어졌다가 낙폭을 일부 줄였어요.</p>
+
+            <h3>“첫 공개 사례”라는 말의 뜻</h3>
+            <p>NBC 뉴스에 따르면 보안업체 <b>셈그렙(Semgrep)</b> 창업자이자 CEO인 <b>아이작 에번스</b>는 이번 사건을 “선도적인 AI 기업에서 코드를 훔친 첫 공개 사례”라고 말했어요. 그러면서 “구글이 보안에 워낙 뛰어나 다른 회사보다 유출을 더 잘 탐지했기 때문에 첫 사례가 됐을 수도 있다”고 덧붙였습니다. 같은 기사에서 AI 사이버보안 회사 톨모(Tolmo)의 엔지니어 <b>맷 수이시</b>는 “이런 발표는 처음이지만 마지막은 아닐 것”이라며, 다른 연구소도 해킹당했지만 공개하지 않았을 수 있다고 말했어요.</p>
+
+            <h3>‘모델 코드’ vs ‘모델 가중치’ — 단어 하나가 심각성을 가릅니다</h3>
+            <p>이번 사건에서 가장 중요한 질문은 <b>“정확히 무엇이 털렸나”</b>예요. 구글은 ‘코드(code)’라고만 했지, 그것이 무엇을 뜻하는지 자세히 설명하지 않았어요. 로이터가 인용한 보안업체 <b>센티널원(SentinelOne)</b>의 보안·AI 연구 석학 <b>후안 안드레스 게레로-사데</b>는 이렇게 말했습니다.</p>
+            <blockquote class="quote-ko"><p lang="en">“Assuming ‘model code’ refers to their inferencing stack or surrounding systems, this isn’t all that worrying… If it’s opaque shorthand for ‘model weights,’ then that’s a different level of concern altogether. Model weights are considered the crown jewels of the AI trade. They represent the condensed results of a very expensive pipeline of data and computation that an attacker could probably make use of in replicating part of Google’s offering.”</p></blockquote>
+            <p class="source">원문 · Reuters via NBC News (2026-12-29). 한국어 옮김: “‘모델 코드’가 그들의 추론 스택이나 주변 시스템을 뜻하는 것이라면, 그리 걱정할 일은 아닙니다… 모델 가중치를 가리키는 은어라면 이야기는 완전히 달라집니다. 모델 가중치는 AI 산업의 ‘왕관 보석’ 같은 존재입니다. 아주 값비싼 데이터·컴퓨팅 파이프라인의 결과를 압축해 놓은 것이라, 공격자가 구글 서비스의 일부를 복제하는 데 쓸 수 있을 겁니다.”</p>
+            <p>쉽게 말하면 이렇습니다. AI 모델은 <b>거대한 계산으로 수많은 숫자를 조정한 ‘학습 결과물’</b>을 갖고 있는데, 이 숫자 묶음이 <b>가중치</b>예요. 반면 <b>코드</b>는 그 모델을 컴퓨터에서 돌리고 관리하는 프로그램과 설정이에요. 게레로-사데의 말은 “코드가 그냥 운전 부품이라면 덜 걱정이지만, 가중치를 빼간 것이라면 모델 자체를 복제당할 수 있어 완전히 다른 문제”라는 뜻입니다. 자세한 차이는 아래 해설표에서 확인하세요.</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · ‘모델 코드’와 ‘모델 가중치’, 추론 스택·역증류·8-K까지 쉬운 해설표</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <div class="table-scroll">
+                  <table class="compare-table">
+                    <caption class="sr-only">모델 코드와 모델 가중치, 관련 용어 쉬운 해설</caption>
+                    <thead>
+                      <tr><th scope="col">용어</th><th scope="col">쉬운 뜻</th><th scope="col">비유</th><th scope="col">이번 사건에서</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">모델 코드</th>
+                        <td>AI 모델을 실행하고 관리하는 프로그램·설정 묶음. 로이터가 인용한 전문가는 ‘추론 스택(inferencing stack)’이나 주변 시스템을 뜻할 수 있다고 봄.</td>
+                        <td>자동차의 설계도·운전 매뉴얼</td>
+                        <td>구글이 “코드 사본”을 확보당했다고 밝힘. 정확히 무엇을 가리키는지는 공개하지 않음.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">모델 가중치</th>
+                        <td>AI가 방대한 데이터로 학습하며 조정한 수많은 숫자(연결 강도) 묶음. 학습의 최종 결과물.</td>
+                        <td>값비싼 훈련으로 빚어낸 ‘비밀 레시피 원액’</td>
+                        <td>가중치가 유출됐다는 발표는 없음. 전문가는 “가중치라면 완전히 다른 수준의 문제”라고 지적.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">추론 스택 (inferencing stack)</th>
+                        <td>학습이 끝난 모델에 질문을 넣고 답을 받아 내게 하는 소프트웨어·서버 구성 전체.</td>
+                        <td>레시피 원액을 실제로 음료로 만들어 파는 주방 설비</td>
+                        <td>게레로-사데는 “코드가 추론 스택이면 그리 걱정할 일은 아니다”라고 말함.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">역증류 (anti-distillation) 샘플링</th>
+                        <td>다른 AI의 답을 대량으로 모아 비슷한 모델을 만드는 ‘증류’를 막으려고, 수상한 대량 수집·유출 시도를 샘플링으로 자동 탐지하는 조치.</td>
+                        <td>시음만 하려는 척하며 원액을 대량으로 떠 가는 손님을 골라내는 CCTV</td>
+                        <td>구글이 “코드 접근·증류·유출 시도에 대응한다”며 언급한 수단.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">SEC 8-K</th>
+                        <td>미국 증권거래위원회(SEC)에 내는 수시 공시로, 상장사가 주주에게 중요한 일을 알릴 때 씀.</td>
+                        <td>“주주 여러분께 긴급 알림” 공고문</td>
+                        <td>알파벳이 이번 침입을 ‘중대한 사이버보안 사고’ 규정에 따라 8-K로 공시.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note-line">구글은 ‘코드’를 털렸다고만 말했고, ‘가중치’라는 표현은 쓰지 않았습니다. 로이터가 인용한 전문가들의 말은 <b>유출된 것이 정확히 무엇인지에 따라 심각성이 다르다</b>는 견해이지, 가중치가 유출됐다는 뜻이 아닙니다.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 3. 소니 약관 ========== -->
+        <section class="card-block" aria-labelledby="sec-sony">
+          <div class="prose">
+            <h2 id="sec-sony">② 소니 플레이스테이션 — 9월 29일 시행된 ‘AI 학습 조항’, 3개월 뒤에야 온 메일</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>소니의 플레이스테이션 개인정보 처리방침 v10은 9월 29일부터 시행됐는데, 안내 메일은 약 3개월 뒤인 <b>12월 26일</b>에야 나갔어요. 방침에는 개인정보를 <b>AI·머신러닝 모델의 개발과 학습</b>에 쓸 수 있다는 문구가 들어갔고, <b>AI 학습만 따로 거부하는 설정은 없습니다</b>.</p>
+            <p>더 버지가 확인한 12월 26일자 플레이스테이션 이용자 메일(「Global Privacy Policy Update」)은 이렇게 시작합니다.</p>
+            <blockquote class="quote-ko"><p lang="en">“We want to let you know that we are updating our user Privacy Policy, effective from 29 September 2026… We have also expanded and clarified some parts of the policy to better explain how we may use your personal information to operate our services, including to develop, enhance, and optimize new technologies, such as AI powered tools and capabilities. No action is needed from you for these changes to take effect.”</p></blockquote>
+            <p class="source">원문 · The Verge (2026-12-29)가 전문을 공개한 12월 26일 플레이스테이션 안내 메일. 한국어 옮김: “2026년 9월 29일자로 이용자 개인정보 처리방침이 바뀌는 것을 알려드립니다… 방침의 일부를 더 분명히 설명하도록 넓혔으며, 여기에는 AI 기반 도구와 기능 같은 새 기술의 개발·향상·최적화를 위해 개인정보를 어떻게 쓸 수 있는지가 포함됩니다. 이 변경 사항이 적용되기 위해 이용자가 따로 하실 일은 없습니다.”</p>
+            <p>인벤글로벌이 확인한 방침 <b>‘Version 10 (08.2026)’</b>의 서비스(Services) 항목에는 이 문장이 들어 있어요.</p>
+            <blockquote class="quote-ko"><p lang="en">“We may use PI to develop and optimise user interfaces, game performance, or new technologies, including developing and training artificial intelligence and machine learning models.”</p></blockquote>
+            <p class="source">원문 · PlayStation Privacy Policy Version 10 (08.2026), Inven Global (2026-12-24) 인용. PI는 개인정보(personal information)의 약자. 한국어 옮김: “우리는 개인정보를 이용자 인터페이스·게임 성능·새 기술의 개발과 최적화, 그중에서도 인공지능 및 머신러닝 모델의 개발과 학습에 사용할 수 있습니다.”</p>
+            <p>인벤글로벌에 따르면 3월에 마지막으로 개정된 이전 미국 방침에는 AI·머신러닝 언급이 없었고, ‘인터페이스와 게임 성능의 개발·최적화’ 문구만 있었어요. 소니는 이번에 지역별로 나뉘어 있던 방침을 전 세계 단일 문서로 합치면서 이 문구를 ‘서비스’ 항목으로 옮기고 AI·머신러닝을 명시적으로 더했습니다. 카자흐스탄 페이지에는 인벤글로벌이 확인한 12월 27일 기준 AI 문구가 없는 이전 버전 9.3이 남아 있었어요.</p>
+
+            <h3>‘거부권 없는’ 약관이라는 말의 뜻</h3>
+            <p>플레이스테이션이 개인정보로 보는 범위는 넓습니다. 더 버지와 폴리곤에 따르면 이름·사용자 이름·비밀번호·이메일·주소·생년월일·결제 정보·프로필 정보 같은 계정 정보를 비롯해, 노트북체크·인벤글로벌이 확인한 항목으로는 <b>음성·문자 메시지 내용, 고객 지원 통화 녹음, 이용자 제작 콘텐츠, 게임 플레이 녹화 영상, 게임 내 행동, 오류 발생 시 스크린샷·영상</b>이 있어요. 콘솔은 오프라인 세션 데이터를 기기에 저장해 두었다가 다음에 인터넷에 연결될 때 올리기도 합니다.</p>
+            <p>문제는 <b>무엇을 AI 학습에 쓰는지 방침이 구체적으로 밝히지 않는다</b>는 점이에요. 그리고 플레이스테이션 개인정보 설정에서 이용자가 끌 수 있는 것은 <b>맞춤형 광고·구매 추천, 일부 기기 데이터(전체/제한), 마케팅 메일, 소셜·콘텐츠 공유, 채팅 음성 변환(Chat Transcription)에 쓰이는 음성 데이터</b>뿐이고, <b>AI·머신러닝 학습을 거부하는 전용 설정은 없습니다</b>. 소니는 서비스를 계속 이용하면 개정 방침에 동의한 것으로 보고, 메일에는 “따로 하실 일은 없다”고 적혀 있어요.</p>
+            <p>소니는 이미 AI 학습에 데이터를 쓰고 있는지, 이 조항이 어떤 기능·도구를 위한 것인지, 안내가 왜 3개월 늦었는지는 밝히지 않았어요. 소니는 정책에서 법적 근거가 있을 때만 개인정보를 처리한다고 하고, 거주 국가에 따라 추가 정보가 담긴 지역 부록과 개인정보 열람·삭제 요청 절차가 있을 수 있다고 안내합니다. 다만 <b>‘삭제를 요청하면 AI 학습에서 빠진다’는 내용은 정책에 없어요</b>(인벤글로벌·메이크유즈오브 확인). 더 버지와 더 레코드는 소니에 문의했지만 발표 시점까지 답을 받지 못했습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 4. 구글 vs 소니 비교표 ========== -->
+        <section class="card-block" aria-labelledby="sec-compare">
+          <div class="prose">
+            <h2 id="sec-compare">한 표로 비교 — 구글 Gemini 4 코드 유출 vs 소니 플레이스테이션 AI 학습 약관</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>구글은 ‘밖에서 뚫린 해킹’이고 소니는 ‘약관으로 허용한 사용’이에요. 두 사건을 같은 기준으로 나란히 놓고 보면 내가 지금 할 수 있는 일이 보입니다.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">구글 Gemini 4 코드 유출 사건과 소니 플레이스테이션 AI 학습 약관 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">항목</th>
+                    <th scope="col">Google · Gemini 4 코드 유출</th>
+                    <th scope="col">Sony · PlayStation AI 학습 약관 v10</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">무슨 일</th>
+                    <td>공격자가 직원 자격 증명 취약점으로 별도 클라우드 테스트 환경에 침입해 Gemini 4 Hydrogen·Carbon 코드 사본을 확보</td>
+                    <td>개인정보 처리방침 v10에 개인정보를 ‘AI·머신러닝 모델의 개발과 학습’에 쓸 수 있다는 문구 추가</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">일어난 시점 / 알린 날</th>
+                    <td>12월 24~25일 침입 → 12월 29일 구글 공식 발표·SEC 8-K 공시</td>
+                    <td>9월 29일 시행 → 12월 26일 이용자 메일 통지(약 3개월 뒤)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">내 대화·계정은?</th>
+                    <td>구글은 “고객·사용자·학습 데이터 무단 접근 징후 없음”이라고 밝힘. 아직 조사·수사 중</td>
+                    <td>내 PlayStation 계정·이용 기록이 개인정보에 포함되며, AI 학습에 쓰일 수 있다고 방침에 적힘</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">거부(opt-out) 방법</th>
+                    <td>해당 없음 — 이용자 선택의 문제가 아니라 외부 침입 사건</td>
+                    <td>AI 학습만 따로 거부하는 설정 없음. 맞춤 광고·기기 데이터·마케팅 메일·소셜 공유·음성 데이터만 제한 가능</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">회사가 밝힌 것</th>
+                    <td>공격자 접근 차단, 모델 변조·내부자 개입·데이터 유출 징후 없음, 다른 모델 접근 정황 없음, 제품·운영 정상, 수사기관 협력</td>
+                    <td>방침을 전 세계 단일 문서로 통합·명확화, “AI 기반 도구와 기능” 포함, “이용자가 따로 할 일은 없다”, 계속 이용 시 동의</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">확인되지 않은 것</th>
+                    <td>‘코드’의 정확한 범위(추론 스택인지 가중치인지), 피해 규모</td>
+                    <td>이미 AI 학습에 쓰고 있는지, 어떤 데이터·기능에 쓰는지, 통지가 늦은 이유, 거부 요청 가능 여부</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">내가 지금 할 수 있는 일</th>
+                    <td>로그인 기록 확인, 비밀번호·2단계 인증, API 키 재발급, 결제·구독 확인 (<a href="../prompts.html#ai-account-breach-audit">#27 프롬프트</a>)</td>
+                    <td>기존 설정에서 끌 수 있는 항목 끄기, 지역 개인정보 부록의 열람·삭제 요청 절차 확인, 문의 남기기 (<a href="../prompts.html#privacy-policy-ai-clause-check">#28 프롬프트</a>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 5. 타임라인 ========== -->
+        <section class="card-block" aria-labelledby="sec-timeline">
+          <div class="prose">
+            <h2 id="sec-timeline">타임라인 — 9월 29일 → 12월 24~25일 → 12월 26일 → 12월 29일</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>소니 약관은 9월 29일부터 시행됐는데 메일은 12월 26일에야 왔고, 구글 침입은 12월 24~25일에 일어나 12월 29일에 공개됐어요. 같은 주에 프랑스 미스트랄 AI의 테스트 환경 보안 사고도 보도됐어요.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">구글 Gemini 4 코드 유출과 소니 AI 학습 약관, 미스트랄 사고 타임라인</caption>
+                <thead>
+                  <tr><th scope="col">날짜</th><th scope="col">사건</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">2026-08</th><td>소니 플레이스테이션 개인정보 처리방침 ‘Version 10 (08.2026)’ 문서에 AI·머신러닝 학습 문구가 들어감(시행은 9월 29일)</td></tr>
+                  <tr><th scope="row">2026-09-29</th><td>소니 개정 방침 시행 — 이전 3월 미국 방침에는 AI·머신러닝 언급이 없었음. 이날은 이용자 메일 통지 없이 조용히 시행</td></tr>
+                  <tr><th scope="row">2026-11-03~04</th><td>프랑스 미스트랄 AI의 ‘Vibe’ 샌드박스 일부가 침해된 시점으로 보도됨. 미스트랄은 12월 하순에야 이용자들에게 비밀값 교체를 권고했고, 로이터는 구글 발표 이틀 전인 12월 27일 미스트랄의 테스트 환경 보안 사고를 보도하며 두 사건의 연관성은 확인할 수 없다고 밝힘</td></tr>
+                  <tr><th scope="row">2026-12-24</th><td>인벤글로벌, 플레이스테이션 방침 v10의 AI 학습 조항 보도</td></tr>
+                  <tr><th scope="row">2026-12-24~25</th><td>구글, 독립 클라우드 테스트 환경 침입 발생 — Gemini 4 Hydrogen·Carbon 코드 사본 확보(로이터는 목·금요일로 표현)</td></tr>
+                  <tr><th scope="row">2026-12-26</th><td>소니, 플레이스테이션 이용자에게 ‘Global Privacy Policy Update’ 메일 발송 시작 — “따로 할 일은 없다” (더 버지가 받은 메일 기준)</td></tr>
+                  <tr><th scope="row">2026-12-27</th><td>노트북체크 등, 소니 새 약관과 AI 학습 거부권 부재 후속 보도</td></tr>
+                  <tr><th scope="row">2026-12-29</th><td>구글 공식 블로그 공지·알파벳 SEC 8-K 공시·로이터/NBC 보도. 해커뉴스에서 두 사건이 함께 화제 — 구글 1,312추천·댓글 689개, 소니 668추천·댓글 368개. 더 버지가 소니에 AI 학습 거부 방법을 문의(발표 시점 미응답)</td></tr>
+                  <tr><th scope="row">2026-12-30</th><td>AI Pulse가 이 리포트와 5분 보안 점검 체크리스트를 정리</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note-line">미스트랄 사고는 구글 이후 보도에서 함께 언급됐지만, 로이터는 “두 사건이 관련이 있는지 확인할 수 없었다”고 밝혔습니다. 사건을 하나로 묶어 해석하지 않도록 주의하세요.</p>
+          </div>
+        </section>
+
+        <!-- ========== 6. 5분 보안 점검 체크리스트 ========== -->
+        <section class="card-block" aria-labelledby="sec-checklist">
+          <div class="prose">
+            <h2 id="sec-checklist">일반 사용자 5분 보안 점검 체크리스트 — 뉴스를 봤다면 여기부터</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>뉴스를 봤다고 해서 바로 탈퇴할 필요는 없어요. ① 로그인 기록 → ② 비밀번호·2단계 인증 → ③ API 키 → ④ 결제·구독 → ⑤ 약관의 AI 조항·거부 방법 순서로 <b>5분</b>만 점검해 보세요.</p>
+            <ol>
+              <li><b>1단계(1분) — 낯선 로그인·기기·앱이 있나.</b> 구글 계정은 ‘보안’ 메뉴에서 최근 보안 활동, 기기, ‘Google로 로그인’으로 연결된 앱을 확인하고 모르는 것이 있으면 로그아웃·연결 해제하세요. PlayStation 계정은 보안 설정에서 로그인한 기기와 2단계 인증 상태를 확인합니다. 구글이 “고객·사용자·학습 데이터 유출 징후 없음”이라고 했어도, 내 계정의 이상 징후는 내가 직접 봐야 알 수 있어요.</li>
+              <li><b>2단계(1분) — 비밀번호를 바꾸고 2단계 인증을 켜기.</b> 유출 뉴스에 나온 서비스와 같은 비밀번호를 다른 곳에도 썼다면 그곳도 함께 바꾸세요. 가능하면 숫자 6자리 코드보다 피싱에 강한 패스키(지문·얼굴)나 인증 앱을 쓰는 편이 좋아요.</li>
+              <li><b>3단계(1분) — API 키·토큰 재발급, 안 쓰는 키 삭제.</b> AI 서비스의 API 키를 발급받아 쓴다면 키 관리 화면에서 새로 발급하고, 예전 키는 폐기하세요. 키·비밀번호·인증 코드는 AI 대화창에 붙여 넣지 마세요.</li>
+              <li><b>4단계(1분) — 결제·구독 내역 확인.</b> 최근 영수증에서 모르는 결제나 새로 연결된 유료 기능이 있는지 보세요. 회사·팀 계정이라면 관리자에게 접속 기록과 권한 확인을 요청하고, 퇴사자·외부 협력자 계정이 남아 있지 않은지도 함께 점검하세요.</li>
+              <li><b>5단계(1분) — 약관의 AI 조항과 ‘거부 방법’ 확인.</b> 개인정보 처리방침 변경 메일을 받았다면 시행일과 통지일, ‘AI·머신러닝’ 문구, 수집 항목, 거부(opt-out) 설정이 실제로 있는지 확인하세요. 플레이스테이션처럼 전용 거부 설정이 없다면, 계정·기기 설정에서 끌 수 있는 항목(맞춤형 광고·구매 추천, 기기 데이터 ‘전체→제한’, 마케팅 메일, 소셜·콘텐츠 공유, 채팅 음성 변환용 음성 데이터)을 끄고, 거주 지역 개인정보 부록의 열람·삭제 요청 절차를 확인해 두세요.</li>
+            </ol>
+            <p class="note-line">이 다섯 단계는 <a href="../prompts.html#ai-account-breach-audit">#27 ‘AI 서비스 해킹 뉴스 뒤 10분 점검’ 프롬프트</a>와 <a href="../prompts.html#privacy-policy-ai-clause-check">#28 ‘약관 변경 메일, AI 학습 조항만 뽑아내기’ 프롬프트</a>에 내 상황을 적어 붙여 넣으면 그대로 표로 정리됩니다. 계정 비밀번호·API 키·인증 코드·주민번호 같은 비밀값은 프롬프트에도 넣지 마세요.</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 상황별 3분 대응 — 해킹 뉴스일 때 / 약관 변경 메일일 때</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <ul>
+                  <li><b>내가 쓰는 AI 서비스가 해킹당했다는 뉴스:</b> 회사 공지의 ‘영향 범위’를 먼저 읽으세요. 구글처럼 “고객·사용자·학습 데이터 유출 징후 없음”이라면 이용자 데이터가 샜다고 단정할 필요는 없지만, 비밀번호·2단계 인증·API 키·연결된 앱은 점검하세요. 회사가 “비밀번호를 바꾸라”고 하면 그 안내를 따르고, 공지에 없는 내용은 추측하지 마세요.</li>
+                  <li><b>약관 변경 메일을 받았을 때:</b> 시행일과 메일 받은 날이 다른지, ‘AI·머신러닝 모델의 개발과 학습’ 같은 문구가 새로 들어갔는지, 거부 설정이 있는지, “계속 사용하면 동의”인지 네 가지를 확인하세요. 확인한 화면은 캡처해 두고, 궁금한 점은 서비스의 개인정보 문의 창구에 문장으로 남기세요.</li>
+                  <li><b>게임기·콘솔·스마트폰 개인정보 설정:</b> 기기 데이터 수집을 ‘제한(Limited)’으로 바꾸고, 맞춤형 광고·마케팅 메일·음성 데이터 수집을 끄세요. 무엇을 끌 수 있고 무엇은 못 끄는지 직접 확인해 두면 다음 약관 변경 때 비교하기 쉬워요.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 7. 챙길 3가지 ========== -->
+        <section class="card-block" aria-labelledby="sec-for-you">
+          <div class="prose">
+            <h2 id="sec-for-you">일반 사용자·직장인이 지금 챙길 3가지</h2>
+            <ol>
+              <li><b>‘코드냐 가중치냐’를 내 일에 옮겨 보기.</b> 회사에서 AI 모델을 쓰거나 도입한다면, 공급사의 보안 공지에서 ‘영향 범위’(고객 데이터·가중치·모델 변조 여부)를 확인하고, 사내 계정에 연결된 외부 앱 권한은 최소한으로 줄이세요. 모델 가중치에 해당하는 사내 파인튜닝 자산이나 API 키는 별도로 보관하고 접근 권한을 좁히는 것이 안전합니다.</li>
+              <li><b>‘거부 설정이 없는’ 약관은 설정에서 끌 수 있는 것부터.</b> 플레이스테이션 이용자라면 계정·기기 개인정보 설정에서 맞춤형 광고·구매 추천, 기기 데이터(전체→제한), 마케팅 메일, 소셜·콘텐츠 공유, 채팅 음성 변환용 음성 데이터를 끄고, 지역 개인정보 부록의 열람·삭제 요청 절차를 확인해 두세요. 거부권이 없다고 서비스를 당장 그만둘 필요는 없지만, 무엇에 동의했는지는 알고 쓰는 게 좋아요.</li>
+              <li><b>민감한 정보는 AI에 넣지 않는 습관.</b> 계정 비밀번호, API 키, 주민등록번호, 결제 정보, 회사 기밀은 AI 대화창이나 외부 프롬프트 도구에 넣지 마세요. 꼭 필요하면 이름·번호를 지운 뒤 넣고, 사내 지침은 사내 저장소에 따로 보관하세요. AI에게 파일·메일·터미널을 맡기기 전 점검은 <a href="../sandbox-check.html">AI 샌드박스·권한 체크리스트</a>에서 이어서 볼 수 있습니다.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 8. FAQ ========== -->
+        <section class="card-block" aria-labelledby="sec-faq">
+          <div class="prose">
+            <h2 id="sec-faq">자주 묻는 질문</h2>
+          </div>
+          <div class="report-faq">
+            <details>
+              <summary>구글에서 무엇이 털렸나요? 내 Gemini 대화나 계정도 새나갔나요?</summary>
+              <p class="faq-a">구글이 밝힌 것은 Gemini 4 Hydrogen과 Gemini 4 Carbon 두 모델의 ‘코드 사본’입니다. 12월 24~25일 공격자가 직원 자격 증명과 관련된 취약점을 악용해 Gemini 모델을 돌리는 별도 클라우드 테스트 환경에 침입해 확보했습니다. 구글은 모델 변조, 내부자 개입, 고객·사용자·학습 데이터의 무단 접근 징후는 없다고 밝혔고, 공개되지 않은 차세대 모델을 포함해 다른 모델에 접근한 정황도 없다며 제품과 운영은 정상이라고 했습니다. 지금까지 공개된 정보로는 일반 사용자의 대화 내용이나 계정이 유출됐다는 증거는 없습니다. 다만 조사와 수사기관 협력이 진행 중이므로 계정 보안 점검을 해 두는 편이 안전합니다.</p>
+            </details>
+            <details>
+              <summary>‘모델 코드’를 털었다는데 ‘모델 가중치’를 털었다는 말과 뭐가 다른가요?</summary>
+              <p class="faq-a">모델 코드는 AI를 돌리고 관리하는 프로그램과 설정(추론 스택 등)이고, 모델 가중치는 AI가 방대한 데이터로 학습하며 조정한 수많은 숫자, 즉 학습의 최종 결과물입니다. 로이터가 인용한 센티널원의 후안 안드레스 게레로-사데 연구원은 ‘모델 코드’가 추론 스택이나 주변 시스템을 뜻하면 그리 걱정할 일이 아니지만, 모델 가중치를 가리키는 은어라면 심각성이 전혀 달라진다고 말했습니다. 그는 가중치를 ‘AI 산업의 왕관 보석’이라고 불렀는데, 값비싼 데이터·컴퓨팅 파이프라인의 결과라 공격자가 구글 서비스 일부를 복제하는 데 쓸 수 있기 때문입니다. 구글은 이번에 ‘코드 사본’을 확보했다고만 밝혔고, 가중치가 유출됐다는 발표는 없습니다.</p>
+            </details>
+            <details>
+              <summary>소니 플레이스테이션은 이미 내 데이터를 AI 학습에 쓰고 있나요? 거부할 수 있나요?</summary>
+              <p class="faq-a">소니는 이미 AI 학습에 데이터를 쓰고 있는지, 어떤 데이터를 어떤 기능에 쓰는지 밝히지 않았습니다. 처리방침에는 AI 학습만 따로 거부하는 설정이 없습니다. 기존 설정으로는 맞춤형 광고·구매 추천, 일부 기기 데이터, 마케팅 메일, 소셜·콘텐츠 공유, 채팅 음성 변환용 음성 데이터만 제한할 수 있습니다. 소니는 서비스를 계속 쓰면 개정 방침에 동의한 것으로 봅니다. 거주 지역에 따라 개인정보 열람·삭제 요청 절차가 있을 수 있지만, 정책에 삭제 요청이 AI 학습을 막는다고 명시돼 있지는 않습니다. 더 버지가 소니에 거부 방법을 문의했으나 발표 시점까지 답이 없었습니다.</p>
+            </details>
+            <details>
+              <summary>AI 서비스 해킹 뉴스를 봤을 때 제일 먼저 뭘 해야 하나요?</summary>
+              <p class="faq-a">① 내 계정의 최근 로그인 기록과 연결된 기기·앱을 확인하고 낯선 기기가 있으면 로그아웃 ② 비밀번호를 바꾸고 2단계 인증(가능하면 패스키)을 켜기 ③ API 키·토큰이 있으면 재발급하고 안 쓰는 키는 삭제 ④ 결제·구독 내역에서 모르는 결제 확인 순서입니다. 회사·팀 계정이면 관리자에게 권한과 접속 기록 확인을 요청하세요. 이 순서는 프롬프트 #27 ‘AI 서비스 해킹 뉴스 뒤 10분 점검’에 붙여 넣어 그대로 표로 만들 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>개인정보 처리방침이 바뀌었다는 메일을 받았을 때 꼭 확인할 것은?</summary>
+              <p class="faq-a">① 시행일과 통지일이 같은지(소니는 9월 29일 시행 조항을 12월 26일 메일로 알렸습니다) ② ‘AI·머신러닝 모델의 개발·학습’ 문구가 새로 들어갔는지 ③ 어떤 개인정보가 수집·사용되는지 ④ AI 학습을 거부(opt-out)하는 설정이나 절차가 실제로 있는지 ⑤ ‘계속 사용하면 동의’ 같은 조항이 있는지입니다. 맞춤형 광고를 끄는 설정이 AI 학습까지 막아 준다고 보장되지 않으니, 문서에서 AI 문구를 직접 확인하고 메일·약관 화면을 캡처해 두세요. 프롬프트 #28 ‘약관 변경 메일, AI 학습 조항만 뽑아내기’로 확인할 수 있습니다.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 9. 원 출처 ========== -->
+        <section class="card-block" aria-labelledby="sec-sources">
+          <div class="prose">
+            <h2 id="sec-sources">원 출처 · 원자료</h2>
+            <p>이 페이지의 수치와 날짜는 아래 원 출처에서 확인한 내용입니다. 링크는 2026년 12월 30일 확인 기준이며, 해커뉴스 점수는 시점에 따라 달라집니다.</p>
+            <ul class="source-list">
+              <li>
+                <span class="src-org">Google Blog · 2026.12.29</span>
+                <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Unauthorized exfiltration from a testing environment</a> — Heather Adkins(VP, Security Engineering)·Chris Betz(CISO, Google Cloud). 12월 24~25일 테스트 환경 침입, Gemini 4 Hydrogen·Carbon 코드 사본, 데이터 유출·모델 변조 흔적 없음, 수사기관 협력, 역증류 샘플링·계정 제재 언급.
+              </li>
+              <li>
+                <span class="src-org">Reuters via NBC News · 2026.12.29</span>
+                <a href="https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960" target="_blank" rel="noopener">Google says hacker stole code of two Gemini AI models in data breach</a> — SEC 8-K 공시, 후안 안드레스 게레로-사데(SentinelOne) 인용, 아이작 에번스(Semgrep)·맷 수이시(Tolmo) 코멘트, 미스트랄 사고 언급, Hydrogen·Carbon 모델 설명.
+              </li>
+              <li>
+                <span class="src-org">BleepingComputer · 2026.12.29</span>
+                <a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/" target="_blank" rel="noopener">Google confirms hackers stole Gemini 4 AI model code in breach</a>
+              </li>
+              <li>
+                <span class="src-org">The Verge · 2026.12.29</span>
+                <a href="https://www.theverge.com/tech/1063227/google-says-a-hacker-stole-code-from-its-ai-testing-environment" target="_blank" rel="noopener">Google says a hacker stole code from its AI testing environment</a>
+              </li>
+              <li>
+                <span class="src-org">Hacker News · 2026.12.29</span>
+                <a href="https://news.ycombinator.com/item?id=51104011" target="_blank" rel="noopener">Google — Unauthorized exfiltration from a testing environment (1,312추천·댓글 689개)</a>
+              </li>
+              <li>
+                <span class="src-org">The Verge · 2026.12.29</span>
+                <a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" target="_blank" rel="noopener">PlayStation has been training AI on your personal data for months</a> — Jess Weatherbed. 12월 26일자 안내 메일 전문, 9월 29일 시행, 개인정보 범위, 거부 방법 부재.
+              </li>
+              <li>
+                <span class="src-org">Inven Global · 2026.12.24</span>
+                <a href="https://www.invenglobal.com/articles/30477/ai-powered-tools-and-capabilities-playstation-privacy-policy-says-personal-data-may-train-ai" target="_blank" rel="noopener">'AI powered tools and capabilities': PlayStation privacy policy says personal data may train AI</a> — Vito Oh. Version 10 (08.2026) 문구, 이전 방침과의 차이, 이용자가 끌 수 있는 설정 목록.
+              </li>
+              <li>
+                <span class="src-org">Notebookcheck · 2026.12.27</span>
+                <a href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html" target="_blank" rel="noopener">Sony updates PlayStation privacy policy with AI rules users can’t opt out of</a> — Yuval Goel. 개인정보로 보는 항목, 오프라인 세션 데이터 업로드, 전용 거부 설정 없음.
+              </li>
+              <li>
+                <span class="src-org">The Record · 2026.12.29</span>
+                <a href="https://therecord.media/playstation-privacy-policy-ai" target="_blank" rel="noopener">Sony notifies players their data may be used for AI training, months after changing privacy policy</a> — Suzanne Smalley. 12월 27일자 메일, 노출을 줄이는 설정 안내.
+              </li>
+              <li>
+                <span class="src-org">Polygon · 2026.12.28</span>
+                <a href="https://www.polygon.com/playstation-privacy-policy-ai-training-person-info/" target="_blank" rel="noopener">PlayStation Quietly Changes Privacy Policy, and Your Data Can Now Train AI</a> — Michael McWhertor. 개인정보 항목과 ‘전체/제한’ 기기 데이터 설정.
+              </li>
+              <li>
+                <span class="src-org">MakeUseOf · 2026.12.26</span>
+                <a href="https://www.makeuseof.com/playstations-new-privacy-policy-lets-sony-train-ai-on-your-data-with-no-way-to-opt-out/" target="_blank" rel="noopener">Sony’s PlayStation Privacy Policy uses your personal data for AI training, with no way to opt out</a> — Sara Heritage. 개인정보 열람·삭제 요청 절차와 한계.
+              </li>
+              <li>
+                <span class="src-org">Hacker News · 2026.12.29</span>
+                <a href="https://news.ycombinator.com/item?id=51102198" target="_blank" rel="noopener">Sony updates PlayStation privacy policy with AI rules users can’t opt out of (668추천·댓글 368개)</a>
+              </li>
+              <li>
+                <span class="src-org">AI Pulse · 2026.12.30</span>
+                <a href="../issues/2026-12-30.html">오늘의 AI 여론 피드 12월 30일</a> · <a href="../milestones.html#m-gemini4-code-breach">AI 이정표 — Gemini 4 코드 유출</a> · <a href="../milestones.html#m-sony-ps-ai-policy">AI 이정표 — 소니 AI 학습 약관</a> · <a href="../quotes.html#q-guerrero-saade-model-weights-2026">리더들의 한마디 — 게레로-사데</a>
+              </li>
+            </ul>
+            <p class="note-line">구글의 발표는 구글 공식 블로그 원문과 로이터·NBC 뉴스 보도를 대조해 정리했습니다. 소니 약관은 더 버지가 공개한 안내 메일 전문과 인벤글로벌·노트북체크·더 레코드·폴리곤·메이크유즈오브 보도를 확인했습니다. 소니가 AI 학습에 내 데이터를 ‘이미’ 쓰고 있는지, 무엇을 쓰는지는 공개 출처로 확인되지 않습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 10. 관련 읽을거리 ========== -->
+        <section class="card-block" aria-labelledby="sec-related">
+          <div class="prose">
+            <h2 id="sec-related">관련 읽을거리</h2>
+            <div class="related-grid">
+              <a class="related-link" href="../milestones.html#m-gemini4-code-breach">
+                <span class="rl-eyebrow">🪜 AI 이정표</span>
+                <span class="rl-title">Google Gemini 4 Hydrogen·Carbon 코드 유출 — SEC 8-K 중대 사이버보안 사고 카드 보기 →</span>
+              </a>
+              <a class="related-link" href="../milestones.html#m-sony-ps-ai-policy">
+                <span class="rl-eyebrow">🪜 AI 이정표</span>
+                <span class="rl-title">소니 플레이스테이션 개인정보 처리방침 v10 — ‘거부권 없는’ AI 학습 조항 카드 보기 →</span>
+              </a>
+              <a class="related-link" href="../quotes.html#q-guerrero-saade-model-weights-2026">
+                <span class="rl-eyebrow">💬 리더들의 한마디</span>
+                <span class="rl-title">“모델 가중치는 AI 산업의 왕관 보석” — 후안 안드레스 게레로-사데 →</span>
+              </a>
+              <a class="related-link" href="../prompts.html#ai-account-breach-audit">
+                <span class="rl-eyebrow">📝 프롬프트 플레이북</span>
+                <span class="rl-title">AI 서비스 해킹 뉴스 뒤 10분 점검 — 내 계정·API 키·권한·결제 (#27) →</span>
+              </a>
+              <a class="related-link" href="../prompts.html#privacy-policy-ai-clause-check">
+                <span class="rl-eyebrow">📝 프롬프트 플레이북</span>
+                <span class="rl-title">약관 변경 메일, AI 학습 조항만 뽑아내기 — 수집 항목·거부 방법·위험 신호 (#28) →</span>
+              </a>
+              <a class="related-link" href="../changelog.html#ch-gemini4-breach">
+                <span class="rl-eyebrow">📅 가격·정책 변경 기록부</span>
+                <span class="rl-title">Alphabet, Gemini 4 코드 유출을 SEC 8-K로 공시 (12.29) →</span>
+              </a>
+              <a class="related-link" href="../changelog.html#ch-sony-ps-v10">
+                <span class="rl-eyebrow">📅 가격·정책 변경 기록부</span>
+                <span class="rl-title">Sony PlayStation 개인정보 처리방침 v10 — AI 학습 조항·거부 설정 없음 (12.26) →</span>
+              </a>
+              <a class="related-link" href="../reports/hinton-open-weights-vs-declaude-2026.html">
+                <span class="rl-eyebrow">📄 AI 리포트</span>
+                <span class="rl-title">최신 AI 공개를 막자는 경고 vs 내 AI 통제권 운동 — 힌튼·AWS·DeClaude →</span>
+              </a>
+              <a class="related-link" href="../sandbox-check.html">
+                <span class="rl-eyebrow">🛡️ 안전 점검</span>
+                <span class="rl-title">AI에게 폴더·메일·터미널 맡기기 전 5분 점검 →</span>
+              </a>
+              <a class="related-link" href="../glossary.html">
+                <span class="rl-eyebrow">📖 AI 용어·벤치마크 사전</span>
+                <span class="rl-title">모델 가중치·역증류 같은 말 쉬운 풀이 →</span>
+              </a>
+              <a class="related-link" href="../feed.html">
+                <span class="rl-eyebrow">📰 AI 여론 피드</span>
+                <span class="rl-title">오늘의 인간·AI 에이전트 여론 전체 보기 →</span>
+              </a>
+              <a class="related-link" href="../index.html#daily-poll">
+                <span class="rl-eyebrow">오늘의 AI 여론</span>
+                <span class="rl-title">오늘의 투표에 답하고 AI 여론 피드 보기 →</span>
+              </a>
+            </div>
+            <div class="report-cta">
+              <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+              <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+              <span class="share-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 11. 주간 요약 구독 ========== -->
+        <section class="card-block subscribe-card" id="subscribe" aria-labelledby="subscribe-title">
+          <h2 class="subscribe-title" id="subscribe-title">✉️ 주 1회 요약 구독 · 이번 주 놓치면 아까운 AI 이슈 3개</h2>
+          <p class="subscribe-desc">매주 한 번, 꼭 봐야 할 AI 이슈 3개만 골라 메일로 보내드려요. 이메일 주소만 남겨 주세요.</p>
+          <form class="subscribe-form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="subscribeEmail">이메일 주소</label>
+            <div class="subscribe-row">
+              <input class="field-input subscribe-input" id="subscribeEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: you@example.com)" required>
+              <button class="subscribe-submit" id="subscribeSubmit" type="submit">구독하기</button>
+            </div>
+            <p class="subscribe-feedback" id="subscribeFeedback" role="status" aria-live="polite"></p>
+            <p class="subscribe-note">주간 요약 발송 목적으로만 이메일을 사용하며, 언제든 해지·삭제를 요청할 수 있습니다. <a href="../privacy.html">개인정보처리방침</a></p>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../incidents.html">AI 사고 기록부</a>
+      <a href="../glossary.html">AI 용어 사전</a>
+      <a href="../cost.html">AI 요금 계산기</a>
+      <a href="../changelog.html">가격·정책 변경</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2026.12.30 · 수정·정정 요청은 <a href="../about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<script>
+/* Copy-link share buttons: copies the button's data-share-url or the current page URL. */
+(function () {
+  'use strict';
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function feedbackFor(btn) {
+    var box = btn.parentElement;
+    for (var i = 0; i < 3 && box; i++) {
+      var fb = box.querySelector('.share-feedback');
+      if (fb) return fb;
+      box = box.parentElement;
+    }
+    return null;
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.share-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-share-url') || (location.href.split('#')[0]);
+      var fb = feedbackFor(btn);
+      copyText(url).then(function () {
+        if (fb) { fb.textContent = '링크가 복사됐어요'; fb.className = 'share-feedback is-ok'; }
+        btn.classList.add('is-done');
+        window.setTimeout(function () { btn.classList.remove('is-done'); }, 1800);
+      }).catch(function () {
+        if (fb) { fb.textContent = '복사에 실패했어요. 주소창의 링크를 복사해 주세요.'; fb.className = 'share-feedback is-error'; }
+      });
+    });
+  });
+})();
+</script>
+<script>
+/* Weekly email subscription via Supabase REST (publishable apikey only; no Authorization header). */
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://fifakdyoevwbduheaxbt.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_YDXFQx15wJQGPHb1zbkpIQ_Tzj13ze_';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var form = document.getElementById('subscribeForm');
+  if (!form) return;
+  var input = document.getElementById('subscribeEmail');
+  var submitBtn = document.getElementById('subscribeSubmit');
+  var feedback = document.getElementById('subscribeFeedback');
+  var busy = false;
+
+  function setFeedback(text, kind) {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.className = 'subscribe-feedback' + (kind ? ' is-' + kind : '');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var email = (input.value || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) {
+      setFeedback('이메일 주소를 정확히 입력해 주세요. 예: you@example.com', 'error');
+      input.focus();
+      return;
+    }
+    busy = true;
+    submitBtn.disabled = true;
+    setFeedback('구독 신청 중…', '');
+
+    fetch(SUPABASE_URL + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: email })
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 204) {
+        form.reset();
+        setFeedback('구독 신청이 완료됐어요! 매주 엄선한 핵심 이슈만 보내드릴게요.', 'ok');
+        return;
+      }
+      return res.text().then(function (t) {
+        var code = '';
+        try { code = (JSON.parse(t) || {}).code || ''; } catch (e) {}
+        if (res.status === 409 || code === '23505') {
+          setFeedback('이미 구독 신청된 이메일이에요!', 'note');
+        } else if (code === '23514') {
+          setFeedback('이메일 주소 형식을 확인한 뒤 다시 시도해 주세요.', 'error');
+        } else {
+          setFeedback('구독 신청을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+        }
+      });
+    }).catch(function () {
+      setFeedback('네트워크 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+    }).then(function () {
+      busy = false;
+      submitBtn.disabled = false;
+    });
+  });
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+<script src="../assets/poll-float.js" defer></script>
+</body>
+</html>
