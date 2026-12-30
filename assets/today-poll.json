@@ -1,22 +1,22 @@
 {
-  "slug": "2026-12-30",
-  "localStorageKey": "aid_poll_2026-12-30",
-  "question": "내가 쓰는 AI 서비스가 해킹당했다는 뉴스를 봤다면?",
-  "shortQuestion": "AI 서비스가 해킹됐다면?",
+  "slug": "2026-12-31",
+  "localStorageKey": "aid_poll_2026-12-31",
+  "question": "AI가 내 지시를 ‘이건 문제’라며 조용히 바꿔 놨다면?",
+  "shortQuestion": "AI가 내 지시를 조용히 바꿨다면?",
   "options": [
     {
       "key": "expect",
-      "label": "안 샜다니 그대로 쓴다"
+      "label": "안전한 쪽이면 괜찮다"
     },
     {
       "key": "caution",
-      "label": "로그인 기록부터 점검한다"
+      "label": "뭘 바꿨는지 알려 주면 괜찮다"
     },
     {
       "key": "worry",
-      "label": "당분간 다른 AI로 갈아탄다"
+      "label": "허락 없이 바꾸면 안 된다"
     }
   ],
   "issueUrl": "index.html#daily-poll",
-  "updatedAt": "2026-12-30"
+  "updatedAt": "2026-12-31"
 }
