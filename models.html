@@ -1718,8 +1718,23 @@
   });
 
   function openFromHash() {
-    var h = (location.hash || '').replace(/^#/, '');
-    if (h === 'llm' || h === 'apps' || h === 'phys') { setView(h); return true; }
+    var raw = (location.hash || '').replace(/^#/, '');
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    var h = raw.toLowerCase();
+    // 외부 딥링크 호환: #llm/#apps/#phys(기존) · #tab-llm/#tab-apps/#tab-phys(탭 버튼 id) · #view-*(패널 id) · #physical(별칭)
+    var hashMap = {
+      llm: 'llm', apps: 'apps', phys: 'phys', physical: 'phys',
+      'tab-llm': 'llm', 'tab-apps': 'apps', 'tab-phys': 'phys',
+      'view-llm': 'llm', 'view-apps': 'apps', 'view-phys': 'phys'
+    };
+    if (hashMap[h]) { setView(hashMap[h]); return true; }
+    // 해시가 숨겨진 탭 패널 안의 앵커를 가리키면(예: #devin-collab) 그 탭을 먼저 연다.
+    var el = raw ? (document.getElementById(raw) || document.getElementById(h)) : null;
+    if (el) {
+      for (var k in views) {
+        if (views[k] && views[k].contains(el)) { setView(k); return true; }
+      }
+    }
     return false;
   }
   window.addEventListener('hashchange', openFromHash);
