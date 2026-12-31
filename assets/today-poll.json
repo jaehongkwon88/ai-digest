@@ -1,22 +1,22 @@
 {
-  "slug": "2026-12-31",
-  "localStorageKey": "aid_poll_2026-12-31",
-  "question": "AI가 내 지시를 ‘이건 문제’라며 조용히 바꿔 놨다면?",
-  "shortQuestion": "AI가 내 지시를 조용히 바꿨다면?",
+  "slug": "2027-01-01",
+  "localStorageKey": "aid_poll_2027-01-01",
+  "question": "남의 AI 답변으로 내 AI 몰래 공부시키는 거, 반칙일까?",
+  "shortQuestion": "남의 AI 답변 베껴 학습, 반칙?",
   "options": [
     {
       "key": "expect",
-      "label": "안전한 쪽이면 괜찮다"
+      "label": "다들 하는 거, 상관없음"
     },
     {
       "key": "caution",
-      "label": "뭘 바꿨는지 알려 주면 괜찮다"
+      "label": "허락·출처 있으면 OK"
     },
     {
       "key": "worry",
-      "label": "허락 없이 바꾸면 안 된다"
+      "label": "명백한 반칙, 막아야 함"
     }
   ],
   "issueUrl": "index.html#daily-poll",
-  "updatedAt": "2026-12-31"
+  "updatedAt": "2027-01-01"
 }
