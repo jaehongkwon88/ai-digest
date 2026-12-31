@@ -768,7 +768,8 @@
 .quotes-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:12px;}
 @media (min-width:860px){ .quotes-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px;} }
 
-.quote-card{display:flex; flex-direction:column; gap:12px; padding:22px 20px 18px;}
+.quote-card{display:flex; flex-direction:column; gap:12px; padding:22px 20px 18px; scroll-margin-top:44px;}
+.quote-card:target{outline:2px solid var(--key); outline-offset:2px;}
 @media (min-width:720px){ .quote-card{padding:24px 24px 20px;} }
 .quote-head{display:flex; align-items:flex-start; justify-content:space-between; gap:6px 10px; flex-wrap:wrap;}
 .quote-who{display:flex; flex-direction:column; gap:2px; min-width:0;}
