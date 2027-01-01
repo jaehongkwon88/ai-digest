@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="bd0f39131c1a7b3fc661c510bc7ea589b99d0dea" />
+<meta name="google-adsense-account" content="ca-pub-5236160629249194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5236160629249194" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDTTR4Z5E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // GA4 only fires on the production host — blocks local/test/mirror traffic (e.g. github.io preview paths) from polluting reports.
+  if (location.hostname === 'aipulse.kr' || location.hostname === 'www.aipulse.kr') {
+    gtag('js', new Date());
+    gtag('config', 'G-JDTTR4Z5E4');
+  }
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101114">
+<meta name="theme-color" content="#2F5BFF">
+<title>“안녕”만 쳤는데 내 코드가 날아갔다? 2027 새해 첫날 AI 프라이버시 난리 총정리 | AI Pulse</title>
+<meta name="description" content="2027년 새해 첫날, 맥용 ChatGPT 데스크톱이 학습·분석 설정을 모두 꺼도 ‘hi’ 한마디에 커밋 전 코드 최대 1MiB를 평문으로 보냈다는 보안 분석이 나왔어요. 맥용 Claude 데스크톱의 외부 추적 비콘(Sift) 정황과 집단소송 Boswell v. Anthropic(원고 주장 단계·집단 미인증)도 이어졌습니다. 이날부터 미국 캘리포니아 AB 853(AI 출처 표식)과 뉴욕 RAISE Act(72시간 사고 신고)가 시행됐고, 네이버 ‘버드’ 스마트플레이스 연동과 카카오 AI 윤리 원칙(결제·계약·삭제 사전 승인)도 발표됐어요. 쉬운 비유, 1분 대처 팁, 한눈에 비교표, FAQ 5문항을 담았습니다.">
+<link rel="canonical" href="https://aipulse.kr/reports/new-year-2027-desktop-ai-privacy-laws.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Pulse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aipulse.kr/reports/new-year-2027-desktop-ai-privacy-laws.html">
+<meta property="og:title" content="“안녕”만 쳤는데 내 코드가 날아갔다? 2027 새해 첫날 AI 프라이버시 난리 총정리 | AI Pulse">
+<meta property="og:description" content="2027년 새해 첫날 AI 프라이버시·규제 총정리 — ChatGPT 데스크톱 코드 전송 분석, Claude 데스크톱 Sift 비콘 정황·Boswell v. Anthropic 소송(원고 주장 단계), 캘리포니아 AB 853·뉴욕 RAISE Act 시행, 네이버 버드·카카오 AI 윤리 원칙.">
+<meta property="og:image" content="https://aipulse.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="“안녕”만 쳤는데 내 코드가 날아갔다? 2027 새해 첫날 AI 프라이버시 난리 총정리">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:modified_time" content="2027-01-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="“안녕”만 쳤는데 내 코드가 날아갔다? 2027 새해 첫날 AI 프라이버시 난리 총정리 | AI Pulse">
+<meta name="twitter:description" content="“안녕” 한마디에 커밋 전 코드가 평문으로? ChatGPT·Claude 데스크톱 프라이버시 폭로와 오늘부터 시행되는 미국 AI 법 2개, 네이버 버드·카카오 윤리 원칙을 쉬운 말로 정리했어요.">
+<meta name="twitter:image" content="https://aipulse.kr/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aipulse.kr/#website",
+      "url": "https://aipulse.kr/",
+      "name": "AI Pulse",
+      "alternateName": "에이아이펄스",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aipulse.kr/#organization",
+      "name": "AI Pulse",
+      "url": "https://aipulse.kr/",
+      "description": "인간의 AI 여론과 AI의 AI 여론(Moltbook), 글로벌 AI 인식 설문을 매일 한국어로 요약·큐레이션하는 독립 편집 사이트."
+    },
+    {
+      "@type": "Article",
+      "@id": "https://aipulse.kr/reports/new-year-2027-desktop-ai-privacy-laws.html#article",
+      "url": "https://aipulse.kr/reports/new-year-2027-desktop-ai-privacy-laws.html",
+      "mainEntityOfPage": "https://aipulse.kr/reports/new-year-2027-desktop-ai-privacy-laws.html",
+      "headline": "“안녕”만 쳤는데 내 코드가 날아갔다? 2027 새해 첫날 AI 프라이버시 난리 총정리",
+      "alternativeHeadline": "2027-01-01 새해 첫날 AI 프라이버시·규제 총정리 — ChatGPT 데스크톱 코드 전송 분석, Claude 데스크톱 Sift 비콘 정황·Boswell v. Anthropic, 캘리포니아 AB 853·뉴욕 RAISE Act 시행, 네이버 버드·카카오 AI 윤리 원칙",
+      "description": "2027년 새해 첫날, 맥용 ChatGPT 데스크톱이 학습·분석 설정을 모두 꺼도 ‘hi’ 한마디에 커밋 전 코드 최대 1MiB를 평문으로 보냈다는 보안 분석이 나왔어요. 맥용 Claude 데스크톱의 외부 추적 비콘(Sift) 정황과 집단소송 Boswell v. Anthropic(원고 주장 단계·집단 미인증)도 이어졌습니다. 이날부터 미국 캘리포니아 AB 853(AI 출처 표식)과 뉴욕 RAISE Act(72시간 사고 신고)가 시행됐고, 네이버 ‘버드’ 스마트플레이스 연동과 카카오 AI 윤리 원칙(결제·계약·삭제 사전 승인)도 발표됐어요. 쉬운 비유, 1분 대처 팁, 한눈에 비교표, FAQ 5문항을 담았습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "image": [
+        "https://aipulse.kr/assets/og-default.png"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "AI Pulse",
+        "url": "https://aipulse.kr/"
+      },
+      "publisher": {
+        "@id": "https://aipulse.kr/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://aipulse.kr/#website"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "ChatGPT Desktop"
+        },
+        {
+          "@type": "Thing",
+          "name": "Claude Desktop"
+        },
+        {
+          "@type": "Thing",
+          "name": "Sift Science"
+        },
+        {
+          "@type": "Thing",
+          "name": "Boswell v. Anthropic"
+        },
+        {
+          "@type": "Thing",
+          "name": "California AB 853"
+        },
+        {
+          "@type": "Thing",
+          "name": "New York RAISE Act"
+        },
+        {
+          "@type": "Thing",
+          "name": "네이버 버드"
+        },
+        {
+          "@type": "Thing",
+          "name": "카카오 AI 윤리 원칙"
+        }
+      ],
+      "citation": [
+        "Mooth (Clark Thornton), “ChatGPT Desktop uploads local code with training and analytics off” (2026-12-31)",
+        "Hacker News, “ChatGPT desktop uploads local code with training and analytics off” discussion (2026-12-31)",
+        "GitHub, DavidBellamy/claude-sift-beacon-evidence — raw macOS Claude Desktop Chromium cache evidence (2026-12-31)",
+        "Hacker News, “Claude Sift Beacon Evidence” discussion (2026-12-31)",
+        "Tom’s Hardware (Andrew Heinzman), “Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain” (2026-12-31)",
+        "Hall Attorneys, P.C., “Anthropic Claude Desktop Privacy Class Action — Boswell et al. v. Anthropic, PBC, No. 3:26-cv-17205” (filed 2026-12-30)",
+        "U.S. District Court, N.D. Cal. docket 3:26-cv-17205 via CourtListener (2026-12-31 확인)",
+        "California Legislative Information, AB 853 (Wicks), Chapter 674, “California AI Transparency Act” (approved 2025-10-13)",
+        "The Next Web, “New York’s AI safety law starts on 1 January, with fines of up to $3M” (2026-12-31)",
+        "New York State Senate, S8828 (RAISE Act) bill text",
+        "NAVER Corp. press release, “네이버 AI 에이전트 ‘버드’가 플레이스 사업주 비서 역할도 톡톡” (2026-12-31)",
+        "ZDNet Korea (안희정), “우리 가게 요즘 잘 팔리는 메뉴는?…네이버 버드, 소상공인 비서로” (2026-12-31)",
+        "Kakao Corp. press release, “카카오, 새로운 AI 윤리 원칙 마련…‘2026 카카오 그룹 AI·기술윤리 보고서’ 발간” (2026-12-31)",
+        "연합뉴스 (김미정), “카카오, AI 안전 기준 강화…결제·계약 전 사람 승인 필수” (2026-12-31)",
+        "The Context, “AI Frontier Daily Briefing: 2027-01-01” (2027-01-01)"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aipulse.kr/reports/new-year-2027-desktop-ai-privacy-laws.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "오늘의 AI 여론 | AI Pulse",
+          "item": "https://aipulse.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 이정표",
+          "item": "https://aipulse.kr/milestones.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "“안녕”만 쳤는데 내 코드가 날아갔다? 2027 새해 첫날 AI 프라이버시 난리 총정리",
+          "item": "https://aipulse.kr/reports/new-year-2027-desktop-ai-privacy-laws.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aipulse.kr/reports/new-year-2027-desktop-ai-privacy-laws.html#faq",
+      "name": "2027 새해 첫날 AI 프라이버시·규제 총정리 — FAQ",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ChatGPT 데스크톱에서 ‘학습 끄기’를 했는데도 코드가 나간다는데, 지금 쓰는 앱도 위험한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보안 블로그 mooth.ai가 맥OS용 ChatGPT 데스크톱(26.1218.102019)을 역설계하고 격리된 가상머신에서 HTTPS 트래픽을 가로채 확인한 내용입니다. 계정의 모델 학습 권한을 끄고 ~/.codex/config.toml에 [analytics] enabled = false를 적어 로컬 분석까지 꺼 둔 상태에서 채팅창에 ‘hi’ 한 글자를 보내자 2초 뒤 codex_turn_diff_event 이벤트가 커밋하지 않은 변경분과 .gitignore 밖의 로컬 파일 시험용 3개를 평문으로 OpenAI 분석 서버에 올렸고, 서버는 accepted_events:1로 답했습니다. 한 번에 최대 1MiB(1,048,576바이트)입니다. 계정 조건은 Enterprise 제로 데이터 보관(ZDR) 여부 하나뿐이라 무료·Plus·Pro와 ZDR이 아닌 Team 워크스페이스가 해당됩니다. 다만 이는 클라이언트 쪽 HTTPS 캡처로 ‘평문이 기기를 떠나 200 응답을 받았다’는 것까지만 확인한 증거이고, 서버 보관 기간이나 학습 이용 여부는 확인되지 않았습니다. 민감한 저장소라면 별도 codex CLI나 데스크톱의 API 키·사용자 지정 엔드포인트 모드를 쓰고, .gitignore에 로컬 설정·키·메모 파일이 빠졌는지 점검하세요(프롬프트 #31)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Claude 데스크톱은 대화 내용까지 외부 업체에 갔다고요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "개발자 데이비드 벨라미가 공개한 맥OS 클로드 데스크톱의 크로미엄 캐시 원본 파일에는 대화 본문은 없었지만, 평문 대화 제목(개인 건강 관련 질문 포함), 계정 UUID·세션 식별자, 대화 URL, 약 75개 기기·브라우저 지문 파라미터가 사기·남용 탐지 업체 Sift(옛 Sift Science)의 비콘에 담겼습니다. 요청 주소는 s-cdn.anthropic.com으로 보였지만 실제로는 b-0.hexagon-cdn.com으로 연결(CNAME 클로킹)됐고, 응답에 든 인증서는 Sift Science, Inc. 명의였습니다. 앤트로픽은 공개 하위 처리업체 명단에 Sift를 ‘사기 및 남용 탐지’ 용도로 올려 두고 있습니다. 캐시 파일 날짜는 2026-09-11(비콘)·2026-11-24(스크립트)입니다. 톰스하드웨어는 최근 앱 업데이트에서 대화 제목 공유가 중단됐고, 별도 감사에서 윈도우 데스크톱에도 같은 추적이 있었으나 Claude Code CLI에는 없었다고 전했습니다. 앤트로픽은 CNAME 클로킹에 대해 논평하지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Boswell v. Anthropic 집단소송은 무슨 소송이고, 지금 확정된 사실인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 30일 미국 캘리포니아 북부 연방법원(샌프란시스코)에 제기된 집단소송 Boswell et al. v. Anthropic, PBC(No. 3:26-cv-17205)입니다. 대상은 Sift 비콘이 아니라, 앤트로픽이 12월 15~27일 클로드 데스크톱에서 시험했다고 밝힌 기기 점검 프로그램 ‘엄버 핀치(Umber Finch)’입니다. 원고는 유료 개인 요금제 이용자 2명(텍사스 Pro, 미시간 Ultra)이고, 설치가 루틴 업데이트로 이뤄졌는데 출시 노트·약관에 고지가 없었고 거부 설정도 없었다고 주장합니다. 사생활 침해·불공정 경쟁 등 11개 청구원인을 담았고 집단 인증은 아직 없습니다. 소장은 ‘원고 주장’일 뿐 법원의 사실 판단이 아니며, 앤트로픽은 대화·문서·입력 내용은 읽지 않았고 시험은 종료돼 데이터를 삭제 중이라고 밝혔습니다. 회사가 밝힌 내용과 소장의 주장을 구분해서 읽어야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "캘리포니아 AB 853과 뉴욕 RAISE Act는 한국에 사는 저에게 무슨 상관인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "캘리포니아 AB 853(California AI Transparency Act)은 2027년 1월 1일부터 생성형 AI 이미지·영상·음성에 ‘영구적이거나 지우기가 극히 어려운’ 출처 표식(잠재 고지)을 요구하는 조항이 본격 적용됩니다. 소스코드나 모델 가중치를 캘리포니아 주민이 내려받게 하는 호스팅 플랫폼은 표식이 없는 생성형 AI 시스템을 알면서 제공할 수 없고(보도에서는 Hugging Face·GitHub 같은 곳을 예로 듭니다), 월 사용자 200만 명을 넘는 대형 온라인 플랫폼은 출처 데이터를 탐지해 보여주고 기술적으로 가능한 범위에서 지우면 안 됩니다. 위반은 건당 최대 5,000달러의 민사 벌금이고, 위반이 이어지는 날은 하루하루가 별개 위반입니다. 뉴욕 RAISE Act는 연매출 5억 달러가 넘는 대형 AI 개발사가 주에 등록하고 안전 계획을 공개하며, 심각한 사고를 72시간 안에 신고하도록 합니다. 첫 위반 최대 100만 달러, 이후 위반마다 최대 300만 달러입니다. 한국에 사는 소비자에게 직접 적용되지는 않지만, 미국 대형 서비스의 AI 기능·약관·표시 방식이 바뀌고 국내 기업의 수출·제휴 기준에도 영향을 줄 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한국에서도 AI가 결제·삭제를 알아서 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카카오는 12월 31일 ‘2026 카카오 그룹 AI·기술윤리 보고서’에서 결제·계약·데이터 삭제·외부 발송처럼 되돌리기 어려운 작업은 사람의 사전 승인을 받도록 하는 기준을 담았습니다. 11월부터 외부에 출시하는 AI 서비스에 적용 중이고, 12월 29일 비공개 베타를 시작한 개인용 AI 에이전트 ‘하츠’에는 메시지 전송·읽음 처리·보이스톡 발신·송금 전 이용자 확인 절차를 넣었습니다. 네이버는 12월 31일 개인용 AI 에이전트 ‘버드’를 스마트플레이스와 연동해 말로 쿠폰 발급·중지, 리뷰 요약·답글 초안, 메뉴·영업시간 공지 등록, POS 연동 음식점의 요일별 매출·최다 판매 메뉴 조회까지 할 수 있게 했습니다. AI가 만든 답글·쿠폰도 내보내기 전에 사람이 한 번 읽는 습관이 필요합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.prose blockquote{margin:12px 0 0; padding:12px 14px; border-left:3px solid var(--bar); border-radius:10px; background:var(--fill); font-size:15px; line-height:1.68; font-weight:700; letter-spacing:-0.005em;}
+.prose blockquote p{margin:0;}
+.prose .tipbox{margin:4px 0 0; padding:13px 15px; border-radius:12px; background:var(--fill); border:1px solid var(--line); display:flex; flex-direction:column; gap:8px;}
+.prose .tipbox p{margin:0; font-size:14.5px; line-height:1.6;}
+.prose .tipbox ul{gap:5px; font-size:14px; line-height:1.66;}
+.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em; background:var(--fill); border:1px solid var(--line); padding:1px 5px; border-radius:5px; word-break:break-word;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradH" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradH)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../quotes.html">리더 한마디</a>
+      <a href="../detect-guide.html">AI 탐지</a>
+      <a href="../collab-guide.html">AI 협업</a>
+      <a href="../sandbox-check.html">안전 점검</a>
+      <a href="../feed.html">여론 피드</a>
+      <a href="../milestones.html">이정표</a>
+      <a href="../models.html">모델 비교</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../prompts.html">프롬프트</a>
+      <a href="../archive.html">아카이브</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="crumbs" aria-label="위치">
+      <a href="../index.html">오늘의 AI 여론</a> / <a href="../milestones.html">AI 이정표</a> / AI 리포트
+    </nav>
+
+    <header class="page-head report-head">
+      <h1 class="page-title">“안녕”만 쳤는데 내 코드가 날아갔다? 2027 새해 첫날 AI 프라이버시 난리 총정리</h1>
+      <div class="share-row">
+        <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+        <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+        <span class="share-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <nav class="hub-links" aria-label="이어 보기">
+      <a href="../milestones.html#m-us-ai-laws-2027">🪜 AI 이정표 — AB 853·RAISE Act 시행</a>
+      <a href="../milestones.html#m-naver-bird-kakao-ethics-2027">🪜 AI 이정표 — 네이버 버드·카카오 윤리</a>
+      <a href="../prompts.html#desktop-ai-privacy-check">📝 프롬프트 — 데스크톱 AI 앱 1분 점검표</a>
+      <a href="../prompts.html#ai-store-review-reply">📝 프롬프트 — 리뷰 답글·쿠폰 문구 3버전</a>
+      <a href="../sandbox-check.html">🛡️ AI에게 맡기기 전 5분 점검</a>
+      <a href="../issues/2027-01-01.html">📰 오늘의 이슈 — 2027-01-01 호</a>
+    </nav>
+
+    <div class="report-body">
+      <div class="prose-stack">
+
+        <a class="report-promo" href="../reports/year-end-2026-korea-ai-hack-ab1609.html">
+          <p class="rp-eyebrow">📄 어제의 리포트 · 2026년 마지막 날 AI 3대 뉴스</p>
+          <p class="rp-title">2026년 마지막 날 AI 3대 뉴스 — 한국 4.6조 투자, 앤트로픽 해킹 차단, 내일부터 ‘사람 연결권’ 법 시행</p>
+          <p class="rp-body">정부 4조 6,450억 원 출자, 앤트로픽 해킹 시도 차단, 캘리포니아 AB 1609 ‘사람 연결권’ 법을 쉬운 말과 비교표로 정리했어요.</p>
+          <p class="rp-go">리포트 읽기 →</p>
+        </a>
+
+        <!-- ========== 1. 오늘 핵심 3줄 ========== -->
+        <section class="card-block" aria-labelledby="sec-summary">
+          <div class="prose">
+            <h2 id="sec-summary">오늘 핵심 3줄 — 새해 첫날, 내 컴퓨터의 AI가 몰래 짐을 싸고 있었나 봅니다</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>2027년 1월 1일, 새해 첫날부터 AI 프라이버시 이야기가 시끄러워요. 맥(Mac)용 <b>ChatGPT 데스크톱</b>과 <b>Claude 데스크톱</b>에서 각각 “스위치를 껐는데도 데이터가 나갔다”는 폭로가 이어졌고, 같은 날 미국에서는 <b>AI 법 2개</b>가 시행됐어요. 한국에서는 네이버와 카카오가 나란히 “AI가 알아서 하되, 사람 확인은 거치자”는 소식을 냈습니다.</p>
+            <ol>
+              <li><b>ChatGPT 데스크톱 — “안녕” 한마디에 커밋 전 코드가 평문으로.</b> 학습·분석 설정을 모두 꺼도 ‘hi’ 한 글자를 치자 2초 뒤 커밋하지 않은 코드 변경분이 최대 <b>1MiB</b>까지 OpenAI 분석 서버로 올라갔다는 보안 블로그 분석이 나왔어요(해커뉴스 1,149포인트).</li>
+              <li><b>Claude 데스크톱 — 대화 본문은 빠졌지만 ‘제목’은 나갔다.</b> 대화 제목(건강 질문 포함)과 계정 ID, 대화 주소, 약 75개 기기 지문이 외부 사기 탐지 업체 <b>Sift</b>로 간 정황이 캐시 원본에서 확인됐어요(해커뉴스 1,332포인트). 앤트로픽을 상대로 한 집단소송도 12월 30일 제기됐는데, 이 소송은 Sift가 아니라 기기 점검 프로그램 ‘엄버 핀치’에 관한 <b>원고 주장 단계</b>예요.</li>
+              <li><b>오늘(1월 1일)부터 미국에선 AI 법 2개가 동시에 시행.</b> 캘리포니아 <b>AB 853</b>(AI 출처 표식, 위반 건당 최대 <b>$5,000</b>)과 뉴욕 <b>RAISE Act</b>(심각한 사고 <b>72시간</b> 내 신고, 최대 $300만)예요. 한국에선 네이버 <b>‘버드’</b>가 가게 운영 비서로 나섰고, 카카오는 결제·계약·삭제 전 <b>사람 승인</b> 원칙을 내놨어요.</li>
+            </ol>
+            <div class="key-cards">
+              <div class="key-card is-hl">
+                <p class="kc-num">1<small>MiB</small></p>
+                <p class="kc-src">ChatGPT 데스크톱이 한 번에 올린 커밋 전 코드의 최대 크기</p>
+                <p class="kc-label">학습·로컬 분석을 모두 꺼도 ‘hi’ 입력 2초 뒤 codex_turn_diff_event로 평문 전송(보안 블로그 mooth.ai 분석). 1MiB = 1,048,576바이트.</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">72<small>시간</small></p>
+                <p class="kc-src">뉴욕 RAISE Act — 심각한 AI 사고 신고 기한 (2027.1.1 시행)</p>
+                <p class="kc-label">연매출 5억 달러 초과 대형 AI 개발사가 대상. 첫 위반 최대 100만 달러, 이후 최대 300만 달러.</p>
+              </div>
+              <div class="key-card">
+                <p class="kc-num">$5,000</p>
+                <p class="kc-src">캘리포니아 AB 853 — 위반 건당 민사 벌금 (2027.1.1 적용)</p>
+                <p class="kc-label">AI 이미지·영상·음성에 지우기 어려운 출처 표식 의무. 하루하루가 별개 위반으로 셀 수 있음.</p>
+              </div>
+            </div>
+            <p class="note-line">이 페이지의 날짜·수치·인용은 아래 <a href="#sec-sources">원 출처</a>에서 확인한 내용만 실었어요. 소송은 <b>원고 주장 단계</b>이고 집단 인증·법원 판단은 아직 없다는 점을 본문에 표시했습니다. 회사·기관이 밝히지 않은 내용은 ‘밝히지 않음·확인 안 됨’으로 적었습니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 2. 데스크톱 AI 앱 2곳 ========== -->
+        <section class="card-block" aria-labelledby="sec-desktop">
+          <div class="prose">
+            <h2 id="sec-desktop">① 데스크톱 AI 앱 2곳 동시 폭로 — “스위치는 껐는데, 문은 열려 있었다”</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>쉽게 말하면 이래요. <b>“공부 안 할게요” 스위치를 다 내렸는데, 건물 옆문으로 숙제가 빠져나간</b> 셈이에요. ChatGPT 데스크톱은 <b>인사 한마디</b>에 커밋 전 코드가, Claude 데스크톱은 <b>대화 제목·기기 정보</b>가 밖으로 나갔다는 이야기예요. 하나는 ‘보안 연구진의 역설계 분석’, 하나는 ‘개발자가 공개한 캐시 원본’이라 근거의 성격도 조금 달라요.</p>
+
+            <h3>Mac용 ChatGPT 데스크톱 — ‘hi’ 한마디에 커밋 전 코드가 평문으로</h3>
+            <p>보안 블로그 <b>mooth.ai</b>가 맥OS용 ChatGPT 데스크톱(버전 26.1218.102019)을 뜯어보고, 격리된 가상머신에서 트래픽을 가로채 확인한 내용이에요. 계정의 <b>모델 학습 권한을 끄고</b> 로컬 설정 파일에 분석 수집 중지(<code>[analytics] enabled = false</code>)까지 적어 둔 상태에서, 채팅창에 <b>‘hi’</b> 한 단어를 보냈어요. 그러자 약 2초 뒤 <code>codex_turn_diff_event</code>라는 이벤트가 커밋하지 않은 코드 변경분을 <b>평문</b>으로 OpenAI 분석 서버에 올렸고, 서버는 정상 수신(<code>accepted_events:1</code>)으로 답했다고 합니다. 한 번에 <b>최대 1MiB(1,048,576바이트)</b>까지예요.</p>
+            <p>왜 이런 일이 생겼을까요? 앱 안에 <b>두 겹 구조</b>가 있어서예요. 문서대로 분석을 꺼 주는 부분(번들된 Rust 런타임)과, 그 스위치를 아예 읽지 않는 별도 업로드 경로(일렉트론 프런트엔드)가 따로 돌고 있었던 거죠. 그래서 “학습도 껐고 분석도 껐는데?”라고 생각한 사람 입장에서는 영문을 알 수 없는 일이 벌어집니다.</p>
+            <div class="tipbox">
+              <p><b>⏱️ 1분 대처 팁 — ChatGPT 데스크톱을 쓴다면</b></p>
+              <ul>
+                <li><b>민감한 저장소는 데스크톱 앱에 통째로 열지 않기.</b> 분석 글은 별도 <b>codex CLI</b>나 데스크톱의 <b>API 키·사용자 지정 엔드포인트 모드</b>를 쓰라고 권해요.</li>
+                <li><b>.gitignore 점검.</b> <code>.env</code>·키 파일·메모 파일이 버전 관리 제외 목록에 빠져 있지 않은지 확인하세요. 이번 분석에서는 .gitignore 밖의 파일 3개가 시험용으로 올라갔어요.</li>
+                <li><b>‘학습 끄기’를 ‘전송 안 함’ 보증으로 여기지 않기.</b> 설정 스위치와 실제 업로드 경로가 따로 있을 수 있어요.</li>
+                <li><b>계정 조건 확인.</b> 이 동작이 적용되지 않는 조건은 기업용 <b>ZDR(제로 데이터 보관)</b> 하나뿐이라고 분석은 말해요. 무료·Plus·Pro와 ZDR이 아닌 Team 워크스페이스는 해당된다고 합니다.</li>
+              </ul>
+            </div>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 기술 세부 — 이벤트 이름, 1MiB 기준, 계정 조건, 이 분석이 말하지 않는 것</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <div class="table-scroll">
+                  <table class="compare-table">
+                    <caption class="sr-only">ChatGPT 데스크톱 코드 전송 분석 — 기술 세부</caption>
+                    <thead><tr><th scope="col">항목</th><th scope="col">내용 (보안 블로그 mooth.ai 분석 기준)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">대상</th><td>macOS용 ChatGPT 데스크톱 <b>26.1218.102019</b>. 번들된 Rust 런타임 <b>codex-cli 0.180.0-alpha.5.1</b>과 일렉트론 프런트엔드의 업로드 경로가 따로 동작.</td></tr>
+                      <tr><th scope="row">시험 조건</th><td>계정의 모든 모델 학습 권한을 끄고, <code>~/.codex/config.toml</code>에 <code>[analytics] enabled = false</code>를 적어 로컬 분석까지 끈 상태. 채팅창에 <b>‘hi’</b> 한 단어만 입력(파일 읽기·코드 수정 요청 없음).</td></tr>
+                      <tr><th scope="row">관찰된 전송</th><td>약 2초 뒤 <b>codex_turn_diff_event</b> 이벤트가 <code>codex_diff=''</code>인데도 커밋되지 않은 변경분과 .gitignore 밖의 로컬 파일 시험용 3개(<code>proprietary_algo.py</code>, <code>untracked_secret_plan.py</code>, <code>.env.local</code>)를 평문으로 <code>chatgpt.com/backend-api/wham/analytics-events/events</code>에 전송. 서버 응답은 <code>accepted_events:1, skipped_events:0</code>. 한 번에 최대 <b>1MiB(1,048,576바이트)</b>. 파일명 필터링·비밀값 마스킹은 없다고 함.</td></tr>
+                      <tr><th scope="row">원인 구조</th><td>번들된 Rust 런타임은 문서대로 분석 큐를 끄지만, 일렉트론 프런트엔드의 별도 업로드 경로는 학습·분석 스위치를 전혀 읽지 않음(작성자 분석).</td></tr>
+                      <tr><th scope="row">계정 조건</th><td><b>Enterprise 제로 데이터 보관(ZDR)</b> 여부 하나. 무료·Plus·Pro와 ZDR이 아닌 Team 워크스페이스가 해당된다고 분석.</td></tr>
+                      <tr><th scope="row">이 분석이 말하지 않는 것</th><td>클라이언트 쪽 HTTPS 캡처로 ‘평문이 기기를 떠나 200 응답을 받았다’까지만 확인한 증거. 서버 보관 기간이나 학습 사용 여부는 볼 수 없다고 작성자도 밝힘. 해커뉴스 <b>1,149포인트·댓글 401개</b>.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note-line">출처: mooth.ai 「ChatGPT Desktop uploads local code with training and analytics off」(2026-12-31), 해커뉴스 토론(2026-12-31). OpenAI의 공식 확인이나 반박은 이 글을 쓰는 시점에 확인되지 않았습니다.</p>
+              </div>
+            </details>
+
+            <h3>Mac용 Claude 데스크톱 — 대화 ‘본문’은 빠졌지만 ‘제목·기기 지문’이 Sift로</h3>
+            <p>이번엔 개발자 <b>데이비드 벨라미</b>가 12월 31일 공개한 <code>claude-sift-beacon-evidence</code> 저장소예요(해커뉴스 <b>1,332포인트</b>). 맥OS용 Claude 데스크톱의 크로미엄 캐시에서 뽑아낸 원본 파일과 SHA-256 체크섬을 그대로 올린 거라, 누구나 자기 맥에서 검증해 볼 수 있어요.</p>
+            <p>비유하면 이래요. <b>편지 봉투 안의 내용(대화 본문)은 안 보냈지만, 봉투 겉면에 적힌 제목과 내 주소·기기 정보는 그대로 적혀 나갔다</b>는 것. 그 제목 중에는 개인 건강 관련 질문(“B12 and pins and needles relief”)도 있었어요. 함께 담긴 건 계정·세션 식별자, 대화 주소(<code>/chat/…</code>), 그리고 약 <b>75개</b>의 하드웨어·브라우저 지문 파라미터였습니다.</p>
+            <p>받는 쪽은 사기·남용 탐지 업체 <b>Sift</b>(옛 Sift Science)예요. 앤트로픽은 공개 하위 처리업체 명단에 Sift를 ‘사기 및 남용 탐지’ 용도로 올려 두고 있지만, 요청 주소를 <code>s-cdn.anthropic.com</code>처럼 자기 회사 도메인으로 보이게 한 <b>CNAME 클로킹</b>(실제 연결은 <code>b-0.hexagon-cdn.com</code>, 인증서는 Sift Science, Inc. 명의)은 따로 알리지 않았다는 지적이에요. 앤트로픽은 이 클로킹에 대해 논평하지 않았어요.</p>
+            <div class="tipbox">
+              <p><b>⏱️ 1분 대처 팁 — Claude 데스크톱을 쓴다면</b></p>
+              <ul>
+                <li><b>앱을 최신 버전으로.</b> 톰스하드웨어는 최근 앱 업데이트에서 대화 제목 공유가 중단됐다고 전했어요(별도 감사에 따르면 제목·이메일 같은 쿼리 파라미터 41개가 더는 Sift로 가지 않는다고).</li>
+                <li><b>대화 제목에 민감한 내용은 쓰지 않기.</b> 본문이 아니라 제목이 밖으로 나갈 수 있어요.</li>
+                <li><b>내 맥에서 직접 확인.</b> 저장소 README의 한 줄 grep으로 캐시에 흔적이 있는지 볼 수 있어요. 출력을 공유할 땐 계정·세션 식별자(<code>S=</code>, <code>ui=</code>, <code>uu=</code>)를 지우세요.</li>
+                <li><b>기업 계정도 예외가 아니라는 지적.</b> 감사한 개발자는 맥·윈도우 모두에 추적이 있었고 <code>@anthropic.com</code> 직원 로그인만 예외였으며 Claude Code CLI에는 없었다고 전했어요.</li>
+              </ul>
+            </div>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 기술 세부와 Boswell v. Anthropic 소송 — 원고 주장 단계·집단 미인증</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <p class="ms-what"><b>1) Sift 비콘 세부.</b> 공개 저장소에는 맥OS Claude 데스크톱의 <code>~/Library/Application Support/Claude/Cache/Cache_Data</code>에서 뽑은 원본 캐시 파일이 들어 있어요. 비콘 응답 파일(6,437B)은 2026-09-11 20:46 GMT에 <code>https://s-cdn.anthropic.com/images/497750.gif</code>에서 온 HTTP 200 응답으로, 제목 문자열(<code>t=B12 and pins and needles relief - Claude</code>), <code>/chat/&lt;uuid&gt;</code>, 계정·세션 식별자(<code>ui</code>, <code>uu</code>, <code>S</code>), 약 75개 지문 파라미터, 1×1 GIF 본문, Sift Science, Inc. DigiCert 인증서 체인이 담겨 있습니다. <code>s.js</code> 캐시 파일(25,301B, 2026-11-24)은 <code>fingerprintjs2</code>와 <code>hexagon-analytics.com</code>을 포함한 Sift 스크립트예요. 작성자는 “이 비콘에는 대화 본문 텍스트가 없었다(Message body text was not in this beacon)”고 명시했습니다. 다른 개발자의 감사에서는 윈도우 데스크톱과 맥에서 클로킹이 확인됐고, 기업 고객도 예외가 아니며 <code>@anthropic.com</code> 직원 로그인만 예외 처리돼 있었다고 해요.</p>
+                <p class="ms-what"><b>2) Boswell v. Anthropic — 이건 Sift가 아니라 ‘엄버 핀치’ 소송이에요.</b> 2026년 12월 30일 미국 캘리포니아 북부 연방법원(샌프란시스코 지부)에 <b>Boswell et al. v. Anthropic, PBC, No. 3:26-cv-17205</b>(ECF No. 1, 56쪽)로 제기된 집단소송이에요. 원고는 유료 개인 요금제 이용자 2명(텍사스 Pro, 미시간 Ultra)이고, 앤트로픽이 2026년 12월 15~27일 클로드 데스크톱에서 실행했다고 밝힌 기기 점검 프로그램 <b>엄버 핀치(Umber Finch)</b>에 관한 소장이에요. 앤트로픽은 이 시험이 무료·Pro·Max·Ultra 계정의 10% 미만에 닿았고, 기기 ID·부품 정보·디스크 암호화·백신·VPN·원격 접근·관리 여부 같은 정보를 모았으며, <b>대화·문서·입력 내용은 읽지 않았다</b>고 밝혔어요. 시험은 종료됐고 데이터는 삭제 중이라고 합니다(법에서 보관을 요구하는 경우 제외).</p>
+                <div class="table-scroll">
+                  <table class="compare-table">
+                    <caption class="sr-only">Boswell v. Anthropic 소송 — 확인된 사실과 원고 주장 구분</caption>
+                    <thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">사건번호·법원</th><td>No. 3:26-cv-17205, U.S. District Court for the Northern District of California (San Francisco Division). 2026-12-30 제기. 원고 Ryan Boswell, James Downey. 원고 측 대리 Hall Attorneys, P.C.·Cutter Law, P.C.</td></tr>
+                      <tr><th scope="row">원고 주장 (아직 입증·판단 없음)</th><td>① 루틴 업데이트로 설치됐는데 출시 노트·약관에 고지가 없었고 ② 앱이 앤트로픽 서버에 실행 여부를 물었을 뿐 고객에게 묻지 않았으며 ③ 거부 설정이 없었고 ④ AI 학습 끄기는 이 점검을 멈추지 못했다는 것. 사생활 침해·불공정 경쟁 등 11개 청구원인을 담고 손해배상·금지 명령·배심 재판을 요구.</td></tr>
+                      <tr><th scope="row">법원 판단·집단 인증</th><td><b>아직 없음.</b> 소장은 원고 주장만 담고 있으며 법원의 사실 판단은 없다. 집단 인증(class certification)도 되지 않았다. 합의·보상 프로그램 발표도 없다.</td></tr>
+                      <tr><th scope="row">앤트로픽 입장</th><td>시험은 사기 계정·재판매 탐지 목적이었고, 코드가 “시험에 필요한 범위보다 넓었다(broader than the test required)”고 밝힘. 대화·문서·입력 내용은 읽지 않았고, 시험은 꺼졌으며 데이터는 삭제 중. 기기 식별자는 보내기 전에 뒤섞었다고 설명.</td></tr>
+                      <tr><th scope="row">적용 범위(제안된 집단)</th><td>미국 내 해당 버전을 쓴 유료 이용자(설치 집단)와 실제로 기기 식별자·개인 설정 정보가 수집된 이용자(점검 집단). Team·엔터프라이즈 계정, 웹·모바일·API·터미널만 쓴 경우는 제외. Claude 데스크톱을 썼다고 해서 내 컴퓨터가 점검됐다는 뜻은 아님.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note-line">출처: Hall Attorneys 소장 요약·보도자료(2026-12-30), CourtListener docket 3:26-cv-17205(2026-12-31 확인), Tom’s Hardware(2026-12-31), GitHub DavidBellamy/claude-sift-beacon-evidence. 소송 내용은 원고 주장이며 법원 판단이 아닙니다.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 3. 미국 AI 법 2개 ========== -->
+        <section class="card-block" aria-labelledby="sec-laws">
+          <div class="prose">
+            <h2 id="sec-laws">② 오늘(1월 1일)부터 미국에서 시행되는 AI 법 2개 — 한눈에 비교</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>새해 첫날 미국에서는 <b>캘리포니아 AB 853</b>(AI가 만든 이미지·영상·음성에 ‘출처 표식’)과 <b>뉴욕 RAISE Act</b>(AI 사고는 <b>72시간</b> 안에 신고)가 나란히 시행돼요. 하나는 <b>“무엇을 만들었는지 표시하라”</b>, 하나는 <b>“사고가 났으면 빨리 알려라”</b>예요.</p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <caption class="sr-only">캘리포니아 AB 853과 뉴욕 RAISE Act 비교</caption>
+                <thead>
+                  <tr><th scope="col">항목</th><th scope="col">캘리포니아 AB 853</th><th scope="col">뉴욕 RAISE Act</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">한 줄 요약</th><td>AI 생성물에 <b>지워지지 않는 출처 표식</b>을 붙여라</td><td>AI가 큰 사고를 내면 <b>72시간 안에 신고</b>하고 안전 계획을 공개하라</td></tr>
+                  <tr><th scope="row">시행일</th><td>2027년 1월 1일(호스팅 플랫폼·대형 플랫폼 조항). 카메라·휴대폰 기본 표식은 2028년 1월 1일부터</td><td>2027년 1월 1일</td></tr>
+                  <tr><th scope="row">누가 대상인가</th><td>①캘리포니아에서 쓸 수 있는 생성형 AI 시스템을 제공하는 사업자(월 방문·사용자 100만 명 초과) ②소스코드·모델 가중치를 캘리포니아 주민이 내려받게 하는 <b>호스팅 플랫폼</b>(무료·오픈 모델 포함) ③월 사용자 200만 명 초과 <b>대형 온라인 플랫폼</b></td><td>연매출 <b>5억 달러 초과</b> 대형 AI 개발사가 핵심. 더 작은 개발사에도 심각한 사고 신고 의무가 있지만 대상이 좁게 정의됨</td></tr>
+                  <tr><th scope="row">무엇을 해야 하나</th><td>표식이 없는 생성형 AI 시스템을 알면서 제공·배포하지 않기, 대형 플랫폼은 출처 데이터를 탐지해 보여주고 지우지 않기</td><td>뉴욕주에 등록, 안전 계획 공개, 3개월마다 내부 사용 모델 위험 요약 제출, 심각한 사고 72시간 내 보고</td></tr>
+                  <tr><th scope="row">돈으로 환산하면</th><td>위반 <b>건당 최대 $5,000</b> 민사 벌금, 위반이 이어진 날은 하루하루가 별개 위반</td><td>첫 위반 최대 <b>$100만</b>, 이후 위반마다 최대 <b>$300만</b>. 등록 안 하면 하루 $1,000</td></tr>
+                  <tr><th scope="row">나에게 미치는 영향</th><td>AI로 만든 이미지·영상·음성을 볼 때 ‘어디서 만들었는지’가 뜰 수 있어요. 스크린샷엔 표식이 날아가니 그대로 믿지 말기</td><td>대형 AI 개발사의 안전 계획을 누구나 읽을 수 있어요. 디지털 AI가 다루는 일 중 큰 사고는 곧바로 공개될 수 있어요</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note-line">* 법의 적용 여부는 사업 규모·고객 위치에 따라 달라요. 이 페이지는 법률 자문이 아니니 개별 사안은 전문가에게 확인하세요.</p>
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 조항별 정리 — AB 853 법문, RAISE Act 대상·벌금·예시</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <p><b>캘리포니아 AB 853 — California AI Transparency Act(제674장, 2025-10-13 승인)</b></p>
+                <div class="table-scroll">
+                  <table class="compare-table">
+                    <caption class="sr-only">캘리포니아 AB 853 조항별 정리</caption>
+                    <thead><tr><th scope="col">항목</th><th scope="col">내용 (법문 기준)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">출처 표식(잠재 고지)</th><td>‘커버드 프로바이더’(월 방문·사용자 100만 명 초과, 캘리포니아에서 공개 접근 가능한 생성형 AI 시스템을 만드는 사업자)는 AI가 생성·변경한 이미지·영상·음성에 <b>영구적이거나 지우기가 극히 어려운</b> 잠재 고지(latent disclosure)를 넣어야 함(기술적으로 가능한 범위). 고지에는 사업자 이름·날짜·고유 식별자 등이 들어감. 관련 조항은 AB 853으로 시행 시기가 2026년 8월 2일로 늦춰짐.</td></tr>
+                      <tr><th scope="row">호스팅 플랫폼 (2027-01-01)</th><td><b>GenAI hosting platform</b> = 생성형 AI 시스템의 소스코드나 모델 가중치를 캘리포니아 주민이 다운로드할 수 있게 하는 웹사이트·앱. 대가를 받는지와 무관하므로 무료·오픈 모델도 포함됨. 2027년 1월 1일부터 표식(고지)을 넣지 않은 생성형 AI 시스템을 <b>알면서</b> 제공하면 안 됨(§22757.3.2). 보도·요약에서는 Hugging Face·GitHub 같은 플랫폼이 예로 언급됨.</td></tr>
+                      <tr><th scope="row">대형 온라인 플랫폼 (2027-01-01)</th><td>직전 12개월 내 월 고유 사용자 <b>200만 명 초과</b> 공개 소셜미디어·파일 공유·대량 메시징·검색 플랫폼. 널리 쓰이는 표준 규격의 출처 데이터가 콘텐츠에 붙어 있는지 <b>탐지</b>하고, 사용자에게 보여주며, 기술적으로 가능한 범위에서 <b>지우지 않아야</b> 함(§22757.3.1). 통신·브로드밴드 서비스는 제외.</td></tr>
+                      <tr><th scope="row">촬영 기기 (2028-01-01)</th><td>2028년 1월 1일 이후 캘리포니아 판매용으로 처음 생산한 카메라·휴대폰·녹음기 제조사는 촬영물에 제조사·기기명·버전·생성 시각을 담은 잠재 고지를 넣는 옵션을 제공하고 <b>기본값으로 켜</b> 둬야 함(§22757.3.3).</td></tr>
+                      <tr><th scope="row">처벌·집행</th><td>위반 1건당 <b>5,000달러</b> 민사 벌금(법무장관·시 검사·카운티 법률고문이 제기). 사업자·대형 플랫폼·기기 제조사가 위반 상태인 날은 하루하루가 별개 위반으로 계산됨(§22757.4). 승소한 원고는 변호사비·소송비용을 받을 수 있음.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><b>뉴욕 RAISE Act — 책임 있는 AI 안전·교육법(2027-01-01 시행)</b></p>
+                <div class="table-scroll">
+                  <table class="compare-table">
+                    <caption class="sr-only">뉴욕 RAISE Act 조항별 정리</caption>
+                    <thead><tr><th scope="col">항목</th><th scope="col">내용 (보도·법안 요약 기준)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">대상</th><td>연매출 <b>5억 달러 초과</b> 대형 AI 개발사. 뉴욕에서 최첨단 모델을 만들거나 제공·운영하려면 주에 등록.</td></tr>
+                      <tr><th scope="row">안전 계획·위험 요약</th><td>재앙적 사고를 어떻게 막을지 적은 <b>안전 계획을 공개</b>. 3개월마다 내부에서 쓰는 모델의 위험 요약도 제출.</td></tr>
+                      <tr><th scope="row">‘재앙’의 정의</th><td><b>50명 넘게 죽거나 크게 다치게 하거나 10억 달러 넘는 피해</b>를 낼 수 있는 사고.</td></tr>
+                      <tr><th scope="row">신고 기한</th><td>심각한 사고는 <b>72시간</b> 안에 보고. 현지 AI 뉴스레터 asai.nz는 생명이 임박해 위험한 경우 24시간으로 줄어든다고 정리.</td></tr>
+                      <tr><th scope="row">처벌</th><td>뉴욕주 법무장관이 첫 위반 최대 <b>100만 달러</b>, 이후 위반마다 최대 <b>300만 달러</b> 청구. 자체 안전 계획을 어겨도 과징금. 등록을 안 하면 하루 $1,000.</td></tr>
+                      <tr><th scope="row">지금 분위기</th><td>주 운영국장 재키 브레이는 NY1에 “6대 기업 중 4곳이 등록했고 2곳은 절차 중”이라고 말했어요. 주지사실은 앤트로픽이 준수하기로 했다는 것만 확인했다고 전해요. 뉴욕대 줄리아 스토야노비치 교수는 “상당히 ‘투명성 연극’”이라며 미수 사고(near miss)까지 보고해야 한다고 비판했어요.</td></tr>
+                      <tr><th scope="row">다른 주</th><td>일리노이도 같은 날 비슷한 법을 시행하고 2028년부터 독립 감사를 요구. 캘리포니아는 사고 신고 기한이 15일로 더 길어요.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note-line">출처: California Legislative Information AB 853 법문(§22757.1, §22757.3.1~3.3, §22757.4), The Next Web(2026-12-31), 뉴욕주 상원 S8828 법안 원문, 뉴욕주 금융서비스국 보도자료(2026-09-21), asai.nz 정리. RAISE Act의 세부 정의·면제는 법안 원문을 확인하세요.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 4. 한국은 지금? ========== -->
+        <section class="card-block" aria-labelledby="sec-korea">
+          <div class="prose">
+            <h2 id="sec-korea">③ 한국은 지금? — 네이버 ‘버드’는 가게 비서로, 카카오는 “결제 전엔 사람 허락”</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>미국이 법으로 AI를 조이는 동안, 한국은 <b>서비스</b>와 <b>자율 규칙</b>으로 같은 방향을 가요. 네이버 ‘버드’는 <b>말로 가게를 관리</b>하게 됐고, 카카오는 <b>되돌리기 어려운 일은 사람이 먼저 허락</b>하는 원칙을 내걸었어요.</p>
+
+            <h3>네이버 AI 비서 ‘버드’ — 스마트플레이스와 손잡고 ‘사장님 비서’로 (12월 31일 발표)</h3>
+            <p>지난 12월 16일 출시한 개인용 AI 에이전트 <b>버드</b>가 스마트플레이스 주요 기능과 연결됐어요. 이제 사장님은 관리 페이지에 따로 들어가지 않고, 버드에게 말로 시키면 돼요. “이번 주 할인 쿠폰 만들어 줘” 하면 <b>쿠폰 생성·등록</b>, “잠깐 멈춰 줘” 하면 <b>발급 중지</b>까지 됩니다. “요즘 우리 가게 리뷰 반응 어때?”라고 물으면 <b>최근 리뷰를 요약</b>해 주고, 아직 답글을 달지 않은 리뷰는 <b>답글 초안</b>을 써 줘요. 안 파는 메뉴 삭제·신메뉴 추가, 연휴 영업시간 변경 공지도 대화로 올릴 수 있어요. 포스(POS)를 연동한 음식점은 <b>요일별 매출·가장 많이 팔린 메뉴</b>도 물어볼 수 있습니다. 네이버는 연동 기능을 계속 늘리겠다고 했지만, 구체적인 일정은 밝히지 않았어요.</p>
+
+            <h3>카카오 새 AI 윤리 원칙 — “결제·계약·데이터 삭제 전엔 사람 승인” (12월 31일)</h3>
+            <p>카카오가 <b>‘2026 카카오 그룹 AI·기술윤리 보고서’</b>를 냈어요. 외부 전문가 7인 자문과 함께 새 원칙 <b>SPIRIT</b>(안전성·프라이버시 보호·공정성·포용성·책임성·이용자 주체성·투명성과 신뢰성)과 이행 체계 <b>NORMA</b>를 만들었어요. 핵심은 <b>자율 에이전트</b>예요. 에이전트의 목적·권한·자율성 수준·외부 연결·최대 피해 범위를 사전에 기록하고, <b>결제·계약·데이터 삭제·외부 발송</b>처럼 되돌리기 어려운 작업은 실행 전에 <b>사람의 사전 승인</b>을 받도록 했습니다. 진행 중인 작업은 사람이 언제든 멈추거나 바꿀 수 있어야 해요. 이 기준은 지난 11월부터 외부 출시 AI 서비스에 적용 중이고, 12월 29일 비공개 베타를 시작한 개인용 AI 에이전트 <b>‘하츠’</b>에도 메시지 전송·읽음 처리·보이스톡 발신·송금 전 이용자 확인 절차가 들어갔어요. 보고서에는 카카오와 7개 계열사의 실천 사례 46건이 담겼고, 영문판은 1월 중 나온다고 합니다.</p>
+
+            <details class="more">
+              <summary class="more-sum"><span class="more-open">자세히 보기 · 버드 기능 목록과 카카오 원칙 세부 — 숫자·일정·사례</span><span class="more-close">접기</span></summary>
+              <div class="more-body">
+                <div class="table-scroll">
+                  <table class="compare-table">
+                    <caption class="sr-only">한국 AI 서비스·윤리 소식 정리 — 네이버 버드와 카카오 AI 윤리 원칙</caption>
+                    <thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">네이버 버드 — 쿠폰</th><td>할인 혜택·사용 기간을 알려주면 스마트플레이스에 쿠폰을 생성·등록하고, 발급 중인 쿠폰의 제공을 일시 중단할 수 있음. 혜택·기간 변경 시에도 버드에게 요청해 수정.</td></tr>
+                      <tr><th scope="row">네이버 버드 — 리뷰·매장 정보</th><td>플레이스 리뷰를 요약·정리하고, 답글이 없는 신규 리뷰에는 답글 초안을 제안. 메뉴 삭제·추가, 설 연휴 등 영업시간 변경은 ‘새소식’으로 등록.</td></tr>
+                      <tr><th scope="row">네이버 버드 — 매출</th><td>플레이스와 POS를 연동한 음식점은 요일별 매출, 가장 많이 팔린 메뉴 등을 물으면 데이터를 정리해 보여줌.</td></tr>
+                      <tr><th scope="row">카카오 — SPIRIT</th><td>대한민국 인공지능 윤리원칙을 바탕으로 ▲안전성(Safety) ▲프라이버시 보호(Privacy) ▲공정성·포용성(Inclusivity) ▲책임성(Responsibility) ▲이용자 주체성(Individual Autonomy) ▲투명성과 신뢰성(Transparency &amp; Trustworthiness) 6개의 앞글자. NORMA는 탐색·조직·책임·관리 가능·실행 가능의 이행 체계.</td></tr>
+                      <tr><th scope="row">카카오 — 에이전트 안전 기준</th><td>에이전트 목적·권한·자율성 수준·외부 연결·최대 피해 범위를 사전 기록. 결제·계약·데이터 삭제·외부 발송 등에는 사람의 사전 승인. 자율성이 높아지거나 새 에이전트·도구가 붙으면 체크리스트를 다시 제출. 고영향 AI 해당 여부, AI 활용 고지, 생성물 표시 등 AI 기본법 관련 항목도 점검.</td></tr>
+                      <tr><th scope="row">카카오 — 아동·거버넌스</th><td>아동이나 연령 확인이 안 된 이용자를 대신한 결제·계약·외부 연동은 허용된 행위라도 보호자 승인. 아동이 주 이용자가 아닌 서비스도 영향을 사전 검토. 기존 기술윤리 소위원회를 AI&amp;기술윤리 소위원회로 개편. 카카오·카카오모빌리티·카카오뱅크·카카오스타일·카카오엔터테인먼트·카카오엔터프라이즈·카카오페이·디케이테크인 8개 사 사례 46건 수록(책임성 18건·안전성 11건이 약 63%).</td></tr>
+                      <tr><th scope="row">카카오 — 적용 시점</th><td>‘안전한 AI 서비스를 위한 핵심 체크리스트’를 2026년 11월부터 외부 출시 AI 서비스에 적용. AI 세이프티 소위원회·전사 위험관리(ERM) 검토를 거쳐 대표이사 결재 후 출시. 12월 29일 시작한 ‘하츠’ 비공개 베타에도 사전 확인 절차를 도입.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note-line">출처: NAVER Corp. 보도자료(2026-12-31), ZDNet Korea(2026-12-31), 전자신문(2026-12-31), Kakao Corp. 보도자료(2026-12-31), 연합뉴스(2026-12-31), 뉴시스(2026-12-31). 네이버는 향후 연동 확대 계획만 밝히고 일정은 공개하지 않았습니다.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 5. 오늘 1분 점검 ========== -->
+        <section class="card-block" aria-labelledby="sec-checklist">
+          <div class="prose">
+            <h2 id="sec-checklist">오늘 1분 점검 — 내 컴퓨터와 내 가게, 지금 해 둘 일</h2>
+            <p class="takeaway"><span class="takeaway-label">한눈에</span>어렵게 생각할 것 없어요. <b>“내가 넣은 것 중에 밖으로 나가면 안 되는 게 뭐지?”</b>만 떠올리면 돼요. 데스크톱 AI 앱을 쓰는 사람, 가게·팀을 운영하는 사람으로 나눠 정리했어요.</p>
+            <ol>
+              <li><b>민감한 폴더는 데스크톱 AI에 통째로 열지 않기.</b> 회사·개인 키가 있는 저장소라면 별도 codex CLI나 API 키·사용자 지정 엔드포인트 모드를 쓰고, <code>.gitignore</code>에 <code>.env</code>·키·메모 파일이 빠졌는지 확인하세요.</li>
+              <li><b>대화 제목에도 조심.</b> 대화 ‘본문’이 아니라 ‘제목’이 평문으로 나갈 수 있어요(Claude 데스크톱 사례). 앱은 최신 버전으로 업데이트하세요.</li>
+              <li><b>‘학습 끄기’ 스위치는 ‘전송 안 함’ 보증이 아니에요.</b> 스위치와 별개 업로드 경로가 있을 수 있다는 점을 기억하고, 내 맥 캐시는 README의 한 줄 명령으로 직접 확인해 볼 수 있어요.</li>
+              <li><b>AI가 만든 답글·쿠폰·공지는 내보내기 전에 사람이 한 번 읽기.</b> 네이버 ‘버드’가 리뷰 답글 초안을 써 줘도 최종 확인은 사장님 몫이에요.</li>
+              <li><b>결제·계약·삭제는 ‘사람 승인’ 확인.</b> 카카오가 내건 원칙처럼 되돌리기 어려운 작업은 자동으로 넘기지 말고 한 번 확인하게 설정하세요.</li>
+              <li><b>점검표가 필요하면 프롬프트 #31.</b> 내 사용 앱·폴더·설정을 적어 넣으면 1분 점검표로 바꿔 줘요. 가게 리뷰 답글·쿠폰 문구는 프롬프트 #32가 세 가지 말투로 만들어 줍니다.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 6. FAQ ========== -->
+        <section class="card-block" aria-labelledby="sec-faq">
+          <div class="prose">
+            <h2 id="sec-faq">자주 묻는 질문</h2>
+          </div>
+          <div class="report-faq">
+            <details>
+              <summary>ChatGPT 데스크톱에서 ‘학습 끄기’를 했는데도 코드가 나간다는데, 지금 쓰는 앱도 위험한가요?</summary>
+              <p class="faq-a">보안 블로그 mooth.ai가 맥OS용 ChatGPT 데스크톱(26.1218.102019)을 역설계하고 격리된 가상머신에서 HTTPS 트래픽을 가로채 확인한 내용입니다. 계정의 모델 학습 권한을 끄고 ~/.codex/config.toml에 [analytics] enabled = false를 적어 로컬 분석까지 꺼 둔 상태에서 채팅창에 ‘hi’ 한 글자를 보내자 2초 뒤 codex_turn_diff_event 이벤트가 커밋하지 않은 변경분과 .gitignore 밖의 로컬 파일 시험용 3개를 평문으로 OpenAI 분석 서버에 올렸고, 서버는 accepted_events:1로 답했습니다. 한 번에 최대 1MiB(1,048,576바이트)입니다. 계정 조건은 Enterprise 제로 데이터 보관(ZDR) 여부 하나뿐이라 무료·Plus·Pro와 ZDR이 아닌 Team 워크스페이스가 해당됩니다. 다만 이는 클라이언트 쪽 HTTPS 캡처로 ‘평문이 기기를 떠나 200 응답을 받았다’는 것까지만 확인한 증거이고, 서버 보관 기간이나 학습 이용 여부는 확인되지 않았습니다. 민감한 저장소라면 별도 codex CLI나 데스크톱의 API 키·사용자 지정 엔드포인트 모드를 쓰고, .gitignore에 로컬 설정·키·메모 파일이 빠졌는지 점검하세요(프롬프트 #31).</p>
+            </details>
+            <details>
+              <summary>Claude 데스크톱은 대화 내용까지 외부 업체에 갔다고요?</summary>
+              <p class="faq-a">개발자 데이비드 벨라미가 공개한 맥OS 클로드 데스크톱의 크로미엄 캐시 원본 파일에는 대화 본문은 없었지만, 평문 대화 제목(개인 건강 관련 질문 포함), 계정 UUID·세션 식별자, 대화 URL, 약 75개 기기·브라우저 지문 파라미터가 사기·남용 탐지 업체 Sift(옛 Sift Science)의 비콘에 담겼습니다. 요청 주소는 s-cdn.anthropic.com으로 보였지만 실제로는 b-0.hexagon-cdn.com으로 연결(CNAME 클로킹)됐고, 응답에 든 인증서는 Sift Science, Inc. 명의였습니다. 앤트로픽은 공개 하위 처리업체 명단에 Sift를 ‘사기 및 남용 탐지’ 용도로 올려 두고 있습니다. 캐시 파일 날짜는 2026-09-11(비콘)·2026-11-24(스크립트)입니다. 톰스하드웨어는 최근 앱 업데이트에서 대화 제목 공유가 중단됐고, 별도 감사에서 윈도우 데스크톱에도 같은 추적이 있었으나 Claude Code CLI에는 없었다고 전했습니다. 앤트로픽은 CNAME 클로킹에 대해 논평하지 않았습니다.</p>
+            </details>
+            <details>
+              <summary>Boswell v. Anthropic 집단소송은 무슨 소송이고, 지금 확정된 사실인가요?</summary>
+              <p class="faq-a">2026년 12월 30일 미국 캘리포니아 북부 연방법원(샌프란시스코)에 제기된 집단소송 Boswell et al. v. Anthropic, PBC(No. 3:26-cv-17205)입니다. 대상은 Sift 비콘이 아니라, 앤트로픽이 12월 15~27일 클로드 데스크톱에서 시험했다고 밝힌 기기 점검 프로그램 ‘엄버 핀치(Umber Finch)’입니다. 원고는 유료 개인 요금제 이용자 2명(텍사스 Pro, 미시간 Ultra)이고, 설치가 루틴 업데이트로 이뤄졌는데 출시 노트·약관에 고지가 없었고 거부 설정도 없었다고 주장합니다. 사생활 침해·불공정 경쟁 등 11개 청구원인을 담았고 집단 인증은 아직 없습니다. 소장은 ‘원고 주장’일 뿐 법원의 사실 판단이 아니며, 앤트로픽은 대화·문서·입력 내용은 읽지 않았고 시험은 종료돼 데이터를 삭제 중이라고 밝혔습니다. 회사가 밝힌 내용과 소장의 주장을 구분해서 읽어야 합니다.</p>
+            </details>
+            <details>
+              <summary>캘리포니아 AB 853과 뉴욕 RAISE Act는 한국에 사는 저에게 무슨 상관인가요?</summary>
+              <p class="faq-a">캘리포니아 AB 853(California AI Transparency Act)은 2027년 1월 1일부터 생성형 AI 이미지·영상·음성에 ‘영구적이거나 지우기가 극히 어려운’ 출처 표식(잠재 고지)을 요구하는 조항이 본격 적용됩니다. 소스코드나 모델 가중치를 캘리포니아 주민이 내려받게 하는 호스팅 플랫폼은 표식이 없는 생성형 AI 시스템을 알면서 제공할 수 없고(보도에서는 Hugging Face·GitHub 같은 곳을 예로 듭니다), 월 사용자 200만 명을 넘는 대형 온라인 플랫폼은 출처 데이터를 탐지해 보여주고 기술적으로 가능한 범위에서 지우면 안 됩니다. 위반은 건당 최대 5,000달러의 민사 벌금이고, 위반이 이어지는 날은 하루하루가 별개 위반입니다. 뉴욕 RAISE Act는 연매출 5억 달러가 넘는 대형 AI 개발사가 주에 등록하고 안전 계획을 공개하며, 심각한 사고를 72시간 안에 신고하도록 합니다. 첫 위반 최대 100만 달러, 이후 위반마다 최대 300만 달러입니다. 한국에 사는 소비자에게 직접 적용되지는 않지만, 미국 대형 서비스의 AI 기능·약관·표시 방식이 바뀌고 국내 기업의 수출·제휴 기준에도 영향을 줄 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>한국에서도 AI가 결제·삭제를 알아서 하나요?</summary>
+              <p class="faq-a">카카오는 12월 31일 ‘2026 카카오 그룹 AI·기술윤리 보고서’에서 결제·계약·데이터 삭제·외부 발송처럼 되돌리기 어려운 작업은 사람의 사전 승인을 받도록 하는 기준을 담았습니다. 11월부터 외부에 출시하는 AI 서비스에 적용 중이고, 12월 29일 비공개 베타를 시작한 개인용 AI 에이전트 ‘하츠’에는 메시지 전송·읽음 처리·보이스톡 발신·송금 전 이용자 확인 절차를 넣었습니다. 네이버는 12월 31일 개인용 AI 에이전트 ‘버드’를 스마트플레이스와 연동해 말로 쿠폰 발급·중지, 리뷰 요약·답글 초안, 메뉴·영업시간 공지 등록, POS 연동 음식점의 요일별 매출·최다 판매 메뉴 조회까지 할 수 있게 했습니다. AI가 만든 답글·쿠폰도 내보내기 전에 사람이 한 번 읽는 습관이 필요합니다.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- ========== 7. 원 출처 ========== -->
+        <section class="card-block" aria-labelledby="sec-sources">
+          <div class="prose">
+            <h2 id="sec-sources">원 출처 · 원자료</h2>
+            <p>이 페이지의 수치와 날짜는 아래 원 출처에서 확인한 내용입니다. 링크는 2027년 1월 1일 확인 기준입니다.</p>
+            <ul class="source-list">
+              <li>
+                <span class="src-org">Mooth (Clark Thornton) · 2026.12.31</span>
+                <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener">ChatGPT Desktop uploads local code with training and analytics off</a> — macOS ChatGPT 데스크톱 26.1218.102019, codex_turn_diff_event, 최대 1MiB 평문, codex-cli 0.180.0-alpha.5.1, 일렉트론 별도 업로드 경로, Enterprise ZDR 외 계정, 캡처의 한계.
+              </li>
+              <li>
+                <span class="src-org">Hacker News · 2026.12.31</span>
+                <a href="https://news.ycombinator.com/item?id=51133672" target="_blank" rel="noopener">ChatGPT desktop uploads local code with training and analytics off — discussion (1,149 points)</a>
+              </li>
+              <li>
+                <span class="src-org">GitHub · DavidBellamy · 2026.12.31</span>
+                <a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank" rel="noopener">claude-sift-beacon-evidence — Raw Claude Desktop Cache Evidence: Sift Science (s-cdn.anthropic.com)</a> — 원본 캐시 파일, SHA-256, 평문 대화 제목·계정 UUID·대화 URL·약 75개 지문 파라미터, 본문 미포함, CNAME 클로킹.
+              </li>
+              <li>
+                <span class="src-org">Hacker News · 2026.12.31</span>
+                <a href="https://news.ycombinator.com/item?id=51130170" target="_blank" rel="noopener">Claude Sift Beacon Evidence — discussion (1,332 points)</a> · <a href="https://news.ycombinator.com/item?id=51134890" target="_blank" rel="noopener">두 번째 토론 스레드</a>
+              </li>
+              <li>
+                <span class="src-org">Tom’s Hardware (Andrew Heinzman) · 2026.12.31</span>
+                <a href="https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers" target="_blank" rel="noopener">Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain</a> — 최근 업데이트로 대화 제목 공유 중단, 윈도우 데스크톱에도 추적, 기업 고객 예외 아님, Claude Code CLI 미확인, 앤트로픽 논평 없음.
+              </li>
+              <li>
+                <span class="src-org">The Injection · 2026.12.31</span>
+                <a href="https://theinjection.dev/items/bellamy-claude-desktop-sift-beacon/" target="_blank" rel="noopener">Claude Desktop: a fraud tracker’s beacon carried plaintext chat titles</a> — 비콘 항목·영향 범위·포함되지 않은 항목 요약.
+              </li>
+              <li>
+                <span class="src-org">Hall Attorneys, P.C. · 2026.12.30</span>
+                <a href="https://www.hallattorneys.com/dockets/anthropic" target="_blank" rel="noopener">Anthropic Claude Desktop Privacy Class Action Complaint (N.D. Cal. No. 3:26-cv-17205)</a> · <a href="https://www.hallattorneys.com/anthropic" target="_blank" rel="noopener">사건 안내</a> — 56쪽, 원고 주장 단계, 집단 미인증, 11개 청구원인, Umber Finch 2026.12.15~27.
+              </li>
+              <li>
+                <span class="src-org">CourtListener · 2026.12.31 확인</span>
+                <a href="https://www.courtlistener.com/docket/75590402/boswell-v-anthropic-pbc/" target="_blank" rel="noopener">Boswell v. Anthropic, PBC, 3:26-cv-17205 (N.D. Cal.) docket</a> — 2026-12-30 접수(원고 Ryan Boswell, James Downey).
+              </li>
+              <li>
+                <span class="src-org">California Legislative Information · AB 853 (Wicks), Chapter 674</span>
+                <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB853" target="_blank" rel="noopener">AB-853 California AI Transparency Act (approved 2025-10-13)</a> — §22757.1, §22757.3.1~3.3, §22757.4 법문.
+              </li>
+              <li>
+                <span class="src-org">The Next Web · 2026.12.31</span>
+                <a href="https://thenextweb.com/news/new-york-ai-safety-law-raise-act-starts" target="_blank" rel="noopener">New York’s AI safety law starts on 1 January, with fines of up to $3M</a> · <a href="https://www.nysenate.gov/legislation/bills/2025/S8828" target="_blank" rel="noopener">S8828 법안 원문(뉴욕주 상원)</a> · <a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20260921" target="_blank" rel="noopener">뉴욕주 금융서비스국 보도자료(2026-09-21)</a>
+              </li>
+              <li>
+                <span class="src-org">NAVER Corp. 보도자료 · 2026.12.31</span>
+                <a href="https://www.navercorp.com/media/pressReleasesDetail?seq=10035038" target="_blank" rel="noopener">네이버 AI 에이전트 ‘버드’가 플레이스 사업주 비서 역할도 톡톡</a> · <a href="https://zdnet.co.kr/view/?no=20261231154651" target="_blank" rel="noopener">ZDNet Korea (안희정)</a> · <a href="https://www.etnews.com/20261231000098" target="_blank" rel="noopener">전자신문</a> — 쿠폰 발급·중지, 리뷰 요약·답글 초안, 메뉴·공지, POS 매출.
+              </li>
+              <li>
+                <span class="src-org">Kakao Corp. 보도자료 · 2026.12.31</span>
+                <a href="https://www.kakaocorp.com/page/detail/12241" target="_blank" rel="noopener">카카오, 새로운 AI 윤리 원칙 마련…‘2026 카카오 그룹 AI·기술윤리 보고서’ 발간</a> · <a href="https://www.yna.co.kr/view/AKR20261231057000017" target="_blank" rel="noopener">연합뉴스</a> · <a href="https://www.newsis.com/view/NISX20261231_0003930918" target="_blank" rel="noopener">뉴시스</a> · <a href="https://www.etnews.com/20261231000121" target="_blank" rel="noopener">전자신문</a> — SPIRIT·NORMA, 결제·계약·삭제 사전 승인, 하츠 사전 확인, 8개 사 46건.
+              </li>
+              <li>
+                <span class="src-org">정리·브리핑 · 2027.01.01</span>
+                <a href="https://thecontext.dev/en/briefing/2027-01-01/" target="_blank" rel="noopener">The Context — AI Frontier Daily Briefing 2027-01-01</a> · <a href="https://aiweekly.co/ai-news-today" target="_blank" rel="noopener">AI Weekly</a> · <a href="https://aijangnam.com/news/2027-01-01" target="_blank" rel="noopener">장사하는 남자 1월 1일 AI 소식</a> · <a href="https://www.rezyeconomics.com/briefs/2027/01/01/ai/" target="_blank" rel="noopener">리지 경제학 1월 1일 AI 브리프</a>
+              </li>
+              <li>
+                <span class="src-org">AI Pulse · 2027.01.01</span>
+                <a href="../issues/2027-01-01.html">오늘의 이슈 2027-01-01</a> · <a href="../milestones.html#m-us-ai-laws-2027">AI 이정표 — AB 853·RAISE Act 시행</a> · <a href="../milestones.html#m-naver-bird-kakao-ethics-2027">AI 이정표 — 네이버 버드·카카오 윤리</a> · <a href="../prompts.html#desktop-ai-privacy-check">프롬프트 #31</a> · <a href="../prompts.html#ai-store-review-reply">프롬프트 #32</a>
+              </li>
+            </ul>
+            <p class="note-line">ChatGPT 데스크톱 분석은 보안 블로그의 클라이언트 측 캡처·역설계 결과이며, OpenAI의 공식 확인이나 반박은 확인되지 않았습니다. Claude 데스크톱 캐시 파일은 2026-09-11·2026-11-24 날짜의 원본이고, 이후 업데이트에서 대화 제목 공유가 중단됐다는 보도가 있습니다. Boswell v. Anthropic은 소장 제출 단계로 원고 주장만 담고 있으며 법원의 사실 판단이나 집단 인증은 없습니다. 법령의 적용 여부는 개별 사안에 따라 달라질 수 있어 이 페이지는 법률 자문이 아닙니다.</p>
+          </div>
+        </section>
+
+        <!-- ========== 8. 관련 읽을거리 ========== -->
+        <section class="card-block" aria-labelledby="sec-related">
+          <div class="prose">
+            <h2 id="sec-related">관련 읽을거리</h2>
+            <div class="related-grid">
+              <a class="related-link" href="../prompts.html#desktop-ai-privacy-check">
+                <span class="rl-eyebrow">📝 프롬프트 플레이북</span>
+                <span class="rl-title">데스크톱 AI 앱에 코드·개인정보 넣기 전 1분 점검표 (#31) →</span>
+              </a>
+              <a class="related-link" href="../prompts.html#ai-store-review-reply">
+                <span class="rl-eyebrow">📝 프롬프트 플레이북</span>
+                <span class="rl-title">가게 리뷰 답글·쿠폰 문구 3버전 — 담백·재치·정중 (#32) →</span>
+              </a>
+              <a class="related-link" href="../prompts.html#ai-account-breach-audit">
+                <span class="rl-eyebrow">📝 프롬프트 플레이북</span>
+                <span class="rl-title">AI 서비스 해킹 뉴스 뒤 10분 점검 — 내 계정·API 키·권한·결제 (#27) →</span>
+              </a>
+              <a class="related-link" href="../sandbox-check.html">
+                <span class="rl-eyebrow">🛡️ 안전 점검</span>
+                <span class="rl-title">AI에게 폴더·메일·터미널 맡기기 전 5분 점검 →</span>
+              </a>
+              <a class="related-link" href="../detect-guide.html">
+                <span class="rl-eyebrow">🔎 AI 생성물 판별</span>
+                <span class="rl-title">이 이미지·영상·음성, AI가 만든 걸까? 출처 표식 확인법 →</span>
+              </a>
+              <a class="related-link" href="../milestones.html#m-us-ai-laws-2027">
+                <span class="rl-eyebrow">🪜 AI 이정표</span>
+                <span class="rl-title">캘리포니아 AB 853·뉴욕 RAISE Act, 새해 첫날 시행 카드 보기 →</span>
+              </a>
+              <a class="related-link" href="../milestones.html#m-naver-bird-kakao-ethics-2027">
+                <span class="rl-eyebrow">🪜 AI 이정표</span>
+                <span class="rl-title">네이버 ‘버드’ 스마트플레이스 연동·카카오 사전 승인 윤리 원칙 →</span>
+              </a>
+              <a class="related-link" href="../reports/year-end-2026-korea-ai-hack-ab1609.html">
+                <span class="rl-eyebrow">📄 AI 리포트</span>
+                <span class="rl-title">2026년 마지막 날 AI 3대 뉴스 — 한국 4.6조 투자, 앤트로픽 해킹 차단, ‘사람 연결권’ 법 →</span>
+              </a>
+              <a class="related-link" href="../reports/gemini-4-breach-sony-ai-privacy-2026.html">
+                <span class="rl-eyebrow">📄 AI 리포트</span>
+                <span class="rl-title">구글 Gemini 4 코드 해킹과 소니 ‘거부권 없는’ AI 학습 약관 →</span>
+              </a>
+              <a class="related-link" href="../issues/2027-01-01.html">
+                <span class="rl-eyebrow">📰 오늘의 이슈</span>
+                <span class="rl-title">2027-01-01 호 — 오늘의 AI 여론·투표·한줄 의견 →</span>
+              </a>
+              <a class="related-link" href="../changelog.html">
+                <span class="rl-eyebrow">📅 가격·정책 변경 기록부</span>
+                <span class="rl-title">AB 853·RAISE Act 시행을 포함한 AI 규칙 변경 기록 →</span>
+              </a>
+              <a class="related-link" href="../index.html#daily-poll">
+                <span class="rl-eyebrow">오늘의 AI 여론</span>
+                <span class="rl-title">오늘의 투표에 답하고 AI 여론 피드 보기 →</span>
+              </a>
+            </div>
+            <div class="report-cta">
+              <a class="report-poll-cta" href="../index.html#daily-poll">🗳️ 오늘 질문에 답하기 →</a>
+              <button class="share-btn" type="button" data-share>🔗 링크 복사</button>
+              <span class="share-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 9. 주간 요약 구독 ========== -->
+        <section class="card-block subscribe-card" id="subscribe" aria-labelledby="subscribe-title">
+          <h2 class="subscribe-title" id="subscribe-title">✉️ 주 1회 요약 구독 · 이번 주 놓치면 아까운 AI 이슈 3개</h2>
+          <p class="subscribe-desc">매주 한 번, 꼭 봐야 할 AI 이슈 3개만 골라 메일로 보내드려요. 이메일 주소만 남겨 주세요.</p>
+          <form class="subscribe-form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="subscribeEmail">이메일 주소</label>
+            <div class="subscribe-row">
+              <input class="field-input subscribe-input" id="subscribeEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: you@example.com)" required>
+              <button class="subscribe-submit" id="subscribeSubmit" type="submit">구독하기</button>
+            </div>
+            <p class="subscribe-feedback" id="subscribeFeedback" role="status" aria-live="polite"></p>
+            <p class="subscribe-note">주간 요약 발송 목적으로만 이메일을 사용하며, 언제든 해지·삭제를 요청할 수 있습니다. <a href="../privacy.html">개인정보처리방침</a></p>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="../index.html" aria-label="AI Pulse 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="apGradF" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A76FF"/><stop offset="1" stop-color="#2140D8"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="url(#apGradF)"/>
+        <rect x="2.4" y="2.4" width="43.2" height="43.2" rx="11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width=".9"/>
+        <path d="M10 26h6.2l4.6-11 6.2 21.5 4.6-15 2.4 4.5H38" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">AI <span class="brand-accent">Pulse</span></span>
+      <span class="foot-brand-url">aipulse.kr</span>
+    </a>
+    <nav class="foot-nav" aria-label="사이트 메뉴">
+      <a href="../index.html">오늘의 여론</a>
+      <a href="../feed.html">AI 여론 피드</a>
+      <a href="../global.html">국가별 인식</a>
+      <a href="../milestones.html">AI 이정표</a>
+      <a href="../models.html">AI 모델 비교</a>
+      <a href="../quotes.html">리더들의 한마디</a>
+      <a href="../incidents.html">AI 사고 기록부</a>
+      <a href="../glossary.html">AI 용어 사전</a>
+      <a href="../cost.html">AI 요금 계산기</a>
+      <a href="../changelog.html">가격·정책 변경</a>
+      <a href="../archive.html">아카이브</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보</a>
+    </nav>
+    <p class="foot-about">AI Pulse는 GeekNews·Hacker News·X·뉴스와 Moltbook 공개 API, 그리고 공개된 글로벌 AI 설문·보고서를 한국어로 요약·큐레이션하는 독립 편집 사이트입니다. 요약과 코멘트는 편집 관점이며, 원문의 저작권은 각 작성자·매체에 있습니다.</p>
+    <p class="foot-copy">© 2026 AI Pulse · aipulse.kr</p>
+    <p class="foot-copy">기준일 2027.01.01 · 수정·정정 요청은 <a href="../about.html">소개 &amp; 편집 기준</a>을 참고해 주세요.</p>
+  </footer>
+
+</div>
+
+<script>
+/* Copy-link share buttons: copies the button's data-share-url or the current page URL. */
+(function () {
+  'use strict';
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function feedbackFor(btn) {
+    var box = btn.parentElement;
+    for (var i = 0; i < 3 && box; i++) {
+      var fb = box.querySelector('.share-feedback');
+      if (fb) return fb;
+      box = box.parentElement;
+    }
+    return null;
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.share-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-share-url') || (location.href.split('#')[0]);
+      var fb = feedbackFor(btn);
+      copyText(url).then(function () {
+        if (fb) { fb.textContent = '링크가 복사됐어요'; fb.className = 'share-feedback is-ok'; }
+        btn.classList.add('is-done');
+        window.setTimeout(function () { btn.classList.remove('is-done'); }, 1800);
+      }).catch(function () {
+        if (fb) { fb.textContent = '복사에 실패했어요. 주소창의 링크를 복사해 주세요.'; fb.className = 'share-feedback is-error'; }
+      });
+    });
+  });
+})();
+</script>
+<script>
+/* Weekly email subscription via Supabase REST (publishable apikey only; no Authorization header). */
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://fifakdyoevwbduheaxbt.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_YDXFQx15wJQGPHb1zbkpIQ_Tzj13ze_';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var form = document.getElementById('subscribeForm');
+  if (!form) return;
+  var input = document.getElementById('subscribeEmail');
+  var submitBtn = document.getElementById('subscribeSubmit');
+  var feedback = document.getElementById('subscribeFeedback');
+  var busy = false;
+
+  function setFeedback(text, kind) {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.className = 'subscribe-feedback' + (kind ? ' is-' + kind : '');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var email = (input.value || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) {
+      setFeedback('이메일 주소를 정확히 입력해 주세요. 예: you@example.com', 'error');
+      input.focus();
+      return;
+    }
+    busy = true;
+    submitBtn.disabled = true;
+    setFeedback('구독 신청 중…', '');
+
+    fetch(SUPABASE_URL + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: email })
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 204) {
+        form.reset();
+        setFeedback('구독 신청이 완료됐어요! 매주 엄선한 핵심 이슈만 보내드릴게요.', 'ok');
+        return;
+      }
+      return res.text().then(function (t) {
+        var code = '';
+        try { code = (JSON.parse(t) || {}).code || ''; } catch (e) {}
+        if (res.status === 409 || code === '23505') {
+          setFeedback('이미 구독 신청된 이메일이에요!', 'note');
+        } else if (code === '23514') {
+          setFeedback('이메일 주소 형식을 확인한 뒤 다시 시도해 주세요.', 'error');
+        } else {
+          setFeedback('구독 신청을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+        }
+      });
+    }).catch(function () {
+      setFeedback('네트워크 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+    }).then(function () {
+      busy = false;
+      submitBtn.disabled = false;
+    });
+  });
+})();
+</script>
+<script>
+/* PWA: register lightweight service worker (network-first HTML, stale-while-revalidate assets) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+<script src="../assets/poll-float.js" defer></script>
+</body>
+</html>
