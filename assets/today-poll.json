@@ -1,22 +1,22 @@
 {
-  "slug": "2027-01-01",
-  "localStorageKey": "aid_poll_2027-01-01",
-  "question": "남의 AI 답변으로 내 AI 몰래 공부시키는 거, 반칙일까?",
-  "shortQuestion": "남의 AI 답변 베껴 학습, 반칙?",
+  "slug": "2027-01-02",
+  "localStorageKey": "aid_poll_2027-01-02",
+  "question": "AI가 내 채팅 제목을 ‘실수로’ 2년 반 보냈다… 계속 쓸까?",
+  "shortQuestion": "AI ‘실수’ 데이터 전송, 계속 쓸까?",
   "options": [
     {
       "key": "expect",
-      "label": "다들 하는 거, 상관없음"
+      "label": "실수 고치면 됨, 계속 쓴다"
     },
     {
       "key": "caution",
-      "label": "허락·출처 있으면 OK"
+      "label": "설정 점검하고 조건부로 쓴다"
     },
     {
       "key": "worry",
-      "label": "명백한 반칙, 막아야 함"
+      "label": "신뢰 끝, 다른 AI로 갈아탄다"
     }
   ],
   "issueUrl": "index.html#daily-poll",
-  "updatedAt": "2027-01-01"
+  "updatedAt": "2027-01-02"
 }
